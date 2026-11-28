@@ -9,7 +9,7 @@ FCL_full_bom.csv with a Supplier column:
     JLC PCB assembly       fitted by JLCPCB from the BOM / CPL files (LCSC number given)
     JLC assembly, check    same, but not in stock at JLC on 2026-11-22: pre-order into the JLC parts library or supply
     You supply to JLC      fitted by JLCPCB, part consigned by you (no LCSC number in the BOM)
-    JLC 3D printing        order from JLC3DP with the STEP / STL file
+    JLC 3D printing        order from JLC3DP with the STEP / STL file, in ASA
     JLC CNC                order from JLC CNC with the STEP file and drawing
     Buy: electronics       modules and parts that plug in after assembly
     Buy: hardware          screws, washers, inserts, cells

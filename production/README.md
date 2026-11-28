@@ -29,7 +29,7 @@ One bare board serves both battery variants. Only the assembly BOM and the mecha
 | JLC PCB assembly | fitted by JLCPCB from the BOM / CPL files (LCSC number given) |
 | JLC assembly, check | same, but out of stock at JLC on 2026-11-22: pre-order into the JLC parts library, or supply the part |
 | You supply to JLC | fitted by JLCPCB, part consigned by you: the FPGA U1 (no LCSC number in the BOM) |
-| JLC 3D printing | case shells, cradles, button parts: order from JLC3DP with the STEP / STL file |
+| JLC 3D printing | case shells, cradles, button parts: order from JLC3DP with the STEP / STL file, **material ASA** (UV-stable and heat-resistant to about 90 C, for a unit used outdoors and left in a car; not PLA or PETG) |
 | JLC CNC | battery end blocks, brass slugs and discs (removable-cell build only) |
 | Buy: electronics | display, camera module, speaker, coin cell, SD card, cable, bayonet caps and springs |
 | Buy: hardware | screws, washers, heat-set inserts, O-rings, pins, 18650 cells |

@@ -83,12 +83,12 @@ JLC PCB assembly,Y2,32768Hz,1,LCSC,C5366546,,
 "JLC assembly, check",U25,LIS2MDL,1,LCSC,C919695,,Not in stock at JLC on 2026-11-22: pre-order or supply.
 "JLC assembly, check",U26,LPS22DF,1,LCSC,C3253714,,Not in stock at JLC on 2026-11-22: pre-order or supply.
 You supply to JLC,U1,FPGA LFE5U-85F-6BG381C (caBGA-381),1,Lattice,LFE5U-85F-6BG381C,,"Not in the JLC BOM / CPL (no LCSC number). Consign it to JLC for BGA placement, or add an LCSC number to the schematic and regenerate. -6 or faster; a 45F / 25F also fits the footprint."
-JLC 3D printing,MP13,Case rear shell,1,,,case/print/FCL_case_rear.step / .stl,
-JLC 3D printing,MP14,Case front shell,1,,,case/print/FCL_case_front.step / .stl,
-JLC 3D printing,MP15,Cell cradle,1,,,case/print/FCL_cell_cradle.step / .stl,
-JLC 3D printing,MP19,Button actuator (x2 in one print),2,,,case/print/FCL_button_actuators.step / .stl,"B1/B2 PTS645 plungers, snap in from inside the rear shell; the button cap (MP26) goes on from outside."
-JLC 3D printing,MP23,"Cell cradle, LCD side",1,,,case/print/FCL_cell_cradle_top.step / .stl,Sits on the PCB-side cradle; encloses the cells and carries the TFT back face.
-JLC 3D printing,MP26,Button cap (x2 in one print),2,,,case/print/FCL_button_caps.step / .stl,Pressed onto the plunger from outside; its tongue fills the plunger's split and locks it.
+JLC 3D printing,MP13,Case rear shell,1,JLC3DP,ASA,case/print/FCL_case_rear.step / .stl,"Material: ASA (UV-stable, keeps its shape in a hot car to about 90 C; PLA softens and PETG creeps there). Order from JLC3DP in ASA."
+JLC 3D printing,MP14,Case front shell,1,JLC3DP,ASA,case/print/FCL_case_front.step / .stl,"Material: ASA (UV-stable, keeps its shape in a hot car to about 90 C; PLA softens and PETG creeps there). Order from JLC3DP in ASA."
+JLC 3D printing,MP15,Cell cradle,1,JLC3DP,ASA,case/print/FCL_cell_cradle.step / .stl,"Material: ASA (UV-stable, keeps its shape in a hot car to about 90 C; PLA softens and PETG creeps there). Order from JLC3DP in ASA."
+JLC 3D printing,MP19,Button actuator (x2 in one print),2,JLC3DP,ASA,case/print/FCL_button_actuators.step / .stl,"Material: ASA (UV-stable, keeps its shape in a hot car to about 90 C; PLA softens and PETG creeps there). Order from JLC3DP in ASA. B1/B2 PTS645 plungers, snap in from inside the rear shell; the button cap (MP26) goes on from outside."
+JLC 3D printing,MP23,"Cell cradle, LCD side",1,JLC3DP,ASA,case/print/FCL_cell_cradle_top.step / .stl,"Material: ASA (UV-stable, keeps its shape in a hot car to about 90 C; PLA softens and PETG creeps there). Order from JLC3DP in ASA. Sits on the PCB-side cradle; encloses the cells and carries the TFT back face."
+JLC 3D printing,MP26,Button cap (x2 in one print),2,JLC3DP,ASA,case/print/FCL_button_caps.step / .stl,"Material: ASA (UV-stable, keeps its shape in a hot car to about 90 C; PLA softens and PETG creeps there). Order from JLC3DP in ASA. Pressed onto the plunger from outside; its tongue fills the plunger's split and locks it."
 JLC CNC,"BT12,BT22,BT32","Aluminium battery end block, MS3181-16 bayonet boss",3,,,footprints/fcl_local.3dshapes/FCL_BatteryBlock_MS3181_A.step,"6061-T6. 7 x 25 mm flange, two M1.6 tapped holes S1 (3.2, -10.3) / S2 (3.5, +9.3), 19.2 bore. Machining drawing still shows the earlier block: redraw before ordering."
 JLC CNC,MP2,"Brass slug, left, 17.5 OD x 19.7",2,,,case/battery_blocks/ms3181/ms3181_slug_L.step,Cells 1 and 3. Spring end soldered to it.
 JLC CNC,MP3,"Brass slug, right, 17.5 OD x 15.3",1,,,case/battery_blocks/ms3181/ms3181_slug_R.step,Cell 2.
