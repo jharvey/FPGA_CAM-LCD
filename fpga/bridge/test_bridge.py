@@ -20,7 +20,11 @@ import bridge_model as bm        # noqa: E402
 import fcl_hub                   # noqa: E402
 from test_osd import tool, env   # noqa: E402
 
+import blob_model                # noqa: E402
+from blob_model import pack      # noqa: E402
+
 fail = 0
+TEST_BLOBS = [(10, 40, 60, 45), None, (231, 118, 250, 122), None, None, None, None, (400, 290, 420, 300)]   # as in the test bench
 
 
 def check(ok, text):
@@ -52,7 +56,9 @@ def script():
         f(bm.OSD_TEXT, struct.pack("<H", 45) + b"HELLO 123"),
         f(bm.OSD_DOT, struct.pack("<HHB", 250, 380, 3)),
         f(bm.OSD_HUD, struct.pack("<BhhhB", 5, -106, 499, -240, 19)),   # graphics: reticle and tape on, a line
-        f(0x2A, b"\x01\x02"),                                          # unknown command
+        f(bm.BLOB_CFG, struct.pack("<Bhhh", 3, 89, 504, -310)),       # object finder: on, framed, above a line
+        f(bm.BLOBS, b""),                                              # the boxes (fixed in the test bench)
+        f(0x3F, b"\x01\x02"),                                          # unknown command
         f(bm.PING, b"")[:-1] + b"\x00",                                # broken CRC: must be ignored
         f(bm.SCHED, struct.pack("<BHBBBBB", 0, 50, 0x68, 1, 0x00, 0x1D, 14)),      # IMU every 5 ms
         f(bm.SCHED, struct.pack("<BHBBBBB", 1, 100, 0x1E, 1, 0x00, 0x68, 6)),      # compass every 10 ms
@@ -115,6 +121,7 @@ def main():
     hw_frames, hw_bad = frames_of(hw)
     # ---- model
     m = bm.BridgeModel(bm.TbDevices())
+    m.blobs, m.blob_over = list(TEST_BLOBS), True
     sw = b""
     t = 0
     for at, kind, v in ev:
@@ -182,6 +189,13 @@ def main():
     hud = re.findall(r"HUD (\d+) (-?\d+) (-?\d+) (-?\d+) (\d+)", log)
     check(hud and hud[-1] == ("5", "-106", "499", "-240", "19") and m.hud == (5, -106, 499, -240, 19),
           "overlay graphics set: flags 5, line (-106, 499, -240), tape 19, as in the model")
+
+    cfgs = re.findall(r"BLOBCFG (\d+) (-?\d+) (-?\d+) (-?\d+)", log)
+    check(cfgs and cfgs[-1] == ("3", "89", "504", "-310") and m.blob_cfg == (3, 89, 504, -310),
+          "object finder set: on and framed, line (89, 504, -310), as in the model")
+    ans = [p for t, p in hw_frames if t == bm.BLOBS]
+    check(ans and ans[0] == pack(TEST_BLOBS, True) and len(ans[0]) == 42,
+          "object finder's boxes read: %s" % (blob_model.found(blob_model.unpack(ans[0])[0]) if ans else None,))
 
     if "--no-synth" not in sys.argv:
         try:

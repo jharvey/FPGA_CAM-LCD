@@ -7,10 +7,12 @@
 #   br.schedule(0, 50, 0x68, 0x1D, 14)        slot 0: read 14 bytes from register 0x1D every 5.0 ms
 #   br.adc_schedule(2000, cfg)                all 8 ADC inputs every 200 ms
 #   br.servo(0, 1500); br.out(mask, value); br.osd_text(addr, "text"); br.osd_dot(x, y, on, inside)
+#   br.blob_cfg(3, a, b, c); br.blobs()       the FPGA's object finder (drone ranging): set it up, read its boxes
 #   br.poll()                         handle what has arrived: calls on_sample / on_adc / on_inputs
 from struct import pack, unpack
 
 PING, I2C, SCHED, ADC, SERVO, OUT, OSD_TEXT, OSD_DOT, INPUTS, OSD_HUD = 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29
+BLOB_CFG, BLOBS = 0x2A, 0x2B
 SAMPLE, ADC_DATA, INPUT_DATA = 0x30, 0x31, 0x32
 OUT_LED0, OUT_LED1, OUT_TOF_XSHUT, OUT_SHUTDOWN = 1, 2, 4, 8
 
@@ -85,7 +87,7 @@ class Bridge:
                     buf[:] = b""
                 return
             ln = buf[3]
-            if ln > 40:
+            if ln > 64:                      # the longest frame the bridge sends: 42 bytes (0x2B)
                 buf[:2] = b""
                 continue
             if n < ln + 6:
@@ -170,6 +172,25 @@ class Bridge:
         """graphics: flags bit 0 reticle, 1 horizon, 2 compass tape; a, b, c the horizon line; tape 0..31
         (fcl_calc.hud_values gives the numbers)"""
         return self.request(OSD_HUD, pack("<BhhhB", flags & 7, a, b, c, tape & 31)) is not None
+
+    def blob_cfg(self, flags, a, b, c):
+        """object finder (fpga/osd/fcl_blob.v): flags bit 0 find, bit 1 frame them in yellow; objects are looked for
+        where a*dx + b*dy + 128*c < 0 (the horizon line's numbers, c moved: fcl_calc.blob_line)"""
+        return self.request(BLOB_CFG, pack("<Bhhh", flags & 3, a, b, c)) is not None
+
+    def blobs(self):
+        """-> (slots, overflow): the object finder's 8 places, each (x0, y0, x1, y1) in screen pixels or None;
+        None when the FPGA did not answer"""
+        r = self.request(BLOBS)
+        if r is None or len(r) < 42:
+            return None
+        slots = []
+        for i in range(8):
+            v = 0
+            for k in range(5):
+                v |= r[2 + 5 * i + k] << (8 * k)
+            slots.append((v & 511, v >> 9 & 511, v >> 18 & 511, v >> 27 & 511) if r[0] >> i & 1 else None)
+        return slots, bool(r[1] & 1)
 
     def inputs(self):
         r = self.request(INPUTS)

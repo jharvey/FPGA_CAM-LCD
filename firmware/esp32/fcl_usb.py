@@ -15,6 +15,8 @@
 #   $H,<flags>,<a>,<b>,<c>,<tape>   LCD graphics as the FPGA draws them: flags 1 reticle, 2 horizon, 4 compass
 #                          tape; the horizon is the line a*dx + b*dy + 128*c = 0 in pixels from the centre
 #   $P,<n>,<heading>,<pitch>,<distance m>,<x east m>,<y north m>,<z up m>     a point of the Survey page
+#   $D,<n>[,<x0>,<y0>,<x1>,<y1>,<metres>,<far>]...   drones the DRONES page sees: box in screen pixels, distance,
+#                          far = 1 when the box is too small to measure (the distance is then a lower bound)
 #   $C,<name>=<value>,...  calibration values (fcl_cfg.py)
 #   $R,ok|err,<text>       reply to a command
 #   $I,<text>              information (help text, scan results, version)
@@ -38,7 +40,8 @@ HELP = (
     "stream on|off|<hz>        telemetry lines per second (1-20), default 10",
     "servo <1-6> <us|off>      servo pulse 500-2500 us; servo 1 stops following pitch",
     "follow on|off             servo 1 holds the camera level (pitch)",
-    "mode <n>                  LCD page: 0 overview, 1 level, 2 height, 3 bearing, 4 survey (B1 steps through them)",
+    "mode <n>                  LCD page: 0 overview, 1 level, 2 height, 3 bearing, 4 survey, 5 drones (B1 steps)",
+    "drone [metres]            DRONES page: width of the drones looked for (0.61 = 2 ft); shows how many are seen",
     "points                    the Survey page's points ($P lines);  points clear",
     "key B1|B2|B1L             press a button from here (B1L = B1 held: menu)",
     "view camera|edges         LCD picture;  threshold up|down: edge threshold one step",
@@ -243,6 +246,15 @@ class Bridge:
                     mask |= names[w] if w in names else int(w, 0)
                 hub.graphics(mask)
             self._ok("hud %d" % hub.hud_mask)
+        elif c == "drone":
+            if not hasattr(hub, "drones"):
+                return self._err("drone not available with this hub")
+            if a:
+                w = float(a[0])
+                if not 0.05 <= w <= 10:
+                    return self._err("drone width 0.05 .. 10 m")
+                hub.drone_m = w
+            self._ok("drone %.2f m, %d seen" % (hub.drone_m, len(hub.drones)))
         elif c == "zero":
             hub.zero_alt()
             self._ok("zero")

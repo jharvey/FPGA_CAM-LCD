@@ -86,6 +86,10 @@ def osd_compose(t):
 
 
 HUD_RETICLE, HUD_HORIZON, HUD_TAPE = 1, 2, 4
+DRONE_M = 0.61                  # width of the drones looked for, metres (2 ft)
+DRONE_PAD = 0.5                 # a box is this many pixels wider than the object (measured: 0 to 1.5)
+DRONE_MIN_PX = 3.0              # below this many pixels the width says little: the distance is shown as "more than"
+DRONE_MARGIN = 8                # objects are looked for this many pixels above the horizon and higher
 
 
 def hud_values(heading, pitch, roll, hfov=40.0):
@@ -103,3 +107,50 @@ def hud_values(heading, pitch, roll, hfov=40.0):
     ok = -900 <= c <= 900
     tape = int(round(heading * 3.2)) & 31
     return ok, a, b, max(-1023, min(1023, c)), tape
+
+
+def blob_line(c, margin=DRONE_MARGIN):
+    """the object finder's line: the horizon's (hud_values' c) moved up by margin pixels, as an 11-bit number"""
+    return max(-1024, min(1023, c + 4 * margin))
+
+
+def drone_ranges(slots, roll, hfov=CAM_HFOV_DEG, width_m=DRONE_M):
+    """the object finder's boxes -> [(x0, y0, x1, y1, metres, far)] for those shaped like a drone seen from the side
+    (wider than high; clouds, the horizon's leftovers and other large things are left out).  The distance is
+    width_m over the angle the box's width spans, at hfov / 480 px per pixel; the box is DRONE_PAD pixels wider than
+    the drone, and with the picture rolled a level drone's box is wider by cos(roll) + 0.3 sin(roll).  far: the box
+    is too small to measure, the distance is only a lower bound."""
+    f = LCD_HALF_PX * 2 / math.radians(hfov)
+    r = abs(math.radians(roll))
+    k = math.cos(r) + 0.3 * math.sin(r)
+    out = []
+    for bx in slots:
+        if bx is None:
+            continue
+        x0, y0, x1, y1 = bx
+        w, h = x1 - x0 + 1, y1 - y0 + 1
+        if w > 60 or h > 0.6 * w + 3:
+            continue
+        px = (w - DRONE_PAD) / k
+        out.append((x0, y0, x1, y1, width_m * f / max(px, DRONE_MIN_PX), px < DRONE_MIN_PX))
+    return out
+
+
+def drone_label(metres, far, feet=True):
+    """'250FT', '>390FT', '76M'"""
+    v = metres / 0.3048 if feet else metres
+    v = int(round(v / 10.0)) * 10 if v >= 100 else int(round(v))
+    return (">" if far else "") + str(v) + ("FT" if feet else "M")
+
+
+def drone_marks(ranges, feet=True):
+    """-> [(row, col, text)]: each distance in the text cells just under its box (above it at the bottom)"""
+    out = []
+    for x0, y0, x1, y1, m, far in ranges:
+        t = drone_label(m, far, feet)
+        row = (y1 + 2) // 32 + 1
+        if row >= OSD_ROWS:
+            row = max(0, (y0 - 2) // 32 - 1)
+        col = max(0, min(OSD_COLS - len(t), (x0 + x1) // 32 - len(t) // 2))
+        out.append((row, col, t))
+    return out

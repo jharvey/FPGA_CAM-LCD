@@ -8,6 +8,8 @@
 //     presses the video keys itself (OUT bits 4, 5, 6: view, threshold up, threshold down)
 //   * the power button no longer resets the video pipeline; a power-on reset does
 //   * LED0 / LED1 belong to the bridge (the camera design's led[1:0] are not shown)
+//   * fcl_blob watches the same picture for small objects above the horizon (drone ranging) and frames them in
+//     yellow before the overlay is drawn; the ESP32 reads its boxes over the bridge (0x2A, 0x2B)
 module fcl_top #(
     parameter POR_BITS = 20              // power-on reset: 2^POR_BITS clocks of 25 MHz (42 ms); the test bench shortens it
 ) (
@@ -93,6 +95,9 @@ module fcl_top #(
     wire [6:0] osd_data;
     wire [9:0] dot_x, dot_y;
     wire [40:0] hud;
+    wire [34:0] blob_cfg;
+    wire [296:0] blob_res;
+    wire        blob_box;
     assign {srv_pwm6, srv_pwm5, srv_pwm4, srv_pwm3, srv_pwm2, srv_pwm1} = servo;
     assign {led1, led0} = led;
 
@@ -103,7 +108,8 @@ module fcl_top #(
         .btn_n({btn2_n, btn1_n, btn_pwr_n}), .int_in({tof_int, baro_int, mag_drdy, imu_int2, imu_int1}),
         .led(led), .tof_xshut(tof_xshut), .shutdown(shutdown), .servo(servo), .aux(aux),
         .osd_we(osd_we), .osd_addr(osd_addr), .osd_data(osd_data),
-        .dot_x(dot_x), .dot_y(dot_y), .dot_on(dot_on), .dot_inside(dot_inside), .hud(hud));
+        .dot_x(dot_x), .dot_y(dot_y), .dot_on(dot_on), .dot_inside(dot_inside), .hud(hud),
+        .blob_cfg(blob_cfg), .blob_res(blob_res));
 
     // ---- camera design; its key inputs are active low
     wire own = aux[3];
@@ -130,10 +136,12 @@ module fcl_top #(
         .LCD_RESET_N(LCD_RESET_N), .LCD_SPI_CS_N(LCD_SPI_CS_N), .LCD_SPI_CLK(LCD_SPI_CLK), .LCD_SPI_DC(LCD_SPI_DC),
         .LCD_SPI_MOSI(LCD_SPI_MOSI), .LCD_BL_EN(LCD_BL_EN), .led(c_led), .debug_OUT(pix_clk));
 
-    // ---- overlay between the camera design and the panel
+    // ---- object finder and overlay between the camera design and the panel
     assign LCD_PCLK = c_pclk;
+    fcl_blob #(.BITS(6)) blob (
+        .pix_clk(pix_clk), .de(c_de), .vs(c_vs), .rgb({c_r, c_g, c_b}), .cfg(blob_cfg), .box(blob_box), .result(blob_res));
     fcl_osd_stream #(.BITS(6), .FONT_FILE("font16x32.hex")) osd (
-        .pix_clk(pix_clk), .de(c_de), .hs(c_hs), .vs(c_vs), .rgb({c_r, c_g, c_b}),
+        .pix_clk(pix_clk), .de(c_de), .hs(c_hs), .vs(c_vs), .rgb(blob_box ? 18'h3FFC0 : {c_r, c_g, c_b}),
         .de_o(LCD_DE), .hs_o(LCD_HS), .vs_o(LCD_VS), .rgb_o({LCD_R, LCD_G, LCD_B}),
         .wclk(clk_25mhz), .char_we(osd_we), .char_addr(osd_addr), .char_data(osd_data),
         .dot_x(dot_x), .dot_y(dot_y), .dot_on(dot_on), .dot_inside(dot_inside), .hud(hud));

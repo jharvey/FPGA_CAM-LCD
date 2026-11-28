@@ -21,6 +21,10 @@
 //   0x29 OSD_HUD   flags (bit 0 reticle, 1 horizon, 2 compass tape),
 //                  a(2), b(2), c(2) signed (the horizon line, see fpga/osd/fcl_osd.v),
 //                  tape (0-31)                                     -> status
+//   0x2A BLOB_CFG  flags (bit 0 find objects, bit 1 frame them), a(2), b(2), c(2) signed: objects are looked for
+//                  where a*dx + b*dy + 128*c < 0 (fpga/osd/fcl_blob.v)  -> status
+//   0x2B BLOBS     -   -> valid mask, overflow, 8 x 5 bytes {y1, x1, y0, x0} (9 bits each, little-endian): the boxes
+//                  of the last picture (fpga/osd/blob_model.py: pack)
 // Sent without being asked:
 //   0x30 SAMPLE    slot, t_us(4), data[rlen], status      a scheduled read, time-stamped when it started
 //   0x31 ADC       t_us(4), 8 x code(2)                   inputs 0..7
@@ -64,7 +68,10 @@ module fcl_bridge #(
     output reg  [9:0]  dot_y,
     output reg         dot_on,
     output reg         dot_inside,
-    output reg  [40:0] hud               // {tape[4:0], c[10:0], b[10:0], a[10:0], flags[2:0]}
+    output reg  [40:0] hud,              // {tape[4:0], c[10:0], b[10:0], a[10:0], flags[2:0]}
+    // object finder (fcl_blob.v), pixel-clock side: taken over by fcl_blob / read here when two samples agree
+    output reg  [34:0] blob_cfg,         // {c[10:0], b[10:0], a[10:0], draw, on}
+    input  wire [296:0] blob_res         // {over, valid[7:0], 8 x {y1, x1, y0, x0}}
 );
     localparam integer UDIV = (CLK_HZ + BAUD / 2) / BAUD;         // clocks per UART bit
     localparam integer USDIV = CLK_HZ / 1000000;                  // clocks per microsecond
@@ -320,13 +327,14 @@ module fcl_bridge #(
     // the data bytes collected in a small RAM (I2C read data, ADC codes).
     localparam E_IDLE = 0, E_CMD = 1, E_I2C_S = 2, E_I2C_AW = 3, E_I2C_R0 = 4, E_I2C_R1 = 5, E_I2C_WD = 6, E_I2C_RS = 7,
                E_I2C_AR = 8, E_I2C_RD = 9, E_I2C_P = 10, E_PAD = 11, E_FIN = 12, E_SEND = 13, E_SENDW = 14,
-               E_ADC_CNV = 15, E_ADC_LO = 16, E_ADC_HI = 17, E_ADC_NEXT = 18, E_OSD = 19, E_ADC_B2 = 20;
+               E_ADC_CNV = 15, E_ADC_LO = 16, E_ADC_HI = 17, E_ADC_NEXT = 18, E_OSD = 19, E_ADC_B2 = 20,
+               E_BLOB0 = 21, E_BLOB1 = 22, E_BLOB2 = 23;
     reg [4:0]  e;
     reg [7:0]  pre [0:5];
     reg [2:0]  pre_n;
-    reg [7:0]  fb [0:31];
+    reg [7:0]  fb [0:63];
     reg        fb_we;
-    reg [4:0]  fb_wa;
+    reg [5:0]  fb_wa;
     reg [7:0]  fb_wd;
     reg [5:0]  fbn, fb_end;
     reg [7:0]  fb_type;
@@ -340,6 +348,13 @@ module fcl_bridge #(
     reg [4:0]  a_bit;
     reg [15:0] a_sr, a_out, a_div;
     reg [5:0]  o_i;
+    reg [335:0] b_snap;                                            // the 0x2B answer, shifted out a byte at a time
+    wire [335:0] b_pk;
+    assign b_pk[15:0] = {7'b0, blob_res[296], blob_res[295:288]};
+    genvar gi;
+    generate for (gi = 0; gi < 8; gi = gi + 1) begin : bpk
+        assign b_pk[16 + 40 * gi +: 40] = {4'b0, blob_res[36 * gi +: 36]};
+    end endgenerate
     // frame sender
     reg [5:0]  sn;
     reg [2:0]  sh, pn;
@@ -348,7 +363,7 @@ module fcl_bridge #(
     integer    ci;
 
     wire [1:0] first_slot = s_pend[0] ? 2'd0 : s_pend[1] ? 2'd1 : s_pend[2] ? 2'd2 : 2'd3;
-    wire [7:0] fb_q = fb[sn[4:0]];
+    wire [7:0] fb_q = fb[sn];
     wire [7:0] s_len = {2'b00, fbn} + {5'b0, pre_n};
     always @(posedge clk) if (fb_we) fb[fb_wa] <= fb_wd;
     always @* cmd_ra = (e == E_OSD) ? o_i : x_wptr;
@@ -364,7 +379,7 @@ module fcl_bridge #(
     endtask
     task put;                                                      // one data byte into the frame
         input [7:0] d;
-        begin fb_we <= 1; fb_wa <= fbn[4:0]; fb_wd <= d; fbn <= fbn + 1; end
+        begin fb_we <= 1; fb_wa <= fbn; fb_wd <= d; fbn <= fbn + 1; end
     endtask
 
     always @(posedge clk) begin
@@ -372,7 +387,7 @@ module fcl_bridge #(
         fb_we <= 0;
         if (rst) begin
             e <= E_IDLE; op_on <= 0; snd_busy <= 0; adc_cnv <= 1; adc_sck <= 0; adc_din <= 0;
-            led <= 0; aux <= 0; tof_xshut <= 0; out_shutdown <= 0; dot_on <= 0; dot_inside <= 0; dot_x <= 240; dot_y <= 240; hud <= 0;
+            led <= 0; aux <= 0; tof_xshut <= 0; out_shutdown <= 0; dot_on <= 0; dot_inside <= 0; dot_x <= 240; dot_y <= 240; hud <= 0; blob_cfg <= 0;
             for (ci = 0; ci < 6; ci = ci + 1) sv_us[ci] <= 0;
         end else begin
             // ---- frame sender: A5 5A type len prefix data crc
@@ -430,6 +445,8 @@ module fcl_bridge #(
                     8'h26: begin o_i <= 2; e <= E_OSD; end
                     8'h27: begin dot_x <= {hd[1][1:0], hd[0]}; dot_y <= {hd[3][1:0], hd[2]}; dot_on <= hd[4][0]; dot_inside <= hd[4][1]; end
                     8'h29: hud <= {hd[7][4:0], hd[6][2:0], hd[5], hd[4][2:0], hd[3], hd[2][2:0], hd[1], hd[0][2:0]};
+                    8'h2A: blob_cfg <= {hd[6][2:0], hd[5], hd[4][2:0], hd[3], hd[2][2:0], hd[1], hd[0][1:0]};
+                    8'h2B: begin pre_n <= 0; e <= E_BLOB0; end
                     8'h28: begin fb_type <= 8'h32; stamp(3'd0); pre[4] <= {5'b0, btn_db}; pre[5] <= {3'b0, int_s1}; pre_n <= 6; end
                     default: pre[0] <= 8'hFF;
                 endcase
@@ -440,6 +457,17 @@ module fcl_bridge #(
                 else begin
                     osd_we <= 1; osd_addr <= {hd[1][0], hd[0]} + {3'b0, o_i} - 9'd2; osd_data <= cmd_q[6:0]; o_i <= o_i + 1;
                 end
+            end
+
+            // ---- the object finder's boxes: taken when two samples in a row agree, then 42 bytes
+            E_BLOB0: begin b_snap <= b_pk; e <= E_BLOB1; end
+            E_BLOB1: begin
+                if (b_pk != b_snap) b_snap <= b_pk;
+                else begin o_i <= 0; e <= E_BLOB2; end
+            end
+            E_BLOB2: begin
+                if (o_i == 6'd42) e <= E_SEND;
+                else begin put(b_snap[7:0]); b_snap <= {8'd0, b_snap[335:8]}; o_i <= o_i + 1; end
             end
 
             // ---- I2C transaction: [START addr+W reg.. wdata..] [START addr+R data..] STOP

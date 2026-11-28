@@ -33,13 +33,18 @@ module fcl_bridge_tb;
     wire [9:0] dot_x, dot_y;
     wire       dot_on, dot_inside;
     wire [40:0] hud;
+    wire [34:0] blob_cfg;
+    // the object finder's answer: slots 0, 2 and 7 hold boxes, overflow set (the same as TEST_BLOBS in test_bridge.py)
+    wire [296:0] blob_res = {1'b1, 8'b1000_0101, 9'd300, 9'd420, 9'd290, 9'd400, 144'd0,
+                             9'd122, 9'd250, 9'd118, 9'd231, 36'd0, 9'd45, 9'd60, 9'd40, 9'd10};
 
     fcl_bridge dut (.clk(clk), .rst(rst), .uart_rx(host_tx), .uart_tx(dut_tx),
         .scl_i(scl), .scl_oe(scl_oe), .sda_i(sda), .sda_oe(sda_oe),
         .adc_cnv(adc_cnv), .adc_sck(adc_sck), .adc_din(adc_din), .adc_sdo(adc_sdo),
         .btn_n(~btn), .int_in(ints), .led(led), .tof_xshut(tof_xshut), .shutdown(shutdown), .servo(servo), .aux(aux),
         .osd_we(osd_we), .osd_addr(osd_addr), .osd_data(osd_data),
-        .dot_x(dot_x), .dot_y(dot_y), .dot_on(dot_on), .dot_inside(dot_inside), .hud(hud));
+        .dot_x(dot_x), .dot_y(dot_y), .dot_on(dot_on), .dot_inside(dot_inside), .hud(hud),
+        .blob_cfg(blob_cfg), .blob_res(blob_res));
 
     // ---------------------------------------------------------------- I2C devices
     reg [7:0]  mem8 [0:767];                             // three devices x 256 registers
@@ -128,6 +133,8 @@ module fcl_bridge_tb;
     end endgenerate
     always @(led or tof_xshut or shutdown) if (!rst) $display("OUT %0d %0d %0d %0d", $rtoi($realtime / 1000.0), led, tof_xshut, shutdown);
     always @(aux) if (!rst) $display("AUX %0d", aux);
+    always @(blob_cfg) if (!rst) $display("BLOBCFG %0d %0d %0d %0d", blob_cfg[1:0], $signed(blob_cfg[12:2]),
+                                          $signed(blob_cfg[23:13]), $signed(blob_cfg[34:24]));
     always @(hud) if (!rst) $display("HUD %0d %0d %0d %0d %0d", hud[2:0], $signed(hud[13:3]), $signed(hud[24:14]), $signed(hud[35:25]), hud[40:36]);
     always @(dot_x or dot_y or dot_on or dot_inside) if (!rst) $display("DOT %0d %0d %0d %0d", dot_x, dot_y, dot_on, dot_inside);
 

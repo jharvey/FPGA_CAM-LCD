@@ -114,7 +114,7 @@ class Count(fcl_app.App):
 n = r.sim.hubpy.apps.add(Count())
 r.cmd("mode %d" % n, "key B2", "key B2")
 r.go(0.5)
-check(n == 5 and r.row(5) == "2 PRESSES", "a page added with apps.add(): page %d shows '%s'" % (n, r.row(5)))
+check(n == 6 and r.row(5) == "2 PRESSES", "a page added with apps.add(): page %d shows '%s'" % (n, r.row(5)))
 r.cmd("key B1")
 r.go(0.3)
 check(r.t["mode"] == 0 and r.row(4) == "" and r.lcd.get(4) == "", "B1 on the last page: back to the overview, rows given back")
@@ -262,9 +262,38 @@ r.cmd("points clear", "sim set dist 2000", "mode 0")
 r.go(0.3)
 check(not sv.pts, "points clear")
 
+# ---- drone ranging: the FPGA's object finder answers with boxes set here (bridge_model); the page turns them into
+# distances under each box
+import fcl_calc     # noqa: E402
+r4 = Rig()
+r4.cmd("sim buttons off", "sim set heading 40", "sim set pitch 2", "sim set roll 0")
+r4.go(1.0)
+m4 = r4.sim.model
+m4.blobs = [(200, 150, 215, 155), (300, 40, 400, 90), (100, 180, 102, 182), None, None, None, None, None]
+r4.cmd("mode 5")
+r4.go(3.0)
+grid = r4.sim.state["osd"]
+ok, a, b, c, tape = fcl_calc.hud_values(40, 2, 0)
+d = [x for x in r4.seen.get("D", []) if x[0] == "2"]
+check(m4.edges and m4.threshold == (-36) & 255 and m4.blob_cfg[0] == 3 and abs(m4.blob_cfg[3] - fcl_calc.blob_line(c)) <= 4,
+      "DRONES page: edge view, threshold 9 steps down, object finder on above the horizon (line c %d)" % m4.blob_cfg[3])
+check(r4.row(12) == "DRONES  2 SEEN" and grid[5][10:14] == "89FT" and ">460FT" in grid[6] and d,
+      "DRONES page: 2 of 3 boxes are drones (a cloud left out), '89FT' under the 16 px box, '>460FT' under the 3 px one, "
+      "$D line %s" % (",".join(d[-1][:8]) if d else None))
+r4.cmd("key B2")
+r4.go(0.5)
+check("27M" in r4.sim.state["osd"][5], "DRONES page: B2 switches to metres ('%s')" % r4.sim.state["osd"][5].strip())
+r4.cmd("drone 1.22")
+r4.go(0.5)
+check("54M" in r4.sim.state["osd"][5] and r4.seen["R"][-1][1].startswith("drone 1.22 m"), "drone 1.22: twice the width, twice the distance")
+r4.cmd("mode 0")
+r4.go(3.0)
+check(not m4.edges and m4.threshold == 0 and m4.blob_cfg[0] == 0 and "M" not in r4.sim.state["osd"][5],
+      "leaving the DRONES page: threshold and camera view back, object finder off, distances gone")
+
 # ---- the example of a page of your own (fcl_user_example.py), loaded as fcl_user.py would be on the unit
 r3 = Rig(user="fcl_user_example")
-r3.cmd("sim buttons off", "sim set alt 0", "mode 5")
+r3.cmd("sim buttons off", "sim set alt 0", "mode 6")
 r3.go(3.0)
 first = r3.row(5)
 r3.cmd("key B2", "sim set alt 2")

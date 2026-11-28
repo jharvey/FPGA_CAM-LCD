@@ -108,6 +108,20 @@ The compass is good to a few degrees, which moves a corner by a few centimetres 
 of the sides suffer less than their directions. Up to 60 points are kept until you clear them (menu
 **Clear points**, or `points clear`); `points` lists them again. Calibrate the compass first.
 
+### Drones
+
+Distance to a small drone in the sky, from how wide it looks. The page turns the edge view on with a low threshold;
+the FPGA frames each small object above the horizon in yellow and the unit writes its distance under it.
+
+| | |
+|---|---|
+| ![drones](manual/fpga_drones.png) | Hold the drone in view above the horizon. Each frame gets its distance in feet (B2: metres). `>460FT` means the drone is under 3 pixels wide: further than that, size unknown. Rows 12 and 13 show how many are seen and the width assumed (0.61 m, a 2 ft drone; `drone 0.35` over USB sets another). Leaving the page puts the view and the threshold back. |
+
+How far it reaches: a 2 ft drone is about 17 pixels wide at 80 ft, 9 at 160 ft, 3 at 320 ft. In the simulation
+(`doc/fw/fpga_drones_sim.mp4`) 80 ft read as 74 to 84 ft, 160 ft as 161 to 167 ft, 320 ft as 400 to 460 ft or
+"far", and a drone at 640 ft was not seen. A drone of another size reads wrong in proportion: a 1 ft drone at 80 ft
+reads 40 ft. A bird or anything else small above the horizon gets a distance too.
+
 ## Menu
 
 Hold B1 for 0.7 s. B1 moves down, B2 selects, holding B1 again (or `Exit`) closes it.

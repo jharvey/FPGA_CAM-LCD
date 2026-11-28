@@ -7,6 +7,7 @@
 # Pages:  0 Overview (the standard overlay; B2 = recording mark)     2 Height (of an object, from two sightings)
 #         1 Level (pitch, roll, slope)                               3 Bearing (mark a direction, come back to it)
 #         4 Survey (points from heading, pitch and distance: a room's corners give its plan and area)
+#         5 Drones (the FPGA finds small objects in the sky; their width gives the distance to a drone of known size)
 # Add your own with apps.add(MyApp()): see doc/DEVELOPER_GUIDE.md and the example at the end of that guide.
 #
 # Graphics drawn by the FPGA under the text: RETICLE (a cross at the centre), HORIZON (a line that stays level with
@@ -88,6 +89,10 @@ class Unit:
 
     def view(self, edges):
         self.hub.view(edges)
+
+    def threshold(self, step):
+        """edge view's threshold one step (4) up (+1) or down (-1)"""
+        self.hub.threshold(step)
 
     def overlay(self, mask):
         self.hub.overlay(mask)
@@ -275,6 +280,51 @@ class Survey(App):
         put(H_ROW, "MEMORY FULL" if n >= self.MAX else "B2 = POINT" if d is not None else "OUT OF RANGE")
 
 
+class Drones(App):
+    """Drone ranging.  The page switches to the edge view and lowers the edge threshold (by STEPS steps, to 12 from
+    the start-up 48) so that small dark objects against the sky give edges; the FPGA frames every small group of edge
+    pixels above the horizon (fpga/osd/fcl_blob.v) and the hub reads the boxes 20 times a second.  A box's width
+    gives the distance to a drone of the set width (USB command `drone <metres>`, 0.61 m = 2 ft): the distance is
+    written under each box.  B2 switches feet / metres.  Leaving the page puts threshold and view back.
+    Reach for a 2 ft drone with this camera: about 350 ft (4 pixels); further ones show as ">390FT" while seen."""
+    name = "DRONES"
+    hud = HORIZON
+    ranging = True
+    STEPS = 9
+
+    def __init__(self):
+        self.feet = True
+        self.edges_before = None
+        self._line, self._line_t = None, -1000
+
+    def start(self, unit):
+        self.edges_before = unit.hub.edges
+        unit.view(True)
+        for _ in range(self.STEPS):
+            unit.threshold(-1)
+
+    def stop(self, unit):
+        for _ in range(self.STEPS):
+            unit.threshold(1)
+        unit.view(bool(self.edges_before))
+
+    def button(self, unit):
+        self.feet = not self.feet
+
+    def draw(self, unit, put):
+        ds = unit.hub.drones
+        put(12, "%s  %d SEEN" % (self.name, len(ds)))
+        put(13, "%.2fM WIDE  B2 = %s" % (unit.hub.drone_m, "M" if self.feet else "FT"))
+        line = "$D,%d" % len(ds) + "".join(",%d,%d,%d,%d,%.1f,%d" % (x0, y0, x1, y1, m, far) for x0, y0, x1, y1, m, far in ds)
+        now = unit.time_ms()
+        if line != self._line and now - self._line_t >= 200:
+            self._line, self._line_t = line, now
+            unit.line(line)
+
+    def marks(self, unit):
+        return fcl_calc.drone_marks(unit.hub.drones, self.feet)
+
+
 class Apps:
     """Pages, menu and the keys.  The hub calls key(), compose() and report()."""
 
@@ -282,7 +332,8 @@ class Apps:
         self.hub, self.plat = hub, plat
         self.unit = Unit(hub, plat)
         self.survey = Survey()
-        self.pages = [None, Level(), Height(), Bearing(), self.survey]       # page 0 is the overview: no app
+        self.drones = Drones()
+        self.pages = [None, Level(), Height(), Bearing(), self.survey, self.drones]   # page 0 is the overview: no app
         self.menu_open = False
         self.sel = 0
         self.rows = {}               # LCD rows written by the page or the menu in the last frame
@@ -378,6 +429,12 @@ class Apps:
         if self.pages[n] is not None:
             self.pages[n].start(self.unit)
 
+    def ranging(self):
+        """True while the page that shows asks for the FPGA's object finder (and the menu is closed)"""
+        hub = self.hub
+        app = self.pages[hub.mode_n] if hub.mode_n < len(self.pages) else None
+        return not self.menu_open and app is not None and getattr(app, "ranging", False)
+
     def hud_flags(self):
         """graphics for the page that shows now: none under the menu"""
         if self.menu_open:
@@ -415,6 +472,10 @@ class Apps:
             c = (fcl_calc.OSD_COLS - len(s)) // 2
             grid[r] = " " * c + s + " " * (fcl_calc.OSD_COLS - c - len(s))
             shown[r] = grid[r].rstrip()
+        if not self.menu_open and app is not None and hasattr(app, "marks"):     # text at given cells (drone distances)
+            for r, c, s in app.marks(self.unit):
+                if 0 <= r < fcl_calc.OSD_ROWS:
+                    grid[r] = (grid[r][:c] + s + grid[r][c + len(s):])[:fcl_calc.OSD_COLS]
         self.rows = shown                # as on the LCD: leading spaces kept, so a reader need not centre again
         return grid
 

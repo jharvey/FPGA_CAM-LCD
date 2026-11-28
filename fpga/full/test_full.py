@@ -229,8 +229,29 @@ def main():
     build = os.path.join(HERE, "sim_photo" if photo else "sim")
     if photo:
         PHOTO = load_photo()
-    os.makedirs(build, exist_ok=True)
     again = "--analyse" in sys.argv
+    want = prepare(build, again)
+    stim, grid = stimulus(end_ms * 1000)
+    if again:
+        out = open(os.path.join(build, "tb_stdout.txt")).read()
+        return analyse(build, out, grid, want, end_ms)
+    open(os.path.join(build, "tb_stim.txt"), "w", newline="\n").write("\n".join(stim) + "\n")
+    if photo:
+        open(os.path.join(build, "tb_photo.hex"), "w", newline="\n").write("\n".join("%04x" % w for w in PHOTO) + "\n")
+    compile_tb(build)
+    t0 = time.time()
+    out = subprocess.run([tool("vvp"), "-n", "tb_full.vvp"] + (["+photo"] if photo else []), cwd=build, env=env(), stdout=subprocess.PIPE,
+                         stderr=subprocess.STDOUT).stdout.decode(errors="replace").replace("\r\n", "\n")
+    open(os.path.join(build, "tb_stdout.txt"), "w", newline="\n").write(out)
+    print("simulated %d ms in %.0f s" % (end_ms, time.time() - t0))
+    sys.stdout.flush()
+    return analyse(build, out, grid, want, end_ms)
+
+
+def prepare(build, again=False):
+    """generate the camera design's Verilog into build and make the simulation copy main_sim.v;
+    -> the camera set-up register writes the project lists"""
+    os.makedirs(build, exist_ok=True)
     for n in os.listdir(build):
         if n.startswith("tb_") and not again:
             os.remove(os.path.join(build, n))
@@ -250,24 +271,14 @@ def main():
     want = [(int(a, 16), int(b, 16)) for a, b in listed][:78]
     if not again:
         open(os.path.join(build, "v15a1ce.list"), "w", newline="\n").write("".join("16%s%s\n" % ab for ab in listed))  # as Yosys reads it
-    stim, grid = stimulus(end_ms * 1000)
-    if again:
-        out = open(os.path.join(build, "tb_stdout.txt")).read()
-        return analyse(build, out, grid, want, end_ms)
-    open(os.path.join(build, "tb_stim.txt"), "w", newline="\n").write("\n".join(stim) + "\n")
-    if photo:
-        open(os.path.join(build, "tb_photo.hex"), "w", newline="\n").write("\n".join("%04x" % w for w in PHOTO) + "\n")
+    return want
+
+
+def compile_tb(build):
     src = [os.path.join(HERE, "fcl_top_tb.v"), os.path.join(HERE, "sim_models.v"), "main_sim.v", "fcl_cam.v",
            os.path.join(HERE, "fcl_top.v"), os.path.join(FPGA, "bridge", "fcl_bridge.v"), os.path.join(FPGA, "osd", "fcl_osd.v"),
-           os.path.join(FPGA, "osd", "fcl_osd_stream.v")]
+           os.path.join(FPGA, "osd", "fcl_osd_stream.v"), os.path.join(FPGA, "osd", "fcl_blob.v")]
     subprocess.check_call([tool("iverilog"), "-g2005", "-o", "tb_full.vvp"] + src, cwd=build, env=env())
-    t0 = time.time()
-    out = subprocess.run([tool("vvp"), "-n", "tb_full.vvp"] + (["+photo"] if photo else []), cwd=build, env=env(), stdout=subprocess.PIPE,
-                         stderr=subprocess.STDOUT).stdout.decode(errors="replace").replace("\r\n", "\n")
-    open(os.path.join(build, "tb_stdout.txt"), "w", newline="\n").write(out)
-    print("simulated %d ms in %.0f s" % (end_ms, time.time() - t0))
-    sys.stdout.flush()
-    return analyse(build, out, grid, want, end_ms)
 
 
 def analyse(build, out, grid, want, end_ms):

@@ -77,6 +77,9 @@ class Hub:
         self.edges = False               # the LCD shows the edge view (the FPGA starts with the camera view)
         self._vk, self._vk_on, self._vk_t = [], 0, 0     # video keys: waiting, held now, time of the last change
         self.pan_target, self.pan_us = None, -1
+        self.drone_m = fcl_calc.DRONE_M          # drone ranging (page DRONES): the width looked for, metres
+        self.drones = []                         # fcl_calc.drone_ranges of the last picture
+        self._blob_cfg = (0, 0, 0, 0)
         self.apps = fcl_app.Apps(self, plat)     # pages and menu (fcl_app.py)
         bridge.on_sample, bridge.on_adc, bridge.on_inputs = self._sample, self._adc, self._inputs
 
@@ -418,6 +421,19 @@ class Hub:
         if hud != self.hud:
             self.hud = hud
             br.osd_hud(*hud)
+        if self.apps.ranging():                                     # drone ranging: the FPGA's object finder
+            ok, a, b, c, tape = fcl_calc.hud_values(hd, pt, rl, cfg["hfov"])
+            bc = (3, a, b, fcl_calc.blob_line(c))
+            if bc != self._blob_cfg:
+                self._blob_cfg = bc
+                br.blob_cfg(*bc)
+            r = br.blobs()
+            if r is not None:
+                self.drones = fcl_calc.drone_ranges(r[0], rl, cfg["hfov"], self.drone_m)
+        elif self._blob_cfg[0]:
+            self._blob_cfg = (0, 0, 0, 0)
+            br.blob_cfg(0, 0, 0, 0)
+            self.drones = []
         if self.follow_on:                                          # servo 1 holds the camera level
             us = int(min(2000, max(1000, 1500 + cfg["tilt_us"] * pt)))
             if us != self.servo_us:

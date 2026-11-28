@@ -53,7 +53,7 @@ if __name__ == "__main__":
     import fcl
     with fcl.connect("sim", realtime=False, user="lesson6_page") as u:
         plat = u.src.sim.plat                # the simulator's stand-in for the speaker: it lists the beeps asked for
-        u.page(5)                            # pages 0 to 4 are built in; ours is the next one
+        u.page(6)                            # pages 0 to 5 are built in; ours is the next one
         counts = []
         for mm in (1800, 1000, 300, 5000):
             u.command("sim set dist %d" % mm)

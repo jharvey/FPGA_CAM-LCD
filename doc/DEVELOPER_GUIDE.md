@@ -160,6 +160,24 @@ on a page is `hub.hud_mask | page.hud`, nothing while the menu is open. The USB 
 To add a shape: a flag bit and the pixel test in `fcl_osd.v` and in `hud_pixel`, a frame in `test_osd.py`, the
 bit's name in `fcl_calc.py` / `fcl_app.py` and in the `hud` command.
 
+## Drone ranging
+
+`fpga/osd/fcl_blob.v` watches the picture that goes to the overlay (in the edge view: the outlines) and keeps up to
+8 boxes of white pixels above a line `a*x + b*y + 128*c > 0` (the horizon, moved up a few pixels by
+`fcl_calc.blob_line`). A pixel joins a box within 3 pixels of it; boxes it touches merge. At the end of each picture
+the boxes are latched; bridge command 0x2B reads them (42 bytes), 0x2A sets the line and turns the finder and the
+yellow frames on. `fpga/osd/blob_model.py` is the same in Python and `fpga/osd/test_blob.py` compares the two.
+
+The ESP32 (`fcl_hubpy._telemetry`, only on a page with `ranging = True`) reads the boxes every telemetry frame;
+`fcl_calc.drone_ranges` turns a box's width (corrected for roll) into metres with the focal length 480 / 40 degrees
+= 687.5 px: `d = width_m * f / (px - 0.5)`. Under 3 pixels it is reported as a lower bound. The DRONES page (5)
+writes the distances under the boxes.
+
+`python fpga/full/sim_drones.py --run P R` / `--assemble` runs it through the whole FPGA design (two passes of 4
+parts, about 2.5 hours each with the 4 parts at once): four drones at 80, 160, 320 and 640 ft; pass 2 writes the
+distances the ESP32 computes from pass 1's answers, and its answers must equal pass 1's. `fpga/full/sim_video.py`
+does the same without drones for the horizon line (`doc/fw/fpga_horizon_sim.mp4`).
+
 ## From a PC: fcl.py
 
 ```python
@@ -313,6 +331,13 @@ the ESP32 itself: Xtensa machine code instead of x86, its memory, and its real p
   The SDRAM's own timing against the FPGA's pins (clock out, data back) is not checked by any tool here. A picture
   with wrong pixels on the first board would point at this; the lever is the phase of the SDRAM clock, which is
   the inverted memory clock today.
+- **The drone finder costs the memory clock its margin.** With `fcl_blob.v` in, nextpnr gives 89 to 99 MHz for
+  the 100 MHz memory clock over seeds 1 to 5 (111 MHz without it); the failing path is the camera's own SCCB
+  set-up logic and is mostly routing. The stored bitstream in `fpga/prebuilt/` is the one without the finder. The
+  pixel clock passes (21 MHz for 17.9), but `fcl_blob.v`'s single-cycle box table is its longest path.
+- **Tearing.** The camera design keeps one picture in the SDRAM, so the panel can read it while the camera writes
+  the next: in the horizon simulation 2 of 22 pictures show the top of one camera frame and the bottom of the next.
+  It shows when the view moves. A second picture buffer (the SDRAM has room) would remove it.
 - The camera capture, the SDRAM clock and the pixel clock of the camera project were changed on 2026-11-27
   (`fpga/IO_REMAP.md`, Clocks). The project's author should look at those three blocks in Icestudio.
 - The phone page's PIN is not encryption. HTTPS on the ESP32 would need certificates and more memory.

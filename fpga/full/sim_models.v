@@ -86,7 +86,10 @@ endmodule
 // ---- OV7670: takes its set-up over SCCB (every register write goes to tb_sccb.txt) and sends 640 x 480 RGB565
 // frames with the sensor's own timing: 784 pixels (1568 clocks) per line, 510 lines, pixel clock = xclk.
 // The picture: 40 x 40 pixel blocks, block (bx, by) has colour number (3 bx + 5 by) mod 16 of the table below; or,
-// with +photo, the 640 x 480 RGB565 words of tb_photo.hex (one per line, row by row).
+// with +photo, the 640 x 480 RGB565 words of tb_photo.hex (one per line, row by row); or, with +scene=K, K such
+// pictures from tb_scene.hex, picture n for the camera's frame n (the last one for later frames), used by
+// fpga/full/sim_video.py.  With +scene the model also prints CAMFRAME n at_us t when a frame starts and writes the
+// camera pins it drives (HREF, VSYNC, D[7:0]) at the end of line 260 of every frame to tb_campins.txt.
 module ov7670_model (
     input xclk, output pclk, output reg href, output reg vsync, output reg [7:0] db,
     input scl, inout sda
@@ -104,21 +107,35 @@ module ov7670_model (
     integer px = 0, ln = 0, frames = 0;
     integer xi, yi;
     reg [15:0] w;
-    reg [15:0] photo [0:640 * 480 - 1];
+    reg [15:0] photo [0:8 * 640 * 480 - 1];
     reg use_photo = 0;
+    integer nscene = 0, base = 0, fpins = 0;
     initial begin
         href = 0; vsync = 0; db = 0;
-        if ($test$plusargs("photo")) begin $readmemh("tb_photo.hex", photo); use_photo = 1; end
+        if ($test$plusargs("photo")) begin $readmemh("tb_photo.hex", photo, 0, 640 * 480 - 1); use_photo = 1; end
+        if ($value$plusargs("scene=%d", nscene)) begin
+            $readmemh("tb_scene.hex", photo, 0, nscene * 640 * 480 - 1);
+            use_photo = 1;
+            fpins = $fopen("tb_campins.txt", "w");
+        end
     end
+    always @(posedge xclk) if (fpins != 0 && ln == 260 && px >= 1236 && px < 1300)      // as the FPGA samples them
+        $fwrite(fpins, "%0d %0d %0d %0d %02x\n", frames, px, href, vsync, db);
     always @(negedge xclk) begin                 // the sensor changes its outputs on the falling edge of PCLK
         if (px == 1567) begin
             px = 0;
-            if (ln == 509) begin ln = 0; frames = frames + 1; end else ln = ln + 1;
+            if (ln == 509) begin
+                ln = 0; frames = frames + 1;
+                if (nscene > 0) begin
+                    base = (frames < nscene ? frames : nscene - 1) * 640 * 480;
+                    $display("CAMFRAME %0d at_us %0d", frames, $rtoi($realtime / 1000.0));
+                end
+            end else ln = ln + 1;
         end else px = px + 1;
         vsync <= (ln < 3);
         if (ln >= 20 && ln < 500 && px < 1280) begin
             xi = px / 2; yi = ln - 20;
-            w = use_photo ? photo[yi * 640 + xi] : colour((3 * (xi / 40) + 5 * (yi / 40)) % 16);
+            w = use_photo ? photo[base + yi * 640 + xi] : colour((3 * (xi / 40) + 5 * (yi / 40)) % 16);
             href <= 1;
             db <= px[0] ? w[7:0] : w[15:8];
         end else begin

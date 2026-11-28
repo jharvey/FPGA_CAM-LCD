@@ -17,7 +17,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import fcl_hub      # noqa: E402    (frame format and parser are shared with the old hub link)
 
 PING, I2C, SCHED, ADC, SERVO, OUT, OSD_TEXT, OSD_DOT, INPUTS, OSD_HUD = 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29
+BLOB_CFG, BLOBS = 0x2A, 0x2B
 SAMPLE, ADC_DATA, INPUT_DATA = 0x30, 0x31, 0x32
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "fpga", "osd"))
+import blob_model   # noqa: E402    (the object finder fcl_blob.v: answer format)
 
 
 class BridgeModel:
@@ -35,6 +38,9 @@ class BridgeModel:
         self.osd = [" "] * 450
         self.dot = (240, 240, 0, 0)
         self.hud = (0, 0, 0, 0, 0)          # graphics: flags, a, b, c, tape (11-bit signed a, b, c as the FPGA keeps them)
+        self.blob_cfg = (0, 0, 0, 0)        # object finder: flags, a, b, c
+        self.blobs, self.blob_over = [None] * blob_model.NBLOB, False      # its boxes of the last picture
+        self.blob_source = None             # f(blob_cfg) -> (slots, over): the PC simulator's own pictures
         self.btn = self.btn_sent = 0
         self.ints = 0
         self.hold_ms = 0
@@ -109,6 +115,14 @@ class BridgeModel:
                 s11 = lambda lo, hi: ((lo | (hi & 7) << 8) ^ 0x400) - 0x400         # noqa: E731
                 self.hud = (p[0] & 7, s11(p[1], p[2]), s11(p[3], p[4]), s11(p[5], p[6]), p[7] & 31)
                 self._send(typ, b"\x00")
+            elif typ == BLOB_CFG:
+                s11 = lambda lo, hi: ((lo | (hi & 7) << 8) ^ 0x400) - 0x400         # noqa: E731
+                self.blob_cfg = (p[0] & 3, s11(p[1], p[2]), s11(p[3], p[4]), s11(p[5], p[6]))
+                self._send(typ, b"\x00")
+            elif typ == BLOBS:
+                if self.blob_source:
+                    self.blobs, self.blob_over = self.blob_source(self.blob_cfg)
+                self._send(typ, blob_model.pack(self.blobs, self.blob_over))
             elif typ == INPUTS:
                 self._send(INPUT_DATA, self._t() + bytes((self.btn, self.ints)))
             else:
