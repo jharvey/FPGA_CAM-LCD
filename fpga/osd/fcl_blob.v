@@ -65,27 +65,45 @@ module fcl_blob #(
     wire [8:0] x = xc[8:0], y = yc[8:0];
     wire count = on && de && (&rgb) && xc >= MARGIN && xc < 480 - MARGIN && yc >= MARGIN && yc < 480 - MARGIN && e < 0;
 
+    // near: x + GAP >= x0, x - GAP <= x1, y - GAP <= y1.  The offsets go on the pixel once, not on every box; a
+    // counted pixel lies MARGIN >= GAP inside the picture, so x - GAP and y - GAP do not go below 0.
+    wire [8:0] xp = x + GAP, xm = x - GAP, ym = y - GAP;
     reg [7:0] near;
     reg [2:0] first, free;
     reg       any, has_free;
+    reg [8:0] vx0 [0:7], vy0 [0:7], vx1 [0:7];
+    reg [8:0] ax0 [0:3], ay0 [0:3], ax1 [0:3], bx0 [0:1], by0 [0:1], bx1 [0:1];
     reg [8:0] nx0, ny0, nx1;
     integer   i;
     always @* begin
-        for (i = 0; i < 8; i = i + 1)
-            near[i] = valid[i] && ({1'b0, x} + GAP >= {1'b0, x0[i]}) && ({1'b0, x} <= {1'b0, x1[i]} + GAP)
-                      && ({1'b0, y} <= {1'b0, y1[i]} + GAP);
+        for (i = 0; i < 8; i = i + 1) begin
+            near[i] = valid[i] && xp >= x0[i] && xm <= x1[i] && ym <= y1[i];
+            vx0[i] = near[i] ? x0[i] : 9'h1FF;                      // boxes not near take no part in the merge
+            vy0[i] = near[i] ? y0[i] : 9'h1FF;
+            vx1[i] = near[i] ? x1[i] : 9'h000;
+        end
         any = |near;
         first = 0;
         for (i = 7; i >= 0; i = i - 1) if (near[i]) first = i;
         has_free = ~&valid;
         free = 0;
         for (i = 7; i >= 0; i = i - 1) if (!valid[i]) free = i;
-        nx0 = x; ny0 = y; nx1 = x;
-        for (i = 0; i < 8; i = i + 1) if (near[i]) begin
-            if (x0[i] < nx0) nx0 = x0[i];
-            if (y0[i] < ny0) ny0 = y0[i];
-            if (x1[i] > nx1) nx1 = x1[i];
+        for (i = 0; i < 4; i = i + 1) begin                         // the merged box: a tree of 3 levels, then the pixel
+            ax0[i] = vx0[2 * i] < vx0[2 * i + 1] ? vx0[2 * i] : vx0[2 * i + 1];
+            ay0[i] = vy0[2 * i] < vy0[2 * i + 1] ? vy0[2 * i] : vy0[2 * i + 1];
+            ax1[i] = vx1[2 * i] > vx1[2 * i + 1] ? vx1[2 * i] : vx1[2 * i + 1];
         end
+        for (i = 0; i < 2; i = i + 1) begin
+            bx0[i] = ax0[2 * i] < ax0[2 * i + 1] ? ax0[2 * i] : ax0[2 * i + 1];
+            by0[i] = ay0[2 * i] < ay0[2 * i + 1] ? ay0[2 * i] : ay0[2 * i + 1];
+            bx1[i] = ax1[2 * i] > ax1[2 * i + 1] ? ax1[2 * i] : ax1[2 * i + 1];
+        end
+        nx0 = bx0[0] < bx0[1] ? bx0[0] : bx0[1];
+        ny0 = by0[0] < by0[1] ? by0[0] : by0[1];
+        nx1 = bx1[0] > bx1[1] ? bx1[0] : bx1[1];
+        if (x < nx0) nx0 = x;
+        if (y < ny0) ny0 = y;
+        if (x > nx1) nx1 = x;
     end
 
     integer k;
@@ -109,21 +127,29 @@ module fcl_blob #(
         end
     end
 
-    // ---- frames around the boxes of the last picture
-    reg hit;
-    reg [9:0] fx0, fx1, fy0, fy1;
+    // ---- frames around the boxes of the last picture, 2 pixels outside each box.  Only equality tests: the pixel
+    // position moved by 2 against the box's edges, and per box a flag for "between the left and right edge" (set at
+    // the left edge, cleared after the right one) and one for "between the top and bottom row".
+    wire [9:0] xc_p = xc + 10'd2, xc_m = xc - 10'd2, yc_p = yc + 10'd2, yc_m = yc - 10'd2;
+    reg  [7:0] ex0, ex1, ey0, ey1, inx, iny, stx = 0, sty = 0;
+    reg        hit;
     always @* begin
-        hit = 0;
         for (i = 0; i < 8; i = i + 1) begin
-            fx0 = {1'b0, result[36 * i +: 9]} - 10'd2;
-            fy0 = {1'b0, result[36 * i + 9 +: 9]} - 10'd2;
-            fx1 = {1'b0, result[36 * i + 18 +: 9]} + 10'd2;
-            fy1 = {1'b0, result[36 * i + 27 +: 9]} + 10'd2;
-            if (result[288 + i] && (((xc == fx0 || xc == fx1) && yc >= fy0 && yc <= fy1) ||
-                                    ((yc == fy0 || yc == fy1) && xc >= fx0 && xc <= fx1)))
-                hit = 1;
+            ex0[i] = xc_p == {1'b0, result[36 * i +: 9]};           // x = x0 - 2
+            ey0[i] = yc_p == {1'b0, result[36 * i + 9 +: 9]};       // y = y0 - 2
+            ex1[i] = xc_m == {1'b0, result[36 * i + 18 +: 9]};      // x = x1 + 2
+            ey1[i] = yc_m == {1'b0, result[36 * i + 27 +: 9]};      // y = y1 + 2
         end
+        inx = ex0 | stx;
+        iny = ey0 | sty;
+        hit = |(result[295:288] & (((ex0 | ex1) & iny) | ((ey0 | ey1) & inx)));
         box = draw && de && hit;
+    end
+    always @(posedge pix_clk) begin
+        if (!de) stx <= 0;
+        else stx <= (stx | ex0) & ~ex1;
+        if (!vs) sty <= 0;
+        else if (de_d && !de) sty <= (sty | ey0) & ~ey1;           // at the end of a line, from that line's yc
     end
 
     initial result = 0;

@@ -2,13 +2,13 @@ Info: constraining clock net 'clk_25mhz' to 25.00 MHz
 Info: constraining clock net 'cmos_pclk' to 24.00 MHz
 
 Info: Logic utilisation before packing:
-Info:     Total LUT4s:      7492/83640     8%
-Info:         logic LUTs:   5370/83640     6%
-Info:         carry LUTs:   1996/83640     2%
-Info:           RAM LUTs:     84/10455     0%
-Info:          RAMW LUTs:     42/20910     0%
+Info:     Total LUT4s:      9258/83640    11%
+Info:         logic LUTs:   6448/83640     7%
+Info:         carry LUTs:   2660/83640     3%
+Info:           RAM LUTs:    100/10455     0%
+Info:          RAMW LUTs:     50/20910     0%
 
-Info:      Total DFFs:      2308/83640     2%
+Info:      Total DFFs:      3463/83640     4%
 
 Info: Packing IOs..
 Info: $i2c_sda$iobuf_i: i2c_sda_$_TBUF__Y.Y
@@ -153,7 +153,7 @@ Info: Packing carries...
 Info: Packing LUTs...
 Info: Packing LUT5-7s...
 Info: Packing FFs...
-Info:     1111 FFs paired with LUTs.
+Info:     1705 FFs paired with LUTs.
 Info: Generating derived timing constraints...
 Info:     Input frequency of PLL 'cam.m.v9df384.pll_pix' is constrained to 25.0 MHz
 Info:     Derived frequency constraint of 17.9 MHz for net pix_clk_out$TRELLIS_IO_OUT
@@ -161,9 +161,9 @@ Info:     Input frequency of PLL 'cam.m.v3383b1.v32750d.pll_i' is constrained to
 Info:     Derived frequency constraint of 100.0 MHz for net cam.m.w25
 Info: Promoting globals...
 Info:     promoting clock net cmos_xclk$TRELLIS_IO_OUT to global network
-Info:     promoting clock net cam.m.w25 to global network
 Info:     promoting clock net pix_clk_out$TRELLIS_IO_OUT to global network
-Info: Checksum: 0x428b6821
+Info:     promoting clock net cam.m.w25 to global network
+Info: Checksum: 0x33458683
 
 Info: Device utilisation:
 Info: 	          TRELLIS_IO:   117/  365    32%
@@ -191,465 +191,660 @@ Info: 	             DQSBUFM:     0/   14     0%
 Info: 	     TRELLIS_ECLKBUF:     0/    8     0%
 Info: 	        ECLKBRIDGECS:     0/    2     0%
 Info: 	                DCSC:     0/    2     0%
-Info: 	          TRELLIS_FF:  2308/83640     2%
-Info: 	        TRELLIS_COMB:  8176/83640     9%
-Info: 	        TRELLIS_RAMW:    21/10455     0%
+Info: 	          TRELLIS_FF:  3463/83640     4%
+Info: 	        TRELLIS_COMB: 10212/83640    12%
+Info: 	        TRELLIS_RAMW:    25/10455     0%
 
 Info: Placed 120 cells based on constraints.
-Info: Creating initial analytic placement for 5369 cells, random placement wirelen = 668928.
-Info:     at initial placer iter 0, wirelen = 17013
-Info:     at initial placer iter 1, wirelen = 12470
-Info:     at initial placer iter 2, wirelen = 11310
-Info:     at initial placer iter 3, wirelen = 10870
-Info: Running main analytical placer, max placement attempts per cell = 14180475.
-Info:     at iteration #1, type ALL: wirelen solved = 10783, spread = 64004, legal = 67337; time = 0.71s
-Info:     at iteration #2, type ALL: wirelen solved = 14361, spread = 44947, legal = 49823; time = 0.61s
-Info:     at iteration #3, type ALL: wirelen solved = 15950, spread = 39967, legal = 45057; time = 0.59s
-Info:     at iteration #4, type ALL: wirelen solved = 17606, spread = 36573, legal = 43120; time = 0.61s
-Info:     at iteration #5, type ALL: wirelen solved = 18353, spread = 36687, legal = 43291; time = 0.63s
-Info:     at iteration #6, type ALL: wirelen solved = 19754, spread = 36203, legal = 43440; time = 0.56s
-Info:     at iteration #7, type ALL: wirelen solved = 20642, spread = 34610, legal = 41890; time = 0.56s
-Info:     at iteration #8, type ALL: wirelen solved = 21100, spread = 34949, legal = 42167; time = 0.57s
-Info:     at iteration #9, type ALL: wirelen solved = 21511, spread = 33992, legal = 41848; time = 0.59s
-Info:     at iteration #10, type ALL: wirelen solved = 21600, spread = 33958, legal = 42180; time = 0.64s
-Info:     at iteration #11, type ALL: wirelen solved = 22238, spread = 33500, legal = 41982; time = 0.44s
-Info:     at iteration #12, type ALL: wirelen solved = 22506, spread = 33966, legal = 42572; time = 0.46s
-Info:     at iteration #13, type ALL: wirelen solved = 22854, spread = 37208, legal = 43697; time = 0.47s
-Info:     at iteration #14, type ALL: wirelen solved = 23687, spread = 35676, legal = 43424; time = 0.46s
-Info: HeAP Placer Time: 12.05s
-Info:   of which solving equations: 6.36s
-Info:   of which spreading cells: 1.28s
-Info:   of which strict legalisation: 1.62s
+Info: Creating initial analytic placement for 7758 cells, random placement wirelen = 945832.
+Info:     at initial placer iter 0, wirelen = 15316
+Info:     at initial placer iter 1, wirelen = 11779
+Info:     at initial placer iter 2, wirelen = 11216
+Info:     at initial placer iter 3, wirelen = 10762
+Info: Running main analytical placer, max placement attempts per cell = 23963964.
+Info:     at iteration #1, type ALL: wirelen solved = 10579, spread = 92781, legal = 99773; time = 1.02s
+Info:     at iteration #2, type ALL: wirelen solved = 16378, spread = 69647, legal = 76383; time = 0.78s
+Info:     at iteration #3, type ALL: wirelen solved = 18225, spread = 63254, legal = 70843; time = 0.67s
+Info:     at iteration #4, type ALL: wirelen solved = 19409, spread = 62294, legal = 69413; time = 0.70s
+Info:     at iteration #5, type ALL: wirelen solved = 20931, spread = 62390, legal = 69554; time = 0.66s
+Info:     at iteration #6, type ALL: wirelen solved = 22082, spread = 59534, legal = 65929; time = 0.59s
+Info:     at iteration #7, type ALL: wirelen solved = 23338, spread = 61804, legal = 68583; time = 0.59s
+Info:     at iteration #8, type ALL: wirelen solved = 24692, spread = 60305, legal = 66276; time = 0.62s
+Info:     at iteration #9, type ALL: wirelen solved = 25805, spread = 57351, legal = 65496; time = 0.68s
+Info:     at iteration #10, type ALL: wirelen solved = 26222, spread = 58345, legal = 64730; time = 0.64s
+Info:     at iteration #11, type ALL: wirelen solved = 27554, spread = 57001, legal = 65423; time = 0.67s
+Info:     at iteration #12, type ALL: wirelen solved = 27915, spread = 55465, legal = 64966; time = 0.67s
+Info:     at iteration #13, type ALL: wirelen solved = 28835, spread = 54375, legal = 63804; time = 0.65s
+Info:     at iteration #14, type ALL: wirelen solved = 29140, spread = 54026, legal = 63211; time = 0.67s
+Info:     at iteration #15, type ALL: wirelen solved = 29475, spread = 52767, legal = 61813; time = 0.59s
+Info:     at iteration #16, type ALL: wirelen solved = 30481, spread = 54272, legal = 63108; time = 0.64s
+Info:     at iteration #17, type ALL: wirelen solved = 31559, spread = 53215, legal = 62892; time = 0.64s
+Info:     at iteration #18, type ALL: wirelen solved = 31997, spread = 52704, legal = 62181; time = 0.68s
+Info:     at iteration #19, type ALL: wirelen solved = 32915, spread = 54048, legal = 62251; time = 0.64s
+Info:     at iteration #20, type ALL: wirelen solved = 33428, spread = 54718, legal = 62413; time = 0.67s
+Info: HeAP Placer Time: 20.12s
+Info:   of which solving equations: 10.09s
+Info:   of which spreading cells: 2.54s
+Info:   of which strict legalisation: 2.63s
 
 Info: Running simulated annealing placer for refinement.
-Info:   at iteration #1: temp = 0.000000, timing cost = 1768, wirelen = 41848
-Info:   at iteration #5: temp = 0.000000, timing cost = 1453, wirelen = 34467
-Info:   at iteration #10: temp = 0.000000, timing cost = 1323, wirelen = 33080
-Info:   at iteration #15: temp = 0.000000, timing cost = 1302, wirelen = 32229
-Info:   at iteration #20: temp = 0.000000, timing cost = 1278, wirelen = 31845
-Info:   at iteration #25: temp = 0.000000, timing cost = 1258, wirelen = 31733
-Info:   at iteration #30: temp = 0.000000, timing cost = 1252, wirelen = 31685
-Info:   at iteration #30: temp = 0.000000, timing cost = 1249, wirelen = 31689 
-Info: SA placement time 43.40s
+Info:   at iteration #1: temp = 0.000000, timing cost = 3916, wirelen = 61813
+Info:   at iteration #5: temp = 0.000000, timing cost = 2860, wirelen = 51811
+Info:   at iteration #10: temp = 0.000000, timing cost = 2847, wirelen = 49536
+Info:   at iteration #15: temp = 0.000000, timing cost = 2815, wirelen = 48336
+Info:   at iteration #20: temp = 0.000000, timing cost = 2701, wirelen = 47775
+Info:   at iteration #25: temp = 0.000000, timing cost = 2785, wirelen = 47665
+Info:   at iteration #25: temp = 0.000000, timing cost = 2747, wirelen = 47670 
+Info: SA placement time 46.04s
 
-Info: Max frequency for clock                  '$glbnet$cam.m.w25': 85.62 MHz (FAIL at 100.00 MHz)
-Info: Max frequency for clock   '$glbnet$cmos_xclk$TRELLIS_IO_OUT': 50.39 MHz (PASS at 25.00 MHz)
-Info: Max frequency for clock '$glbnet$pix_clk_out$TRELLIS_IO_OUT': 60.34 MHz (PASS at 17.86 MHz)
+Info: Max frequency for clock                  '$glbnet$cam.m.w25': 82.22 MHz (FAIL at 100.00 MHz)
+Info: Max frequency for clock   '$glbnet$cmos_xclk$TRELLIS_IO_OUT': 51.26 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock '$glbnet$pix_clk_out$TRELLIS_IO_OUT': 28.39 MHz (PASS at 17.86 MHz)
 
 Info: Max delay <async>                                    -> <async>                                   : 1.32 ns
-Info: Max delay <async>                                    -> posedge $glbnet$cam.m.w25                 : 13.32 ns
-Info: Max delay <async>                                    -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 21.35 ns
-Info: Max delay posedge $glbnet$cam.m.w25                  -> <async>                                   : 13.00 ns
-Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 6.04 ns
-Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 2.44 ns
-Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> <async>                                   : 16.24 ns
-Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$cam.m.w25                 : 8.86 ns
-Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 10.78 ns
-Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> <async>                                   : 9.76 ns
-Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> posedge $glbnet$cam.m.w25                 : 2.32 ns
+Info: Max delay <async>                                    -> posedge $glbnet$cam.m.w25                 : 14.76 ns
+Info: Max delay <async>                                    -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 16.67 ns
+Info: Max delay posedge $glbnet$cam.m.w25                  -> <async>                                   : 16.00 ns
+Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 5.51 ns
+Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 2.80 ns
+Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> <async>                                   : 15.40 ns
+Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$cam.m.w25                 : 9.63 ns
+Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 14.08 ns
+Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> <async>                                   : 8.68 ns
+Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> posedge $glbnet$cam.m.w25                 : 2.56 ns
+Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 15.49 ns
 
 Info: Slack histogram:
-Info:  legend: * represents 15 endpoint(s)
-Info:          + represents [1,15) endpoint(s)
-Info: [ -1679,   1167) |***+
-Info: [  1167,   4013) |****************+
-Info: [  4013,   6859) |**********************+
-Info: [  6859,   9705) |***********+
-Info: [  9705,  12551) | 
-Info: [ 12551,  15397) | 
-Info: [ 15397,  18243) | 
-Info: [ 18243,  21089) |+
-Info: [ 21089,  23935) | 
-Info: [ 23935,  26781) |**+
-Info: [ 26781,  29627) |********************************************+
-Info: [ 29627,  32473) |**************************************************+
-Info: [ 32473,  35319) |***********************************+
-Info: [ 35319,  38165) |************************************************************ 
-Info: [ 38165,  41011) |****************************+
-Info: [ 41011,  43857) |****+
-Info: [ 43857,  46703) |***************+
-Info: [ 46703,  49549) |*****+
-Info: [ 49549,  52395) |*****+
-Info: [ 52395,  55241) |***********+
-Info: Checksum: 0x3cc4a0a0
+Info:  legend: * represents 20 endpoint(s)
+Info:          + represents [1,20) endpoint(s)
+Info: [ -2163,    708) |**+
+Info: [   708,   3579) |**********+
+Info: [  3579,   6450) |*********************+
+Info: [  6450,   9321) |********+
+Info: [  9321,  12192) | 
+Info: [ 12192,  15063) | 
+Info: [ 15063,  17934) | 
+Info: [ 17934,  20805) |+
+Info: [ 20805,  23676) |***+
+Info: [ 23676,  26547) |****************************+
+Info: [ 26547,  29418) |***************************************************+
+Info: [ 29418,  32289) |*************************************************+
+Info: [ 32289,  35160) |********************+
+Info: [ 35160,  38031) |************************************************************ 
+Info: [ 38031,  40902) |*************************************************+
+Info: [ 40902,  43773) |*************************+
+Info: [ 43773,  46644) |**********+
+Info: [ 46644,  49515) |***+
+Info: [ 49515,  52386) |******+
+Info: [ 52386,  55257) |*****************************+
+Info: Checksum: 0x020a78ad
 Info: Routing globals...
-Info:     routing clock net $glbnet$pix_clk_out$TRELLIS_IO_OUT using global 0
-Info:     routing clock net $glbnet$cam.m.w25 using global 1
+Info:     routing clock net $glbnet$cam.m.w25 using global 0
+Info:     routing clock net $glbnet$pix_clk_out$TRELLIS_IO_OUT using global 1
 Info:     routing clock net $glbnet$cmos_xclk$TRELLIS_IO_OUT using global 2
 
 Info: Routing..
 Info: Setting up routing queue.
-Info: Routing 26673 arcs.
+Info: Routing 34358 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      167        832 |  167   832 |     25911|       1.35       1.35|
-Info:       2000 |      467       1532 |  300   700 |     25302|       0.50       1.85|
-Info:       3000 |      732       2267 |  265   735 |     24699|       0.51       2.36|
-Info:       4000 |      936       3063 |  204   796 |     23972|       0.42       2.78|
-Info:       5000 |     1112       3887 |  176   824 |     23246|       0.41       3.19|
-Info:       6000 |     1336       4663 |  224   776 |     22901|       0.55       3.75|
-Info:       7000 |     1498       5501 |  162   838 |     22578|       0.40       4.15|
-Info:       8000 |     1668       6331 |  170   830 |     21853|       0.38       4.53|
-Info:       9000 |     1972       7027 |  304   696 |     21251|       0.43       4.96|
-Info:      10000 |     2284       7715 |  312   688 |     20602|       0.40       5.36|
-Info:      11000 |     2594       8405 |  310   690 |     19992|       0.50       5.86|
-Info:      12000 |     2887       9112 |  293   707 |     19378|       0.41       6.27|
-Info:      13000 |     3139       9846 |  252   734 |     18697|       0.44       6.71|
-Info:      14000 |     3451      10481 |  312   635 |     18071|       0.80       7.52|
-Info:      15000 |     3746      11160 |  295   679 |     17402|       0.40       7.91|
-Info:      16000 |     4012      11890 |  266   730 |     16709|       0.35       8.26|
-Info:      17000 |     4210      12654 |  198   764 |     15942|       0.40       8.66|
-Info:      18000 |     4392      13381 |  182   727 |     15149|       0.44       9.10|
-Info:      19000 |     4579      14094 |  187   713 |     14362|       0.38       9.48|
-Info:      20000 |     4749      14786 |  170   692 |     13553|       0.29       9.77|
-Info:      21000 |     4946      15482 |  197   696 |     12784|       0.35      10.12|
-Info:      22000 |     5142      16169 |  196   687 |     11999|       0.35      10.47|
-Info:      23000 |     5280      16911 |  138   742 |     11170|       0.36      10.83|
-Info:      24000 |     5496      17631 |  216   720 |     10422|       0.37      11.19|
-Info:      25000 |     5669      18371 |  173   740 |      9600|       0.33      11.52|
-Info:      26000 |     5883      19088 |  214   717 |      8835|       0.34      11.86|
-Info:      27000 |     6036      19863 |  153   775 |      7999|       0.33      12.20|
-Info:      28000 |     6181      20625 |  145   762 |      7150|       0.34      12.53|
-Info:      29000 |     6359      21337 |  178   712 |      6354|       0.36      12.89|
-Info:      30000 |     6533      22043 |  174   706 |      5547|       0.33      13.22|
-Info:      31000 |     6714      22744 |  181   701 |      4741|       0.33      13.55|
-Info:      32000 |     6897      23473 |  183   729 |      3939|       0.44      13.99|
-Info:      33000 |     7081      24203 |  184   730 |      3156|       0.57      14.56|
-Info:      34000 |     7232      25007 |  151   804 |      2327|       0.37      14.93|
-Info:      35000 |     7373      25720 |  141   713 |      1627|       0.37      15.30|
-Info:      36000 |     7406      26423 |   33   703 |       747|       0.38      15.68|
-Info:      36762 |     7420      26943 |   14   520 |         0|       0.30      15.98|
+Info:       1000 |      164        835 |  164   835 |     33564|       1.46       1.46|
+Info:       2000 |      492       1507 |  328   672 |     33041|       0.32       1.78|
+Info:       3000 |      871       2128 |  379   621 |     32530|       0.35       2.13|
+Info:       4000 |     1098       2901 |  227   773 |     32224|       0.33       2.46|
+Info:       5000 |     1449       3550 |  351   649 |     31648|       0.35       2.80|
+Info:       6000 |     1876       4123 |  427   573 |     31122|       0.35       3.16|
+Info:       7000 |     2329       4670 |  453   547 |     30759|       0.39       3.54|
+Info:       8000 |     2848       5151 |  519   481 |     30382|       0.39       3.93|
+Info:       9000 |     3277       5722 |  429   571 |     29956|       0.36       4.29|
+Info:      10000 |     3689       6310 |  412   588 |     29481|       0.38       4.68|
+Info:      11000 |     4132       6867 |  443   557 |     29038|       0.41       5.09|
+Info:      12000 |     4694       7305 |  562   438 |     28761|       0.42       5.51|
+Info:      13000 |     5316       7683 |  622   378 |     28661|       0.53       6.04|
+Info:      14000 |     5906       8093 |  590   410 |     28451|       0.46       6.50|
+Info:      15000 |     6493       8506 |  587   413 |     28205|       0.46       6.96|
+Info:      16000 |     6956       9043 |  463   537 |     27809|       0.40       7.36|
+Info:      17000 |     7426       9573 |  470   530 |     27393|       0.41       7.77|
+Info:      18000 |     7844      10155 |  418   582 |     26920|       0.39       8.16|
+Info:      19000 |     8295      10704 |  451   549 |     26457|       0.49       8.65|
+Info:      20000 |     8926      11073 |  631   369 |     26329|       0.55       9.20|
+Info:      21000 |     9579      11420 |  653   347 |     26232|       0.59       9.78|
+Info:      22000 |    10055      11944 |  476   524 |     25863|       0.44      10.23|
+Info:      23000 |    10351      12648 |  296   704 |     25672|       0.55      10.77|
+Info:      24000 |    10996      13003 |  645   355 |     25509|       0.59      11.36|
+Info:      25000 |    11487      13512 |  491   509 |     25105|       0.39      11.75|
+Info:      26000 |    12121      13878 |  634   366 |     24935|       0.62      12.38|
+Info:      27000 |    12647      14352 |  526   474 |     24601|       0.52      12.90|
+Info:      28000 |    13167      14832 |  520   480 |     24261|       0.47      13.36|
+Info:      29000 |    13540      15459 |  373   627 |     23724|       0.39      13.75|
+Info:      30000 |    13861      16050 |  321   591 |     23092|       0.29      14.05|
+Info:      31000 |    14305      16535 |  444   485 |     22589|       0.35      14.39|
+Info:      32000 |    14895      16899 |  590   364 |     22273|       0.41      14.81|
+Info:      33000 |    15472      17285 |  577   386 |     21945|       0.39      15.20|
+Info:      34000 |    15988      17742 |  516   457 |     21523|       0.43      15.62|
+Info:      35000 |    16444      18227 |  456   485 |     21030|       0.40      16.03|
+Info:      36000 |    16988      18671 |  544   444 |     20690|       0.49      16.52|
+Info:      37000 |    17421      19222 |  433   551 |     20215|       0.40      16.93|
+Info:      38000 |    17753      19878 |  332   656 |     19615|       0.39      17.32|
+Info:      39000 |    17997      20628 |  244   750 |     18883|       0.35      17.67|
+Info:      40000 |    18250      21352 |  253   724 |     18175|       0.36      18.04|
+Info:      41000 |    18515      22069 |  265   717 |     17487|       0.38      18.41|
+Info:      42000 |    18800      22737 |  285   668 |     16813|       0.39      18.81|
+Info:      43000 |    19012      23458 |  212   721 |     16052|       0.34      19.15|
+Info:      44000 |    19280      24126 |  268   668 |     15406|       0.45      19.60|
+Info:      45000 |    19531      24840 |  251   714 |     14702|       0.42      20.01|
+Info:      46000 |    19768      25559 |  237   719 |     14003|       0.42      20.43|
+Info:      47000 |    20011      26255 |  243   696 |     13285|       0.36      20.79|
+Info:      48000 |    20252      26938 |  241   683 |     12581|       0.36      21.15|
+Info:      49000 |    20500      27620 |  248   682 |     11914|       0.48      21.63|
+Info:      50000 |    20753      28294 |  253   674 |     11221|       0.54      22.17|
+Info:      51000 |    20979      28961 |  226   667 |     10502|       0.35      22.52|
+Info:      52000 |    21188      29676 |  209   715 |      9758|       0.37      22.88|
+Info:      53000 |    21452      30308 |  264   632 |      9098|       0.50      23.38|
+Info:      54000 |    21665      31022 |  213   714 |      8380|       0.40      23.78|
+Info:      55000 |    21936      31655 |  271   633 |      7731|       0.46      24.24|
+Info:      56000 |    22233      32262 |  297   607 |      7094|       0.39      24.63|
+Info:      57000 |    22459      32951 |  226   689 |      6347|       0.37      25.00|
+Info:      58000 |    22764      33613 |  305   662 |      5762|       0.56      25.56|
+Info:      59000 |    23016      34308 |  252   695 |      5073|       0.45      26.02|
+Info:      60000 |    23291      34962 |  275   654 |      4422|       0.56      26.57|
+Info:      61000 |    23552      35651 |  261   689 |      3750|       0.74      27.32|
+Info:      62000 |    23822      36335 |  270   684 |      3118|       0.68      28.00|
+Info:      63000 |    24114      37029 |  292   694 |      2472|       0.52      28.52|
+Info:      64000 |    24316      37658 |  202   629 |      1761|       0.50      29.02|
+Info:      65000 |    24359      38382 |   43   724 |       829|       0.31      29.33|
+Info:     0 arcs ripped up due to negative slack WNS=0.00ns TNS=0.00ns.
+Info:          0 |    24407      39023 |   48   641 |         0|       0.53      29.86|
 Info: Routing complete.
-Info: Router1 time 15.98s
-Info: Checksum: 0x2f6c1b83
+Info: Router1 time 29.86s
+Info: Checksum: 0xac5391d9
 
 Info: Critical path report for clock '$glbnet$cam.m.w25' (posedge -> posedge):
 Info: curr total
-Info:  0.5  0.5  Source cam.m.v50aef8.vb01cee.v65c4d4.r_grey_sync_TRELLIS_FF_Q_5.Q
-Info:  0.9  1.5    Net cam.m.v50aef8.vb01cee.v65c4d4.r_grey_sync[6] (87,18) -> (87,18)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_4_A0_LUT4_Z_1.A
+Info:  0.5  0.5  Source cam.m.v50aef8.vbdbe11.vf775c2.state_q_TRELLIS_FF_Q_2.Q
+Info:  1.0  1.5    Net cam.m.v50aef8.vbdbe11.vf775c2.cmd_d_LUT4_Z_A[1] (104,23) -> (104,24)
+Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.nxt_d_LUT4_Z_C_LUT4_Z.A
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
+Info:                  main.v:246.10-270.3
+Info:                  main.v:2436.18-2457.3
+Info:                  main.v:2530.12-2530.19
+Info:                  main.v:1937.10-1958.3
+Info:                  fcl_cam.v:58.10-113.6
+Info:  0.2  1.8  Source cam.m.v50aef8.vbdbe11.vf775c2.nxt_d_LUT4_Z_C_LUT4_Z.F
+Info:  1.4  3.2    Net cam.m.v50aef8.vbdbe11.vf775c2.cmd_d_LUT4_Z_B[2] (104,24) -> (106,21)
+Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.rw_en_q_LUT4_D.C
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  1.7  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_4_A0_LUT4_Z_1.F
-Info:  1.1  2.8    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_4_A0[4] (87,18) -> (85,19)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_Z_LUT4_Z_1.C
+Info:  0.2  3.4  Source cam.m.v50aef8.vbdbe11.vf775c2.rw_en_q_LUT4_D.F
+Info:  0.2  3.7    Net cam.m.v50aef8.vd61c04.cam_full_q_LUT4_D_C[4] (106,21) -> (106,21)
+Info:                Sink cam.m.v50aef8.vd61c04.cam_full_q_LUT4_D.C
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  3.1  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_Z_LUT4_Z_1.F
-Info:  0.9  4.0    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_Z[2] (85,19) -> (84,21)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_1_Z_LUT4_Z_1.D
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2241.22-2241.41
-Info:                  main.v:1926.10-1936.3
-Info:                  fcl_cam.v:58.10-113.6
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:59.22-59.24
-Info:  0.2  4.2  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_1_Z_LUT4_Z_1.F
-Info:  0.9  5.1    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_D_LUT4_D_1_Z[2] (84,21) -> (84,20)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB0.B
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2241.22-2241.41
-Info:                  main.v:1926.10-1936.3
-Info:                  fcl_cam.v:58.10-113.6
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:32.22-32.23
-Info:  0.4  5.5  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB0.FCO
-Info:  0.0  5.5    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_FCI_INT (84,20) -> (84,20)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB1.FCI
-Info:  0.0  5.5  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB1.FCO
-Info:  0.0  5.5    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_COUT[4] (84,20) -> (84,20)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2241.22-2241.41
-Info:                  main.v:1926.10-1936.3
-Info:                  fcl_cam.v:58.10-113.6
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  5.6  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCO
-Info:  0.0  5.6    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_FCI_INT (84,20) -> (84,20)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCI
-Info:  0.0  5.6  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCO
-Info:  0.0  5.6    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_COUT[6] (84,20) -> (85,20)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2241.22-2241.41
-Info:                  main.v:1926.10-1936.3
-Info:                  fcl_cam.v:58.10-113.6
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  5.7  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCO
-Info:  0.0  5.7    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_FCI_INT (85,20) -> (85,20)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCI
-Info:  0.0  5.7  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
-Info:  0.0  5.7    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_COUT[8] (85,20) -> (85,20)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2241.22-2241.41
-Info:                  main.v:1926.10-1936.3
-Info:                  fcl_cam.v:58.10-113.6
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  5.8  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0  5.8    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT (85,20) -> (85,20)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.0  5.8  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
-Info:  0.0  5.8    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_COUT[10] (85,20) -> (85,20)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2241.22-2241.41
-Info:                  main.v:1926.10-1936.3
-Info:                  fcl_cam.v:58.10-113.6
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  5.8  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT$CCU2_COMB0.FCO
-Info:  0.0  5.8    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT$CCU2_FCI_INT (85,20) -> (85,20)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT$CCU2_COMB1.FCI
-Info:  0.0  5.8  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT$CCU2_COMB1.FCO
-Info:  0.0  5.8    Net $nextpnr_CCU2C_178$CIN (85,20) -> (85,20)
-Info:                Sink $nextpnr_CCU2C_178$CCU2_COMB0.FCI
-Info:  0.4  6.3  Source $nextpnr_CCU2C_178$CCU2_COMB0.F
-Info:  0.7  6.9    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD[6] (85,20) -> (87,20)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
+Info:  0.2  3.9  Source cam.m.v50aef8.vd61c04.cam_full_q_LUT4_D.F
+Info:  0.7  4.6    Net cam.m.v50aef8.vd61c04.cam_full_q_LUT4_C_Z[2] (106,21) -> (106,23)
+Info:                Sink cam.m.v50aef8.vd61c04.sobel_full_q_LUT4_A.D
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.3  7.2  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:  1.5  8.6    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D[2] (87,20) -> (87,23)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_2_DI_LUT4_Z.D
+Info:  0.2  4.8  Source cam.m.v50aef8.vd61c04.sobel_full_q_LUT4_A.F
+Info:  0.9  5.7    Net cam.m.v50aef8.vbdbe11.vf775c2.rw_q_TRELLIS_FF_Q_CE[1] (106,23) -> (106,24)
+Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.cmd_d_LUT4_Z_A_LUT4_Z.B
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  8.9  Source cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_2_DI_LUT4_Z.F
-Info:  0.1  9.0    Net cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_2_DI (87,23) -> (87,23)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_2.DI
+Info:  0.2  5.9  Source cam.m.v50aef8.vbdbe11.vf775c2.cmd_d_LUT4_Z_A_LUT4_Z.F
+Info:  1.1  7.1    Net cam.m.v50aef8.vbdbe11.vf775c2.cmd_d_LUT4_Z_A[4] (106,24) -> (103,24)
+Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.cmd_d_LUT4_Z_A_LUT4_D.D
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2228.4-2243.7
-Info:                  main.v:1926.10-1936.3
-Info:                  fcl_cam.v:58.10-113.6
-Info:  0.0  9.0  Setup cam.m.v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_2.DI
-Info: 2.9 ns logic, 6.1 ns routing
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  7.3  Source cam.m.v50aef8.vbdbe11.vf775c2.cmd_d_LUT4_Z_A_LUT4_D.F
+Info:  1.0  8.3    Net cam.m.v50aef8.vbdbe11.vf775c2.cmd_d_LUT4_Z_A_LUT4_D_Z[4] (103,24) -> (102,21)
+Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.cmd_d_LUT4_Z_A_LUT4_D_Z_PFUMX_C0_BLUT_LUT4_Z.M
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.3  8.6  Source cam.m.v50aef8.vbdbe11.vf775c2.cmd_d_LUT4_Z_A_LUT4_D_Z_PFUMX_C0_BLUT_LUT4_Z.OFX
+Info:  1.0  9.5    Net cam.m.v50aef8.vbdbe11.vf775c2.cmd_d_LUT4_Z_A_LUT4_D_Z_PFUMX_C0_Z (102,21) -> (99,20)
+Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.delay_ctr_q_TRELLIS_FF_Q_12.CE
+Info:  0.0  9.5  Setup cam.m.v50aef8.vbdbe11.vf775c2.delay_ctr_q_TRELLIS_FF_Q_12.CE
+Info: 2.2 ns logic, 7.3 ns routing
 
 Info: Critical path report for clock '$glbnet$cmos_xclk$TRELLIS_IO_OUT' (posedge -> posedge):
 Info: curr total
-Info:  5.8  5.8  Source cam.m.v32ef04.vfa02b8.v21516f.ram.0.0.DOB5
-Info:  2.1  7.9    Net cam.m.v32ef04.vfa02b8.v21516f.ram.0.0_DOB5[1] (100,22) -> (108,7)
-Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.ram.0.0_DOB5_LUT4_Z_1.C
+Info:  5.8  5.8  Source cam.m.v32ef04.v50535c.v21516f.ram.0.0.DOB0
+Info:  1.9  7.7    Net cam.m.v32ef04.v50535c.v21516f.ram.0.0_DOB0[1] (80,22) -> (88,13)
+Info:                Sink cam.m.v32ef04.v285763.dout_3_LUT4_Z_7.C
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/brams_map.v:46.13-46.16
-Info:  0.2  8.1  Source cam.m.v32ef04.v10bcc8.v21516f.ram.0.0_DOB5_LUT4_Z_1.F
-Info:  0.6  8.8    Net cam.m.v32ef04.v10bcc8.v21516f.ram.0.0_DOB5[3] (108,7) -> (108,7)
-Info:                Sink cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_PFUMX_Z_1_ALUT_LUT4_Z.D
+Info:  0.2  7.9  Source cam.m.v32ef04.v285763.dout_3_LUT4_Z_7.F
+Info:  1.3  9.3    Net cam.m.v32ef04.w67[8] (88,13) -> (89,12)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_3$CCU2_COMB0.B
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
+Info:                  main.v:271.10-286.3
+Info:                  main.v:2886.13-2886.16
+Info:                  fcl_cam.v:58.10-113.6
+Info:  0.4  9.7  Source cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_3$CCU2_COMB0.FCO
+Info:  0.0  9.7    Net cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_3$CCU2_FCI_INT (89,12) -> (89,12)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_3$CCU2_COMB1.FCI
+Info:  0.0  9.7  Source cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_3$CCU2_COMB1.FCO
+Info:  0.0  9.7    Net cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_3_COUT[2] (89,12) -> (89,12)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
+Info:                  main.v:271.10-286.3
+Info:                  main.v:3462.11-3462.24
+Info:                  main.v:3213.18-3239.3
+Info:                  fcl_cam.v:58.10-113.6
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1  9.8  Source cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0  9.8    Net cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_2$CCU2_FCI_INT (89,12) -> (89,12)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_2$CCU2_COMB1.FCI
+Info:  0.0  9.8  Source cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0  9.8    Net cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_3_COUT[4] (89,12) -> (89,12)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
+Info:                  main.v:271.10-286.3
+Info:                  main.v:3462.11-3462.24
+Info:                  main.v:3213.18-3239.3
+Info:                  fcl_cam.v:58.10-113.6
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1  9.8  Source cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0  9.8    Net cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_1$CCU2_FCI_INT (89,12) -> (89,12)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_1$CCU2_COMB1.FCI
+Info:  0.0  9.8  Source cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0  9.8    Net cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0_3_COUT[6] (89,12) -> (90,12)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
+Info:                  main.v:271.10-286.3
+Info:                  main.v:3462.11-3462.24
+Info:                  main.v:3213.18-3239.3
+Info:                  fcl_cam.v:58.10-113.6
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1  9.9  Source cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0  9.9    Net cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0$CCU2_FCI_INT (90,12) -> (90,12)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.4 10.3  Source cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B_CCU2C_S0$CCU2_COMB1.F
+Info:  0.6 10.9    Net cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_C_LUT4_Z_B[7] (90,12) -> (90,12)
+Info:                Sink cam.m.v32ef04.v285763.state_d_LUT4_Z_B_LUT4_Z_D_LUT4_Z_1_C_LUT4_C_Z_LUT4_A.B
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
+Info:                  main.v:271.10-286.3
+Info:                  main.v:3462.11-3462.24
+Info:                  main.v:3213.18-3239.3
+Info:                  fcl_cam.v:58.10-113.6
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:34.26-34.27
+Info:  0.2 11.2  Source cam.m.v32ef04.v285763.state_d_LUT4_Z_B_LUT4_Z_D_LUT4_Z_1_C_LUT4_C_Z_LUT4_A.F
+Info:  0.6 11.8    Net cam.m.v32ef04.v285763.state_d_LUT4_Z_B_LUT4_Z_D_LUT4_Z_1_C_LUT4_C_Z_LUT4_A_Z[2] (90,12) -> (93,12)
+Info:                Sink cam.m.v32ef04.v285763.state_d_LUT4_Z_B_LUT4_Z_D_LUT4_Z_1_C_LUT4_C_Z_LUT4_A_Z_LUT4_D.D
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  9.0  Source cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_PFUMX_Z_1_ALUT_LUT4_Z.F
-Info:  0.0  9.0    Net cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_PFUMX_Z_1_ALUT (108,7) -> (108,7)
-Info:                Sink cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_PFUMX_Z_1_BLUT_LUT4_Z.F1
+Info:  0.2 12.0  Source cam.m.v32ef04.v285763.state_d_LUT4_Z_B_LUT4_Z_D_LUT4_Z_1_C_LUT4_C_Z_LUT4_A_Z_LUT4_D.F
+Info:  0.5 12.5    Net cam.m.v32ef04.v285763.state_d_LUT4_Z_B_LUT4_Z_D_LUT4_Z_1_C_LUT4_C_Z_LUT4_A_Z_LUT4_D_Z[3] (93,12) -> (93,12)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_5.D
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:133.22-133.24
-Info:  0.2  9.2  Source cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_PFUMX_Z_1_BLUT_LUT4_Z.OFX
-Info:  1.3 10.5    Net cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z[5] (108,7) -> (106,9)
-Info:                Sink cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_1$CCU2_COMB1.A
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 12.7  Source cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_5.F
+Info:  1.1 13.8    Net cam.m.v32ef04.v10bcc8.v21516f.we_LUT4_A_Z[1] (93,12) -> (93,13)
+Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3$CCU2_COMB1.A
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/techmap.v:200.24-200.25
-Info:  0.4 11.0  Source cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_1$CCU2_COMB1.FCO
-Info:  0.0 11.0    Net cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_3_COUT[6] (106,9) -> (107,9)
-Info:                Sink cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1 11.0  Source cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0$CCU2_COMB0.FCO
-Info:  0.0 11.0    Net cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0$CCU2_FCI_INT (107,9) -> (107,9)
-Info:                Sink cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0$CCU2_COMB1.FCI
-Info:  0.4 11.4  Source cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0$CCU2_COMB1.F
-Info:  0.7 12.1    Net cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_S0[7] (107,9) -> (107,9)
-Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_B0_LUT4_Z_3.C
-Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:34.26-34.27
-Info:  0.2 12.3  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_B0_LUT4_Z_3.F
-Info:  1.5 13.8    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_B0[3] (107,9) -> (108,13)
-Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_COMB1.B
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3473.19-3473.22
 Info:                  main.v:3213.18-3239.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:32.22-32.23
-Info:  0.4 14.3  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_COMB1.FCO
-Info:  0.0 14.3    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3_COUT[4] (108,13) -> (108,13)
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:30.22-30.23
+Info:  0.4 14.3  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3$CCU2_COMB1.FCO
+Info:  0.0 14.3    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3_COUT[2] (93,13) -> (93,13)
+Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
+Info:                  main.v:271.10-286.3
+Info:                  main.v:3473.19-3473.22
+Info:                  main.v:3213.18-3239.3
+Info:                  fcl_cam.v:58.10-113.6
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1 14.3  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0 14.3    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_FCI_INT (93,13) -> (93,13)
+Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_COMB1.FCI
+Info:  0.0 14.3  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0 14.3    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3_COUT[4] (93,13) -> (93,13)
 Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3473.19-3473.22
 Info:                  main.v:3213.18-3239.3
 Info:                  fcl_cam.v:58.10-113.6
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1 14.3  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB0.FCO
-Info:  0.0 14.3    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_FCI_INT (108,13) -> (108,13)
+Info:  0.1 14.4  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0 14.4    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_FCI_INT (93,13) -> (93,13)
 Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB1.FCI
-Info:  0.0 14.3  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB1.FCO
-Info:  0.0 14.3    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3_COUT[6] (108,13) -> (109,13)
+Info:  0.0 14.4  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0 14.4    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3_COUT[6] (93,13) -> (94,13)
 Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3473.19-3473.22
 Info:                  main.v:3213.18-3239.3
 Info:                  fcl_cam.v:58.10-113.6
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1 14.4  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0 14.4    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_FCI_INT (109,13) -> (109,13)
+Info:  0.1 14.5  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0 14.5    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_FCI_INT (94,13) -> (94,13)
 Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.4 14.8  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB1.F
-Info:  0.9 15.7    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D[7] (109,13) -> (109,14)
+Info:  0.4 14.9  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB1.F
+Info:  0.6 15.5    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D[7] (94,13) -> (94,13)
 Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_1.D
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3473.19-3473.22
 Info:                  main.v:3213.18-3239.3
 Info:                  fcl_cam.v:58.10-113.6
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:34.26-34.27
-Info:  0.2 15.9  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_1.F
-Info:  1.4 17.4    Net cam.m.v32ef04.w51[1] (109,14) -> (109,22)
+Info:  0.2 15.7  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_1.F
+Info:  1.3 17.1    Net cam.m.v32ef04.w51[1] (94,13) -> (93,22)
 Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.ram.0.0.DIA7
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:271.10-286.3
 Info:                  main.v:2870.13-2870.16
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2 17.6  Setup cam.m.v32ef04.veb1519.v95f545.v21516f.ram.0.0.DIA7
-Info: 9.1 ns logic, 8.5 ns routing
+Info:  0.2 17.3  Setup cam.m.v32ef04.veb1519.v95f545.v21516f.ram.0.0.DIA7
+Info: 9.4 ns logic, 7.9 ns routing
 
 Info: Critical path report for clock '$glbnet$pix_clk_out$TRELLIS_IO_OUT' (posedge -> posedge):
 Info: curr total
-Info:  0.5  0.5  Source osd.osd.x1_TRELLIS_FF_Q_3.Q
-Info:  1.7  2.2    Net osd.osd.x1[6] (53,11) -> (58,9)
-Info:                Sink osd.osd.dx_CCU2C_S0_2$CCU2_COMB0.A
+Info:  0.5  0.5  Source blob.xc_TRELLIS_FF_Q_9.Q
+Info:  1.8  2.3    Net blob.on_LUT4_B_Z_LUT4_A_Z_LUT4_Z_1_C[0] (58,2) -> (57,16)
+Info:                Sink blob.xp_CCU2C_S0_4$CCU2_COMB0.B
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:135.61-139.91
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd.v:63.16-63.18
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd_stream.v:55.51-58.104
-Info:  0.4  2.7  Source osd.osd.dx_CCU2C_S0_2$CCU2_COMB0.FCO
-Info:  0.0  2.7    Net osd.osd.dx_CCU2C_S0_2$CCU2_FCI_INT (58,9) -> (58,9)
-Info:                Sink osd.osd.dx_CCU2C_S0_2$CCU2_COMB1.FCI
-Info:  0.0  2.7  Source osd.osd.dx_CCU2C_S0_2$CCU2_COMB1.FCO
-Info:  0.0  2.7    Net osd.osd.dx_CCU2C_S0_3_COUT[4] (58,9) -> (58,9)
-Info:                Sink osd.osd.dx_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:70.21-70.28
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.4  2.8  Source blob.xp_CCU2C_S0_4$CCU2_COMB0.FCO
+Info:  0.0  2.8    Net blob.xp_CCU2C_S0_4$CCU2_FCI_INT (57,16) -> (57,16)
+Info:                Sink blob.xp_CCU2C_S0_4$CCU2_COMB1.FCI
+Info:  0.0  2.8  Source blob.xp_CCU2C_S0_4$CCU2_COMB1.FCO
+Info:  0.0  2.8    Net blob.xp_CCU2C_S0_4_COUT[2] (57,16) -> (57,16)
+Info:                Sink blob.xp_CCU2C_S0_3$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:135.61-139.91
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd.v:84.29-84.59
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd_stream.v:55.51-58.104
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:70.21-70.28
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:65.22-65.25
-Info:  0.4  3.1  Source osd.osd.dx_CCU2C_S0_1$CCU2_COMB0.F
-Info:  1.4  4.5    Net osd.osd.adx_LUT4_Z_C_CCU2C_S1_S0[1] (58,9) -> (59,7)
-Info:                Sink osd.osd.adx_LUT4_Z_C_CCU2C_S1$CCU2_COMB0.B
+Info:  0.4  3.2  Source blob.xp_CCU2C_S0_3$CCU2_COMB0.F
+Info:  1.7  5.0    Net blob.xp[2] (57,16) -> (67,17)
+Info:                Sink blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT_2$CCU2_COMB0.B
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:135.61-139.91
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd.v:84.24-84.26
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd_stream.v:55.51-58.104
-Info:  0.4  5.0  Source osd.osd.adx_LUT4_Z_C_CCU2C_S1$CCU2_COMB0.FCO
-Info:  0.0  5.0    Net osd.osd.adx_LUT4_Z_C_CCU2C_S1$CCU2_FCI_INT (59,7) -> (59,7)
-Info:                Sink osd.osd.adx_LUT4_Z_C_CCU2C_S1$CCU2_COMB1.FCI
-Info:  0.4  5.4  Source osd.osd.adx_LUT4_Z_C_CCU2C_S1$CCU2_COMB1.F
-Info:  0.6  6.0    Net osd.osd.adx_LUT4_Z_C[9] (59,7) -> (59,7)
-Info:                Sink osd.osd.adx_LUT4_Z.C
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:70.16-70.18
+Info:  0.4  5.4  Source blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT_2$CCU2_COMB0.FCO
+Info:  0.0  5.4    Net blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT_2$CCU2_FCI_INT (67,17) -> (67,17)
+Info:                Sink blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT_2$CCU2_COMB1.FCI
+Info:  0.0  5.4  Source blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT_2$CCU2_COMB1.FCO
+Info:  0.0  5.4    Net blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D[4] (67,17) -> (67,17)
+Info:                Sink blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:135.61-139.91
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd.v:86.31-86.34
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd_stream.v:55.51-58.104
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:34.26-34.27
-Info:  0.2  6.2  Source osd.osd.adx_LUT4_Z.F
-Info:  1.3  7.6    Net osd.osd.adx[9] (59,7) -> (61,6)
-Info:                Sink osd.osd.far_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.B
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:80.35-80.46
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  5.5  Source blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB0.FCO
+Info:  0.0  5.5    Net blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT_1$CCU2_FCI_INT (67,17) -> (67,17)
+Info:                Sink blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB1.FCI
+Info:  0.0  5.5  Source blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT_1$CCU2_COMB1.FCO
+Info:  0.0  5.5    Net blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D[6] (67,17) -> (68,17)
+Info:                Sink blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:80.35-80.46
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  5.5  Source blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0  5.5    Net blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT$CCU2_FCI_INT (68,17) -> (68,17)
+Info:                Sink blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0  5.5  Source blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0  5.5    Net $nextpnr_CCU2C_249$CIN (68,17) -> (68,17)
+Info:                Sink $nextpnr_CCU2C_249$CCU2_COMB0.FCI
+Info:  0.4  6.0  Source $nextpnr_CCU2C_249$CCU2_COMB0.F
+Info:  0.2  6.2    Net blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z_D[8] (68,17) -> (68,17)
+Info:                Sink blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z.D
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:80.35-80.46
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.2  6.4  Source blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0_LUT4_Z.F
+Info:  0.5  6.9    Net blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_C0[4] (68,17) -> (69,16)
+Info:                Sink blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_BLUT_LUT4_Z.M
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.4  8.0  Source osd.osd.far_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCO
-Info:  0.0  8.0    Net $nextpnr_CCU2C_218$CIN (61,6) -> (61,6)
-Info:                Sink $nextpnr_CCU2C_218$CCU2_COMB0.FCI
-Info:  0.4  8.5  Source $nextpnr_CCU2C_218$CCU2_COMB0.F
-Info:  0.9  9.4    Net osd.osd.far_LUT4_Z_D[9] (61,6) -> (61,6)
-Info:                Sink osd.osd.far_LUT4_Z_9.D
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:135.61-139.91
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd.v:87.23-87.32
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd_stream.v:55.51-58.104
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.2  9.6  Source osd.osd.far_LUT4_Z_9.F
-Info:  1.2 10.8    Net osd.osd.far[4] (61,6) -> (62,4)
-Info:                Sink osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.B
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:135.61-139.91
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd.v:87.16-87.19
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd_stream.v:55.51-58.104
-Info:  0.4 11.2  Source osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCO
-Info:  0.0 11.2    Net osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_FCI_INT (62,4) -> (62,4)
-Info:                Sink osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCI
-Info:  0.0 11.2  Source osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
-Info:  0.0 11.2    Net osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C[5] (62,4) -> (63,4)
-Info:                Sink osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:135.61-139.91
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd.v:94.30-94.43
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd_stream.v:55.51-58.104
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 11.3  Source osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0 11.3    Net osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT (63,4) -> (63,4)
-Info:                Sink osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.0 11.3  Source osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
-Info:  0.0 11.3    Net osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C[7] (63,4) -> (63,4)
-Info:                Sink osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:135.61-139.91
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd.v:94.30-94.43
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd_stream.v:55.51-58.104
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 11.4  Source osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT$CCU2_COMB0.FCO
-Info:  0.0 11.4    Net osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT$CCU2_FCI_INT (63,4) -> (63,4)
-Info:                Sink osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT$CCU2_COMB1.FCI
-Info:  0.0 11.4  Source osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C_CCU2C_COUT$CCU2_COMB1.FCO
-Info:  0.0 11.4    Net $nextpnr_CCU2C_272$CIN (63,4) -> (63,4)
-Info:                Sink $nextpnr_CCU2C_272$CCU2_COMB0.FCI
-Info:  0.4 11.8  Source $nextpnr_CCU2C_272$CCU2_COMB0.F
-Info:  0.7 12.5    Net osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z_C[9] (63,4) -> (64,5)
-Info:                Sink osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z.C
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:135.61-139.91
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd.v:94.30-94.43
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd_stream.v:55.51-58.104
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.2 12.8  Source osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD_LUT4_Z.F
-Info:  0.7 13.5    Net osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_SD[4] (64,5) -> (64,6)
-Info:                Sink osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:  0.3  7.2  Source blob.y1[5]_LUT4_C_Z_LUT4_C_Z_PFUMX_Z_2_BLUT_LUT4_Z.OFX
+Info:  1.1  8.3    Net blob.y1[5]_LUT4_C_Z_LUT4_C_Z[0] (69,16) -> (68,14)
+Info:                Sink blob.vx1[4]_CCU2C_A0_COUT_LUT4_Z.A
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.3 13.7  Source osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
-Info:  0.0 13.7    Net osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_D1 (64,6) -> (64,6)
-Info:                Sink osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:  0.2  8.5  Source blob.vx1[4]_CCU2C_A0_COUT_LUT4_Z.F
+Info:  0.7  9.2    Net blob.vx1[4]_CCU2C_A0_COUT[2] (68,14) -> (68,14)
+Info:                Sink blob.vx1[5]_LUT4_Z_2.C
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  9.4  Source blob.vx1[5]_LUT4_Z_2.F
+Info:  1.3 10.8    Net blob.vx1[5][1] (68,14) -> (66,13)
+Info:                Sink blob.vx1[4]_CCU2C_A0_3$CCU2_COMB1.B
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:74.37-74.40
+Info:  0.4 11.2  Source blob.vx1[4]_CCU2C_A0_3$CCU2_COMB1.FCO
+Info:  0.0 11.2    Net blob.vx1[4]_CCU2C_A0_3_COUT[2] (66,13) -> (66,13)
+Info:                Sink blob.vx1[4]_CCU2C_A0_2$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:94.22-94.49
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 11.3  Source blob.vx1[4]_CCU2C_A0_2$CCU2_COMB0.FCO
+Info:  0.0 11.3    Net blob.vx1[4]_CCU2C_A0_2$CCU2_FCI_INT (66,13) -> (66,13)
+Info:                Sink blob.vx1[4]_CCU2C_A0_2$CCU2_COMB1.FCI
+Info:  0.0 11.3  Source blob.vx1[4]_CCU2C_A0_2$CCU2_COMB1.FCO
+Info:  0.0 11.3    Net blob.vx1[4]_CCU2C_A0_3_COUT[4] (66,13) -> (66,13)
+Info:                Sink blob.vx1[4]_CCU2C_A0_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:94.22-94.49
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 11.4  Source blob.vx1[4]_CCU2C_A0_1$CCU2_COMB0.FCO
+Info:  0.0 11.4    Net blob.vx1[4]_CCU2C_A0_1$CCU2_FCI_INT (66,13) -> (66,13)
+Info:                Sink blob.vx1[4]_CCU2C_A0_1$CCU2_COMB1.FCI
+Info:  0.0 11.4  Source blob.vx1[4]_CCU2C_A0_1$CCU2_COMB1.FCO
+Info:  0.0 11.4    Net blob.vx1[4]_CCU2C_A0_3_COUT[6] (66,13) -> (67,13)
+Info:                Sink blob.vx1[4]_CCU2C_A0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:94.22-94.49
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 11.4  Source blob.vx1[4]_CCU2C_A0$CCU2_COMB0.FCO
+Info:  0.0 11.4    Net blob.vx1[4]_CCU2C_A0$CCU2_FCI_INT (67,13) -> (67,13)
+Info:                Sink blob.vx1[4]_CCU2C_A0$CCU2_COMB1.FCI
+Info:  0.0 11.4  Source blob.vx1[4]_CCU2C_A0$CCU2_COMB1.FCO
+Info:  0.0 11.4    Net $nextpnr_CCU2C_363$CIN (67,13) -> (67,13)
+Info:                Sink $nextpnr_CCU2C_363$CCU2_COMB0.FCI
+Info:  0.4 11.9  Source $nextpnr_CCU2C_363$CCU2_COMB0.F
+Info:  0.7 12.6    Net blob.vx1[4]_CCU2C_A0_3_COUT[8] (67,13) -> (67,11)
+Info:                Sink blob.ax1[2]_LUT4_Z_D_LUT4_Z_1_C_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.3 12.8  Source blob.ax1[2]_LUT4_Z_D_LUT4_Z_1_C_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.4 13.2    Net blob.ax1[2]_LUT4_Z_D_LUT4_Z_1_C[0] (67,11) -> (68,11)
+Info:                Sink blob.ax1[2]_LUT4_Z_D_LUT4_Z_1.C
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 13.5  Source blob.ax1[2]_LUT4_Z_D_LUT4_Z_1.F
+Info:  0.5 14.0    Net blob.ax1[2]_LUT4_Z_D[4] (68,11) -> (67,11)
+Info:                Sink blob.ax1[2]_LUT4_Z_7.D
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 14.2  Source blob.ax1[2]_LUT4_Z_7.F
+Info:  1.4 15.6    Net blob.ax1[2][2] (67,11) -> (69,9)
+Info:                Sink blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT_2$CCU2_COMB0.A
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.4 16.0  Source blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT_2$CCU2_COMB0.FCO
+Info:  0.0 16.0    Net blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT_2$CCU2_FCI_INT (69,9) -> (69,9)
+Info:                Sink blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT_2$CCU2_COMB1.FCI
+Info:  0.0 16.0  Source blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT_2$CCU2_COMB1.FCO
+Info:  0.0 16.0    Net blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D[4] (69,9) -> (69,9)
+Info:                Sink blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:99.22-99.49
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.1  Source blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT_1$CCU2_COMB0.FCO
+Info:  0.0 16.1    Net blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT_1$CCU2_FCI_INT (69,9) -> (69,9)
+Info:                Sink blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT_1$CCU2_COMB1.FCI
+Info:  0.0 16.1  Source blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT_1$CCU2_COMB1.FCO
+Info:  0.0 16.1    Net blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D[6] (69,9) -> (70,9)
+Info:                Sink blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:99.22-99.49
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 16.2  Source blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0 16.2    Net blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT$CCU2_FCI_INT (70,9) -> (70,9)
+Info:                Sink blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0 16.2  Source blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_D_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0 16.2    Net $nextpnr_CCU2C_440$CIN (70,9) -> (70,9)
+Info:                Sink $nextpnr_CCU2C_440$CCU2_COMB0.FCI
+Info:  0.4 16.6  Source $nextpnr_CCU2C_440$CCU2_COMB0.F
+Info:  1.0 17.6    Net blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1_C[1] (70,9) -> (67,8)
+Info:                Sink blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1.D
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:99.22-99.49
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.2 17.8  Source blob.bx1[1]_LUT4_Z_5_C_LUT4_Z_1.F
+Info:  0.9 18.8    Net blob.bx1[1]_LUT4_Z_5_C[2] (67,8) -> (65,9)
+Info:                Sink blob.bx1[1]_LUT4_Z_5_C_LUT4_A.C
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 19.0  Source blob.bx1[1]_LUT4_Z_5_C_LUT4_A.F
+Info:  1.0 20.0    Net blob.bx1[1]_LUT4_Z_5_C_LUT4_A_Z[5] (65,9) -> (62,7)
+Info:                Sink blob.bx1[1]_LUT4_Z_2.D
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 20.2  Source blob.bx1[1]_LUT4_Z_2.F
+Info:  1.1 21.3    Net blob.bx1[1][0] (62,7) -> (62,8)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_3$CCU2_COMB0.B
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.4 21.7  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_3$CCU2_COMB0.FCO
+Info:  0.0 21.7    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_3$CCU2_FCI_INT (62,8) -> (62,8)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_3$CCU2_COMB1.FCI
+Info:  0.0 21.7  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_3$CCU2_COMB1.FCO
+Info:  0.0 21.7    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D[2] (62,8) -> (62,8)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:103.15-103.30
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 21.8  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_COMB0.FCO
+Info:  0.0 21.8    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_FCI_INT (62,8) -> (62,8)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_COMB1.FCI
+Info:  0.0 21.8  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_COMB1.FCO
+Info:  0.0 21.8    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D[4] (62,8) -> (62,8)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:103.15-103.30
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 21.9  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_COMB0.FCO
+Info:  0.0 21.9    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_FCI_INT (62,8) -> (62,8)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_COMB1.FCI
+Info:  0.0 21.9  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_COMB1.FCO
+Info:  0.0 21.9    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D[6] (62,8) -> (63,8)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:103.15-103.30
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 22.0  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0 22.0    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_FCI_INT (63,8) -> (63,8)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0 22.0  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0 22.0    Net $nextpnr_CCU2C_331$CIN (63,8) -> (63,8)
+Info:                Sink $nextpnr_CCU2C_331$CCU2_COMB0.FCI
+Info:  0.4 22.4  Source $nextpnr_CCU2C_331$CCU2_COMB0.F
+Info:  0.5 22.9    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C[2] (63,8) -> (64,7)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B.D
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:103.15-103.30
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.2 23.1  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B.F
+Info:  0.9 24.1    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_Z[4] (64,7) -> (64,9)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_Z_D_LUT4_Z.C
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 24.3  Source blob.x1[4]_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_Z_D_LUT4_Z.F
+Info:  1.0 25.3    Net blob.x1[4]_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_Z_D[2] (64,9) -> (63,12)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_Z.D
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 25.5  Source blob.x1[4]_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_LUT4_Z.F
+Info:  1.1 26.7    Net blob.x1[4]_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D[1] (63,12) -> (62,11)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B1$CCU2_COMB1.B
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.4 27.1  Source blob.x1[4]_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B1$CCU2_COMB1.FCO
+Info:  0.0 27.1    Net blob.x1[4]_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B1_COUT[2] (62,11) -> (62,11)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_5_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:106.13-106.20
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 27.2  Source blob.x1[4]_TRELLIS_FF_Q_5_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B1$CCU2_COMB0.FCO
+Info:  0.0 27.2    Net blob.x1[4]_TRELLIS_FF_Q_5_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B1$CCU2_FCI_INT (62,11) -> (62,11)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_5_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B1$CCU2_COMB1.FCI
+Info:  0.0 27.2  Source blob.x1[4]_TRELLIS_FF_Q_5_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B1$CCU2_COMB1.FCO
+Info:  0.0 27.2    Net blob.x1[4]_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B1_COUT[4] (62,11) -> (62,11)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_4_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:106.13-106.20
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 27.3  Source blob.x1[4]_TRELLIS_FF_Q_4_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B0$CCU2_COMB0.FCO
+Info:  0.0 27.3    Net blob.x1[4]_TRELLIS_FF_Q_4_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B0$CCU2_FCI_INT (62,11) -> (62,11)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_4_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B0$CCU2_COMB1.FCI
+Info:  0.0 27.3  Source blob.x1[4]_TRELLIS_FF_Q_4_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B0$CCU2_COMB1.FCO
+Info:  0.0 27.3    Net blob.x1[4]_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B1_COUT[6] (62,11) -> (63,11)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:141.26-142.123
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_blob.v:106.13-106.20
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 27.3  Source blob.x1[4]_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B0$CCU2_COMB0.FCO
+Info:  0.0 27.3    Net blob.x1[4]_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B0$CCU2_FCI_INT (63,11) -> (63,11)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B0$CCU2_COMB1.FCI
+Info:  0.0 27.3  Source blob.x1[4]_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B0$CCU2_COMB1.FCO
+Info:  0.0 27.3    Net $nextpnr_CCU2C_339$CIN (63,11) -> (63,11)
+Info:                Sink $nextpnr_CCU2C_339$CCU2_COMB0.FCI
+Info:  0.4 27.8  Source $nextpnr_CCU2C_339$CCU2_COMB0.F
+Info:  0.9 28.7    Net blob.x1[4]_TRELLIS_FF_Q_7_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_B1_COUT[8] (63,11) -> (63,12)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_B.D
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 28.9  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_B.F
+Info:  0.4 29.3    Net blob.x1[4]_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D[4] (63,12) -> (65,12)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.3 29.6  Source blob.x1[4]_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.0 29.6    Net blob.x1[4]_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1 (65,12) -> (65,12)
+Info:                Sink blob.x1[4]_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:141.38-141.40
-Info:  0.2 14.0  Source osd.osd.h_ring_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:  0.4 14.3    Net osd.osd.h_ring_TRELLIS_FF_Q_DI (64,6) -> (64,6)
-Info:                Sink osd.osd.h_ring_TRELLIS_FF_Q.M
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:135.61-139.91
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd.v:92.5-100.8
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd_stream.v:55.51-58.104
-Info:  0.0 14.3  Setup osd.osd.h_ring_TRELLIS_FF_Q.M
-Info: 5.4 ns logic, 8.9 ns routing
+Info:  0.2 29.8  Source blob.x1[4]_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  1.2 31.0    Net blob.x1[4]_TRELLIS_FF_Q_2_DI (65,12) -> (58,13)
+Info:                Sink blob.x1[0]_TRELLIS_FF_Q_2.M
+Info:  0.0 31.0  Setup blob.x1[0]_TRELLIS_FF_Q_2.M
+Info: 10.6 ns logic, 20.4 ns routing
 
 Info: Critical path report for cross-domain path '<async>' -> '<async>':
 Info: curr total
@@ -657,7 +852,7 @@ Info:  0.0  0.0  Source clk_25mhz$tr_io.O
 Info:  0.2  0.2    Net cmos_xclk$TRELLIS_IO_OUT (0,47) -> (3,46)
 Info:                Sink $gbuf$cmos_xclk$TRELLIS_IO_OUT.CLKI
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:135.61-139.91
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:143.61-147.91
 Info:                  M:/FPGA_CAM-LCD-merged/fpga/osd/fcl_osd_stream.v:21.30-21.34
 Info:  0.0  0.2  Source $gbuf$cmos_xclk$TRELLIS_IO_OUT.CLKO
 Info:  0.0  0.2    Net $glbnet$cmos_xclk$TRELLIS_IO_OUT (3,46) -> (119,0)
@@ -666,374 +861,422 @@ Info: 0.0 ns logic, 0.2 ns routing
 
 Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$cam.m.w25':
 Info: curr total
-Info:  0.0  0.0  Source cam.m.vc07f95.v385830.vb70907.tristate.O
-Info:  2.4  2.4    Net cam.m.vc07f95.v385830.vb70907.sda_in (119,0) -> (96,4)
-Info:                Sink cam.m.vc07f95.v385830.vb70907.sda_in_LUT4_B.B
+Info:  0.0  0.0  Source cam.m.v50aef8.vbdbe11.vf775c2.genblk1[6].u0.O
+Info:  6.9  6.9    Net cam.m.v50aef8.vbdbe11.vf775c2.s_dq_in[6] (126,92) -> (78,30)
+Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.s2f_data_q_TRELLIS_FF_Q_9.M
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
-Info:                  main.v:225.10-245.3
-Info:                  main.v:1091.4-1103.3
-Info:                  main.v:1161.9-1161.15
-Info:                  main.v:574.10-584.3
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
+Info:                  main.v:246.10-270.3
+Info:                  main.v:2436.18-2457.3
+Info:                  main.v:2551.14-2551.21
+Info:                  main.v:1937.10-1958.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  2.6  Source cam.m.vc07f95.v385830.vb70907.sda_in_LUT4_B.F
-Info:  0.9  3.5    Net cam.m.vc07f95.v385830.vb70907.sda_in_LUT4_B_Z[2] (96,4) -> (95,4)
-Info:                Sink cam.m.vc07f95.v385830.vb70907.scl_q_LUT4_D_1.C
-Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  3.8  Source cam.m.vc07f95.v385830.vb70907.scl_q_LUT4_D_1.F
-Info:  1.4  5.1    Net cam.m.vc07f95.v93ba14.addr_q_LUT4_B_1_Z_PFUMX_ALUT_Z_LUT4_Z_A[3] (95,4) -> (93,14)
-Info:                Sink cam.m.vc07f95.v93ba14.led_d_LUT4_Z_D_LUT4_Z.C
-Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  5.4  Source cam.m.vc07f95.v93ba14.led_d_LUT4_Z_D_LUT4_Z.F
-Info:  2.0  7.4    Net cam.m.vc07f95.v93ba14.led_d_LUT4_Z_D[3] (93,14) -> (78,16)
-Info:                Sink cam.m.vc07f95.v93ba14.led_d_LUT4_Z_1.D
-Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  7.6  Source cam.m.vc07f95.v93ba14.led_d_LUT4_Z_1.F
-Info:  0.1  7.7    Net cam.m.vc07f95.v93ba14.led_d[6] (78,16) -> (78,16)
-Info:                Sink cam.m.vc07f95.v93ba14.led_q_TRELLIS_FF_Q_1.DI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
-Info:                  main.v:225.10-245.3
-Info:                  main.v:697.21-697.26
-Info:                  main.v:607.4-628.3
-Info:                  fcl_cam.v:58.10-113.6
-Info:  0.0  7.7  Setup cam.m.vc07f95.v93ba14.led_q_TRELLIS_FF_Q_1.DI
-Info: 0.9 ns logic, 6.8 ns routing
+Info:  0.0  6.9  Setup cam.m.v50aef8.vbdbe11.vf775c2.s2f_data_q_TRELLIS_FF_Q_9.M
+Info: 0.0 ns logic, 6.9 ns routing
 
 Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT':
 Info: curr total
 Info:  0.0  0.0  Source btn1_n$tr_io.O
-Info:  8.4  8.4    Net btn1_n$TRELLIS_IO_IN (0,83) -> (77,19)
+Info:  6.4  6.4    Net btn1_n$TRELLIS_IO_IN (0,83) -> (50,31)
 Info:                Sink cam.m.v32ef04.v5bfbe7.va7041c.in_LUT4_Z.B
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:62.24-62.30
-Info:  0.2  8.7  Source cam.m.v32ef04.v5bfbe7.va7041c.in_LUT4_Z.F
-Info:  0.2  8.9    Net key_view_n (77,19) -> (77,19)
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:64.24-64.30
+Info:  0.2  6.6  Source cam.m.v32ef04.v5bfbe7.va7041c.in_LUT4_Z.F
+Info:  0.2  6.9    Net key_view_n (50,31) -> (50,31)
 Info:                Sink cam.m.v32ef04.v5bfbe7.va7041c.in_LUT4_C.C
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:110.10-110.20
-Info:  0.2  9.1  Source cam.m.v32ef04.v5bfbe7.va7041c.in_LUT4_C.F
-Info:  1.4 10.5    Net cam.m.v32ef04.v5bfbe7.va7041c.in_LUT4_C_Z[0] (77,19) -> (80,21)
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:116.10-116.20
+Info:  0.2  7.1  Source cam.m.v32ef04.v5bfbe7.va7041c.in_LUT4_C.F
+Info:  1.1  8.2    Net cam.m.v32ef04.v5bfbe7.va7041c.in_LUT4_C_Z[0] (50,31) -> (54,32)
 Info:                Sink cam.m.v32ef04.v5bfbe7.va7041c.btn_out_r_TRELLIS_FF_Q_CE_LUT4_Z.C
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 10.8  Source cam.m.v32ef04.v5bfbe7.va7041c.btn_out_r_TRELLIS_FF_Q_CE_LUT4_Z.F
-Info:  0.7 11.5    Net cam.m.v32ef04.v5bfbe7.va7041c.btn_out_r_TRELLIS_FF_Q_CE (80,21) -> (80,20)
+Info:  0.2  8.4  Source cam.m.v32ef04.v5bfbe7.va7041c.btn_out_r_TRELLIS_FF_Q_CE_LUT4_Z.F
+Info:  0.7  9.1    Net cam.m.v32ef04.v5bfbe7.va7041c.btn_out_r_TRELLIS_FF_Q_CE (54,32) -> (55,32)
 Info:                Sink cam.m.v32ef04.v5bfbe7.va7041c.btn_out_r_TRELLIS_FF_Q.CE
-Info:  0.0 11.5  Setup cam.m.v32ef04.v5bfbe7.va7041c.btn_out_r_TRELLIS_FF_Q.CE
-Info: 0.7 ns logic, 10.8 ns routing
+Info:  0.0  9.1  Setup cam.m.v32ef04.v5bfbe7.va7041c.btn_out_r_TRELLIS_FF_Q.CE
+Info: 0.7 ns logic, 8.4 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$cam.m.w25' -> '<async>':
 Info: curr total
 Info:  0.5  0.5  Source cam.m.v50aef8.vbdbe11.vf775c2.tri_q_TRELLIS_FF_Q.Q
-Info:  1.1  1.6    Net cam.m.v50aef8.vbdbe11.vf775c2.tri_q (109,28) -> (120,28)
+Info:  0.6  1.2    Net cam.m.v50aef8.vbdbe11.vf775c2.tri_q (102,24) -> (102,24)
 Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.tri_q_LUT4_D.D
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2436.18-2457.3
 Info:                  main.v:2543.7-2543.12
 Info:                  main.v:1937.10-1958.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  1.8  Source cam.m.v50aef8.vbdbe11.vf775c2.tri_q_LUT4_D.F
-Info:  5.5  7.3    Net cam.m.v50aef8.vbdbe11.vf775c2.tri_q_LUT4_D_Z (120,28) -> (126,89)
-Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.genblk1[5].u0.T
+Info:  0.2  1.4  Source cam.m.v50aef8.vbdbe11.vf775c2.tri_q_LUT4_D.F
+Info:  6.1  7.5    Net cam.m.v50aef8.vbdbe11.vf775c2.tri_q_LUT4_D_Z (102,24) -> (126,92)
+Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.genblk1[6].u0.T
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2436.18-2457.3
 Info:                  main.v:2792.11-2792.17
 Info:                  main.v:1937.10-1958.3
 Info:                  fcl_cam.v:58.10-113.6
-Info: 0.8 ns logic, 6.5 ns routing
+Info: 0.8 ns logic, 6.7 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$cam.m.w25' -> 'posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT':
 Info: curr total
-Info:  0.5  0.5  Source cam.m.vc07f95.vdb3cff.v65c4d4.r_ptr_sync_TRELLIS_FF_Q_11.Q
-Info:  1.0  1.5    Net cam.m.vc07f95.vdb3cff.v65c4d4.r_ptr_sync[0] (99,18) -> (99,16)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S0_A0_LUT4_Z_10.D
+Info:  0.5  0.5  Source cam.m.vc07f95.vdb3cff.v65c4d4.r_ptr_sync_TRELLIS_FF_Q_7.Q
+Info:  1.1  1.6    Net cam.m.vc07f95.vdb3cff.v65c4d4.r_ptr_sync[4] (87,6) -> (88,6)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1_C_LUT4_Z_1_C_LUT4_Z.B
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:225.10-245.3
 Info:                  main.v:1626.18-1639.3
 Info:                  main.v:1676.28-1676.38
 Info:                  main.v:595.10-604.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  1.7  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S0_A0_LUT4_Z_10.F
-Info:  1.1  2.8    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S0_A0[0] (99,16) -> (97,16)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S1$CCU2_COMB0.B
+Info:  0.2  1.9  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1_C_LUT4_Z_1_C_LUT4_Z.F
+Info:  0.6  2.5    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1_C_LUT4_Z_1_C[3] (88,6) -> (88,6)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1_C_LUT4_Z_1.D
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
-Info:                  main.v:225.10-245.3
-Info:                  main.v:1626.18-1639.3
-Info:                  main.v:1731.44-1731.62
-Info:                  main.v:595.10-604.3
-Info:                  fcl_cam.v:58.10-113.6
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:59.22-59.24
-Info:  0.4  3.3  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S1$CCU2_COMB0.FCO
-Info:  0.0  3.3    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S1$CCU2_FCI_INT (97,16) -> (97,16)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S1$CCU2_COMB1.FCI
-Info:  0.4  3.7  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S1$CCU2_COMB1.F
-Info:  1.2  4.8    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D[3] (97,16) -> (99,14)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_ALUT_LUT4_Z.D
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  2.7  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1_C_LUT4_Z_1.F
+Info:  0.9  3.6    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1_C[2] (88,6) -> (88,8)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1.C
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:65.27-65.29
-Info:  0.2  5.1  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_ALUT_LUT4_Z.F
-Info:  0.0  5.1    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_ALUT (99,14) -> (99,14)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  3.8  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1.F
+Info:  0.6  4.4    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A[1] (88,8) -> (88,8)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.B
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:133.22-133.24
-Info:  0.2  5.2  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z.OFX
-Info:  0.7  5.9    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI (99,14) -> (99,13)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9.M
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  4.7  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.F
+Info:  0.6  5.3    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D[2] (88,8) -> (89,8)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_5_DI_LUT4_Z.D
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  5.6  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_5_DI_LUT4_Z.F
+Info:  0.1  5.7    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_5_DI (89,8) -> (89,8)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_5.DI
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:225.10-245.3
 Info:                  main.v:1626.18-1639.3
 Info:                  main.v:1720.4-1733.7
 Info:                  main.v:595.10-604.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.0  5.9  Setup cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9.M
-Info: 2.0 ns logic, 3.9 ns routing
+Info:  0.0  5.7  Setup cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_5.DI
+Info: 1.7 ns logic, 4.0 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$cam.m.w25' -> 'posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT':
 Info: curr total
-Info:  0.5  0.5  Source cam.m.v50aef8.vb01cee.v65c4d4.w_ptr_q_TRELLIS_FF_Q_5.Q
-Info:  1.2  1.7    Net cam.m.v50aef8.vb01cee.w8[4] (83,21) -> (83,17)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.w_grey_LUT4_Z_10.D
+Info:  0.5  0.5  Source cam.m.v50aef8.vb01cee.v65c4d4.w_ptr_q_TRELLIS_FF_Q_8.Q
+Info:  1.5  2.0    Net cam.m.v50aef8.vb01cee.w8[7] (73,29) -> (70,26)
+Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.w_grey_LUT4_Z_8.D
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2135.14-2135.16
 Info:                  main.v:1926.10-1936.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  1.9  Source cam.m.v50aef8.vb01cee.v65c4d4.w_grey_LUT4_Z_10.F
-Info:  0.1  2.1    Net cam.m.v50aef8.vb01cee.v65c4d4.w_grey[5] (83,17) -> (83,17)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.w_grey_sync_temp_TRELLIS_FF_Q_6.DI
+Info:  0.2  2.2  Source cam.m.v50aef8.vb01cee.v65c4d4.w_grey_LUT4_Z_8.F
+Info:  0.1  2.4    Net cam.m.v50aef8.vb01cee.v65c4d4.w_grey[2] (70,26) -> (70,26)
+Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.w_grey_sync_temp_TRELLIS_FF_Q_9.DI
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2167.18-2180.3
 Info:                  main.v:2218.29-2218.35
 Info:                  main.v:1926.10-1936.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.0  2.1  Setup cam.m.v50aef8.vb01cee.v65c4d4.w_grey_sync_temp_TRELLIS_FF_Q_6.DI
-Info: 0.8 ns logic, 1.3 ns routing
+Info:  0.0  2.4  Setup cam.m.v50aef8.vb01cee.v65c4d4.w_grey_sync_temp_TRELLIS_FF_Q_9.DI
+Info: 0.8 ns logic, 1.6 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT' -> '<async>':
 Info: curr total
-Info:  0.5  0.5  Source bridge.tx_sr_TRELLIS_FF_Q.Q
-Info:  0.6  1.2    Net bridge.tx_sr[0] (51,26) -> (51,26)
-Info:                Sink esp_tx_LUT4_Z.C
+Info:  0.5  0.5  Source bridge.scl_oe_TRELLIS_FF_Q.Q
+Info:  2.6  3.1    Net scl_oe (52,30) -> (64,55)
+Info:                Sink i2c_scl$tr_io$invert_T.A
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:99.52-106.91
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:171.16-171.21
-Info:  0.2  1.4  Source esp_tx_LUT4_Z.F
-Info:  6.5  7.9    Net esp_tx$TRELLIS_IO_OUT (51,26) -> (0,86)
-Info:                Sink esp_tx$tr_io.I
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:54.24-54.30
-Info: 0.8 ns logic, 7.1 ns routing
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:87.10-87.16
+Info:  0.2  3.4  Source i2c_scl$tr_io$invert_T.F
+Info:  3.8  7.2    Net i2c_scl$tr_io$invert_T$conn$Z (64,55) -> (126,56)
+Info:                Sink i2c_scl$tr_io.T
+Info: 0.8 ns logic, 6.4 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT' -> 'posedge $glbnet$cam.m.w25':
 Info: curr total
 Info:  0.5  0.5  Source cam.m.v32ef04.veb1519.v65c4d4.w_ptr_q_TRELLIS_FF_Q_7.Q
-Info:  1.1  1.6    Net cam.m.v32ef04.veb1519.w10[6] (104,18) -> (105,18)
-Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1_C_LUT4_Z.B
+Info:  1.5  2.0    Net cam.m.v32ef04.veb1519.w10[6] (104,18) -> (103,14)
+Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1_C_LUT4_Z_1_C_LUT4_Z_1.A
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3602.14-3602.17
 Info:                  main.v:3194.10-3203.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  1.9  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1_C_LUT4_Z.F
-Info:  0.6  2.5    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1_C[3] (105,18) -> (105,18)
-Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1.D
+Info:  0.2  2.2  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1_C_LUT4_Z_1_C_LUT4_Z_1.F
+Info:  0.7  2.9    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1_C_LUT4_Z_1_C[2] (103,14) -> (103,14)
+Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1_C_LUT4_Z_1.C
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  2.7  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1.F
-Info:  0.9  3.6    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S1_S0_LUT4_Z_C[2] (105,18) -> (105,18)
-Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S1_S0_LUT4_Z.C
+Info:  0.2  3.1  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1_C_LUT4_Z_1.F
+Info:  0.8  4.0    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1_C[2] (103,14) -> (104,14)
+Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1.C
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  3.9  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_D_CCU2C_S1_S0_LUT4_Z.F
-Info:  1.1  5.0    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_1_DI_PFUMX_Z_BLUT_LUT4_Z_D[2] (105,18) -> (102,18)
-Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_7_DI_PFUMX_Z_ALUT_LUT4_Z.C
+Info:  0.2  4.2  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_1.F
+Info:  0.0  4.3    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A[1] (104,14) -> (104,14)
+Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.B
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  5.2  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_7_DI_PFUMX_Z_ALUT_LUT4_Z.F
-Info:  0.0  5.2    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_7_DI_PFUMX_Z_ALUT (102,18) -> (102,18)
-Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_7_DI_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:  0.2  4.5  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.F
+Info:  1.2  5.8    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D[2] (104,14) -> (105,11)
+Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_2_DI_LUT4_Z.D
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:133.22-133.24
-Info:  0.2  5.4  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_7_DI_PFUMX_Z_BLUT_LUT4_Z.OFX
-Info:  0.6  6.0    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_7_DI (102,18) -> (102,19)
-Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_7.M
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  6.0  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_2_DI_LUT4_Z.F
+Info:  0.1  6.1    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_2_DI (105,11) -> (105,11)
+Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_2.DI
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3632.18-3645.3
 Info:                  main.v:3726.4-3739.7
 Info:                  main.v:3194.10-3203.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.0  6.0  Setup cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_7.M
-Info: 1.6 ns logic, 4.4 ns routing
+Info:  0.0  6.1  Setup cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_2.DI
+Info: 1.7 ns logic, 4.4 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT' -> 'posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT':
 Info: curr total
 Info:  0.5  0.5  Source cam.m.v32ef04.v2d8c02.threshold_TRELLIS_FF_Q_6.Q
-Info:  1.7  2.2    Net cam.m.w46[6] (80,21) -> (79,15)
-Info:                Sink osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.A
+Info:  1.1  1.7    Net cam.m.w46[6] (63,30) -> (64,31)
+Info:                Sink cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.A
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:108.13-108.16
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.4  2.7  Source osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCO
-Info:  0.0  2.7    Net osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A[1] (79,15) -> (79,15)
-Info:                Sink osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:  0.4  2.1  Source cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0  2.1    Net cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_FCI_INT (64,31) -> (64,31)
+Info:                Sink cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCI
+Info:  0.0  2.1  Source cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0  2.1    Net cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_COUT[2] (64,31) -> (64,31)
+Info:                Sink cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:287.15-323.3
 Info:                  main.v:4065.20-4065.40
 Info:                  fcl_cam.v:58.10-113.6
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  2.7  Source osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCO
-Info:  0.0  2.7    Net osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_FCI_INT (79,15) -> (79,15)
-Info:                Sink osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCI
-Info:  0.0  2.7  Source osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
-Info:  0.0  2.7    Net osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A[3] (79,15) -> (79,15)
-Info:                Sink osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
+Info:  0.1  2.2  Source cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0  2.2    Net cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_FCI_INT (64,31) -> (64,31)
+Info:                Sink cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCI
+Info:  0.0  2.2  Source cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0  2.2    Net cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_COUT[4] (64,31) -> (64,31)
+Info:                Sink cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:287.15-323.3
 Info:                  main.v:4065.20-4065.40
 Info:                  fcl_cam.v:58.10-113.6
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  2.8  Source osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0  2.8    Net osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT (79,15) -> (79,15)
-Info:                Sink osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.0  2.8  Source osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
-Info:  0.0  2.8    Net osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A[5] (79,15) -> (80,15)
-Info:                Sink osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT$CCU2_COMB0.FCI
+Info:  0.1  2.2  Source cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0  2.2    Net cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT (64,31) -> (64,31)
+Info:                Sink cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.0  2.2  Source cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0  2.2    Net cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_COUT[6] (64,31) -> (65,31)
+Info:                Sink cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:287.15-323.3
 Info:                  main.v:4065.20-4065.40
 Info:                  fcl_cam.v:58.10-113.6
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  2.9  Source osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT$CCU2_COMB0.FCO
-Info:  0.0  2.9    Net osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT$CCU2_FCI_INT (80,15) -> (80,15)
-Info:                Sink osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT$CCU2_COMB1.FCI
-Info:  0.0  2.9  Source osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT$CCU2_COMB1.FCO
-Info:  0.0  2.9    Net $nextpnr_CCU2C_268$CIN (80,15) -> (80,15)
-Info:                Sink $nextpnr_CCU2C_268$CCU2_COMB0.FCI
-Info:  0.4  3.3  Source $nextpnr_CCU2C_268$CCU2_COMB0.F
-Info:  1.2  4.5    Net osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A[7] (80,15) -> (84,15)
-Info:                Sink osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.A
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
-Info:                  main.v:287.15-323.3
-Info:                  main.v:4065.20-4065.40
-Info:                  fcl_cam.v:58.10-113.6
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.2  4.7  Source osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.F
-Info:  1.0  5.7    Net osd.osd.rgb1_TRELLIS_FF_Q_DI_LUT4_Z_D[0] (84,15) -> (84,12)
-Info:                Sink osd.osd.rgb1_TRELLIS_FF_Q_1_DI_LUT4_Z.B
+Info:  0.1  2.3  Source cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0  2.3    Net cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT$CCU2_FCI_INT (65,31) -> (65,31)
+Info:                Sink cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0  2.3  Source cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0  2.3    Net $nextpnr_CCU2C_195$CIN (65,31) -> (65,31)
+Info:                Sink $nextpnr_CCU2C_195$CCU2_COMB0.FCI
+Info:  0.4  2.8  Source $nextpnr_CCU2C_195$CCU2_COMB0.F
+Info:  0.3  3.0    Net cam.LCD_R1_LUT4_Z_C_LUT4_Z_1_B_LUT4_C_Z[0] (65,31) -> (65,31)
+Info:                Sink cam.LCD_B4_LUT4_Z_A_LUT4_D_C_LUT4_Z.A
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  6.0  Source osd.osd.rgb1_TRELLIS_FF_Q_1_DI_LUT4_Z.F
-Info:  0.1  6.1    Net osd.osd.rgb1_TRELLIS_FF_Q_1_DI (84,12) -> (84,12)
-Info:                Sink osd.osd.rgb1_TRELLIS_FF_Q_1.DI
+Info:  0.2  3.2  Source cam.LCD_B4_LUT4_Z_A_LUT4_D_C_LUT4_Z.F
+Info:  0.9  4.1    Net cam.LCD_B4_LUT4_Z_A_LUT4_D_C[1] (65,31) -> (65,32)
+Info:                Sink cam.LCD_B4_LUT4_Z_A_LUT4_D.C
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
-Info:                  main.v:287.15-323.3
-Info:                  main.v:4084.2-4150.5
-Info:                  fcl_cam.v:58.10-113.6
-Info:  0.0  6.1  Setup osd.osd.rgb1_TRELLIS_FF_Q_1.DI
-Info: 2.1 ns logic, 4.0 ns routing
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  4.4  Source cam.LCD_B4_LUT4_Z_A_LUT4_D.F
+Info:  0.9  5.2    Net cam.LCD_B4_LUT4_Z_A_LUT4_D_Z[3] (65,32) -> (65,30)
+Info:                Sink cam.LCD_R2_LUT4_Z_C_LUT4_Z_1.D
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  5.5  Source cam.LCD_R2_LUT4_Z_C_LUT4_Z_1.F
+Info:  0.4  5.9    Net cam.LCD_R2_LUT4_Z_C[2] (65,30) -> (65,30)
+Info:                Sink cam.LCD_R1_LUT4_B_Z_LUT4_Z.C
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  6.1  Source cam.LCD_R1_LUT4_B_Z_LUT4_Z.F
+Info:  0.2  6.3    Net cam.LCD_R1_LUT4_B_Z[0] (65,30) -> (65,30)
+Info:                Sink blob.vs_d_LUT4_D_Z_LUT4_Z_2.A
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  6.6  Source blob.vs_d_LUT4_D_Z_LUT4_Z_2.F
+Info:  1.9  8.5    Net blob.vs_d_LUT4_D_Z[2] (65,30) -> (64,13)
+Info:                Sink blob.valid_TRELLIS_FF_Q_CE_LUT4_Z.D
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  8.8  Source blob.valid_TRELLIS_FF_Q_CE_LUT4_Z.F
+Info:  0.0  8.8    Net blob.valid_TRELLIS_FF_Q_CE[1] (64,13) -> (64,13)
+Info:                Sink blob.valid_TRELLIS_FF_Q_CE_LUT4_D.D
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  9.0  Source blob.valid_TRELLIS_FF_Q_CE_LUT4_D.F
+Info:  0.7  9.7    Net blob.valid_TRELLIS_FF_Q_5_DI_LUT4_Z_B_LUT4_Z_C[3] (64,13) -> (64,14)
+Info:                Sink blob.free_LUT4_B.D
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 10.0  Source blob.free_LUT4_B.F
+Info:  0.9 10.8    Net blob.free_LUT4_A_2_Z_PFUMX_BLUT_Z[0] (64,14) -> (64,15)
+Info:                Sink blob.free_LUT4_B_Z_LUT4_C.C
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 11.1  Source blob.free_LUT4_B_Z_LUT4_C.F
+Info:  1.3 12.3    Net blob.free_LUT4_B_Z_LUT4_C_Z (64,15) -> (61,12)
+Info:                Sink blob.y0[6]_TRELLIS_FF_Q_4.CE
+Info:  0.0 12.3  Setup blob.y0[6]_TRELLIS_FF_Q_4.CE
+Info: 3.8 ns logic, 8.6 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT' -> '<async>':
 Info: curr total
 Info:  0.5  0.5  Source cam.m.v5ec133.init_done_TRELLIS_FF_Q.Q
-Info:  3.0  3.5    Net osd.de_LUT4_Z_A[2] (49,9) -> (6,12)
+Info:  1.6  2.1    Net blob.de_LUT4_Z_A[2] (33,5) -> (13,4)
 Info:                Sink LCD_PCLK_LUT4_Z.D
 Info:                Defined in:
 Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  3.8  Source LCD_PCLK_LUT4_Z.F
-Info:  1.5  5.3    Net LCD_PCLK$TRELLIS_IO_OUT (6,12) -> (0,14)
+Info:  0.2  2.4  Source LCD_PCLK_LUT4_Z.F
+Info:  2.3  4.7    Net LCD_PCLK$TRELLIS_IO_OUT (13,4) -> (0,14)
 Info:                Sink LCD_PCLK$tr_io.I
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:111.7-111.10
 Info:                  fcl_cam.v:58.10-113.6
-Info: 0.8 ns logic, 4.5 ns routing
+Info: 0.8 ns logic, 4.0 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT' -> 'posedge $glbnet$cam.m.w25':
 Info: curr total
-Info:  0.5  0.5  Source cam.m.v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_1.Q
-Info:  1.2  1.7    Net cam.m.v50aef8.vb01cee.v65c4d4.r_ptr_q[10] (85,16) -> (88,16)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.r_grey_LUT4_Z_1.D
+Info:  0.5  0.5  Source cam.m.v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_5.Q
+Info:  1.2  1.7    Net cam.m.v50aef8.vb01cee.v65c4d4.r_ptr_q[6] (69,29) -> (72,29)
+Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.r_grey_LUT4_Z.D
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2167.18-2180.3
 Info:                  main.v:2249.28-2249.35
 Info:                  main.v:1926.10-1936.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  2.0  Source cam.m.v50aef8.vb01cee.v65c4d4.r_grey_LUT4_Z_1.F
-Info:  0.1  2.1    Net cam.m.v50aef8.vb01cee.v65c4d4.r_grey[9] (88,16) -> (88,16)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.r_grey_sync_temp_TRELLIS_FF_Q_2.DI
+Info:  0.2  2.0  Source cam.m.v50aef8.vb01cee.v65c4d4.r_grey_LUT4_Z.F
+Info:  0.1  2.1    Net cam.m.v50aef8.vb01cee.v65c4d4.empty_TRELLIS_FF_Q_DI_LUT4_Z_A_LUT4_Z_1_C[0] (72,29) -> (72,29)
+Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.r_grey_sync_temp_TRELLIS_FF_Q_6.DI
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:119.13-131.94
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:125.13-137.94
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2167.18-2180.3
 Info:                  main.v:2253.29-2253.35
 Info:                  main.v:1926.10-1936.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.0  2.1  Setup cam.m.v50aef8.vb01cee.v65c4d4.r_grey_sync_temp_TRELLIS_FF_Q_2.DI
+Info:  0.0  2.1  Setup cam.m.v50aef8.vb01cee.v65c4d4.r_grey_sync_temp_TRELLIS_FF_Q_6.DI
 Info: 0.8 ns logic, 1.4 ns routing
 
-Info: Max frequency for clock                  '$glbnet$cam.m.w25': 111.00 MHz (PASS at 100.00 MHz)
-Info: Max frequency for clock   '$glbnet$cmos_xclk$TRELLIS_IO_OUT': 56.86 MHz (PASS at 25.00 MHz)
-Info: Max frequency for clock '$glbnet$pix_clk_out$TRELLIS_IO_OUT': 69.81 MHz (PASS at 17.86 MHz)
+Info: Critical path report for cross-domain path 'posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT' -> 'posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT':
+Info: curr total
+Info:  0.5  0.5  Source blob.result_TRELLIS_FF_Q_143.Q
+Info:  0.9  1.4    Net blob.result[189] (69,17) -> (69,18)
+Info:                Sink bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z_B_LUT4_Z_2_A_LUT4_Z_2_A_LUT4_Z_3_A_LUT4_Z_2.D
+Info:                Defined in:
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/full/fcl_top.v:104.52-112.50
+Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:74.25-74.33
+Info:  0.2  1.7  Source bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z_B_LUT4_Z_2_A_LUT4_Z_2_A_LUT4_Z_3_A_LUT4_Z_2.F
+Info:  1.1  2.8    Net bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z_B_LUT4_Z_2_A_LUT4_Z_2_A_LUT4_Z_3_A[1] (69,18) -> (68,19)
+Info:                Sink bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z_B_LUT4_Z_2_A_LUT4_Z_2_A_LUT4_Z_3.B
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  3.0  Source bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z_B_LUT4_Z_2_A_LUT4_Z_2_A_LUT4_Z_3.F
+Info:  1.5  4.5    Net bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z_B_LUT4_Z_2_A_LUT4_Z_2_A[0] (68,19) -> (67,23)
+Info:                Sink bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z_B_LUT4_Z_2_A_LUT4_Z_2.A
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  4.7  Source bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z_B_LUT4_Z_2_A_LUT4_Z_2.F
+Info:  1.1  5.8    Net bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z_B_LUT4_Z_2_A[1] (67,23) -> (65,23)
+Info:                Sink bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z_B_LUT4_Z_2.B
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  6.0  Source bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z_B_LUT4_Z_2.F
+Info:  1.2  7.2    Net bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z_B[0] (65,23) -> (57,23)
+Info:                Sink bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z.B
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  7.4  Source bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_Z.F
+Info:  0.9  8.4    Net bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B[0] (57,23) -> (60,23)
+Info:                Sink bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_A.A
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  8.6  Source bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_A.F
+Info:  0.0  8.6    Net bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_LUT4_A_Z (60,23) -> (60,23)
+Info:                Sink bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_PFUMX_C0_BLUT_LUT4_Z.F1
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:133.22-133.24
+Info:  0.2  8.8  Source bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_PFUMX_C0_BLUT_LUT4_Z.OFX
+Info:  1.3 10.0    Net bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_B_PFUMX_C0_Z[0] (60,23) -> (68,26)
+Info:                Sink bridge.b_snap_TRELLIS_FF_Q_LSR_LUT4_Z.C
+Info:                Defined in:
+Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 10.3  Source bridge.b_snap_TRELLIS_FF_Q_LSR_LUT4_Z.F
+Info:  0.9 11.2    Net bridge.b_snap_TRELLIS_FF_Q_LSR (68,26) -> (68,30)
+Info:                Sink bridge.b_snap_TRELLIS_FF_Q_294.LSR
+Info:  0.4 11.6  Setup bridge.b_snap_TRELLIS_FF_Q_294.LSR
+Info: 2.8 ns logic, 8.9 ns routing
+
+Info: Max frequency for clock                  '$glbnet$cam.m.w25': 104.80 MHz (PASS at 100.00 MHz)
+Info: Max frequency for clock   '$glbnet$cmos_xclk$TRELLIS_IO_OUT': 57.87 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock '$glbnet$pix_clk_out$TRELLIS_IO_OUT': 32.23 MHz (PASS at 17.86 MHz)
 
 Info: Max delay <async>                                    -> <async>                                   : 0.25 ns
-Info: Max delay <async>                                    -> posedge $glbnet$cam.m.w25                 : 7.73 ns
-Info: Max delay <async>                                    -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 11.50 ns
-Info: Max delay posedge $glbnet$cam.m.w25                  -> <async>                                   : 7.30 ns
-Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 5.89 ns
-Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 2.08 ns
-Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> <async>                                   : 7.88 ns
-Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$cam.m.w25                 : 6.00 ns
-Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 6.09 ns
-Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> <async>                                   : 5.30 ns
+Info: Max delay <async>                                    -> posedge $glbnet$cam.m.w25                 : 6.86 ns
+Info: Max delay <async>                                    -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 9.10 ns
+Info: Max delay posedge $glbnet$cam.m.w25                  -> <async>                                   : 7.45 ns
+Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 5.70 ns
+Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 2.37 ns
+Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> <async>                                   : 7.19 ns
+Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$cam.m.w25                 : 6.12 ns
+Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 12.34 ns
+Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> <async>                                   : 4.71 ns
 Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> posedge $glbnet$cam.m.w25                 : 2.11 ns
+Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 11.62 ns
 
 Info: Slack histogram:
-Info:  legend: * represents 23 endpoint(s)
-Info:          + represents [1,23) endpoint(s)
-Info: [   991,   3695) |***+
-Info: [  3695,   6399) |*******************+
-Info: [  6399,   9103) |************+
-Info: [  9103,  11807) | 
-Info: [ 11807,  14511) | 
-Info: [ 14511,  17215) | 
-Info: [ 17215,  19919) | 
-Info: [ 19919,  22623) |+
-Info: [ 22623,  25327) |+
-Info: [ 25327,  28031) |+
-Info: [ 28031,  30735) |****+
-Info: [ 30735,  33439) |*****************************+
-Info: [ 33439,  36143) |****************************************************+
-Info: [ 36143,  38847) |************************************************************ 
-Info: [ 38847,  41551) |***+
-Info: [ 41551,  44255) |**+
-Info: [ 44255,  46959) |***+
-Info: [ 46959,  49663) |*********+
-Info: [ 49663,  52367) |**+
-Info: [ 52367,  55071) |*********+
+Info:  legend: * represents 33 endpoint(s)
+Info:          + represents [1,33) endpoint(s)
+Info: [   458,   3188) |****+
+Info: [  3188,   5918) |**********+
+Info: [  5918,   8648) |*********+
+Info: [  8648,  11378) |*+
+Info: [ 11378,  14108) | 
+Info: [ 14108,  16838) | 
+Info: [ 16838,  19568) | 
+Info: [ 19568,  22298) | 
+Info: [ 22298,  25028) |+
+Info: [ 25028,  27758) |*+
+Info: [ 27758,  30488) |********************+
+Info: [ 30488,  33218) |**********************+
+Info: [ 33218,  35948) |***********************************+
+Info: [ 35948,  38678) |************************************************************ 
+Info: [ 38678,  41408) |******+
+Info: [ 41408,  44138) |**+
+Info: [ 44138,  46868) |****************+
+Info: [ 46868,  49598) |*************+
+Info: [ 49598,  52328) |**+
+Info: [ 52328,  55058) |********************+
 
 Info: Program finished normally.

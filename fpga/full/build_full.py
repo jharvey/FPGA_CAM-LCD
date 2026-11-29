@@ -20,6 +20,9 @@ FPGA = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(FPGA, "osd"))
 from test_osd import tool, env        # noqa: E402
 
+PNR_OPTS = ["--placer-heap-timingweight", "30", "--tmg-ripup"]   # the memory clock passed on 4 of 4 seeds with these
+                                       # (104-109 MHz), on 1 of 4 without; --pnr "..." replaces them
+
 ICE = os.path.join(FPGA, "CameraToTFTSobel_FCL.ice")
 HUB_PINS = ("i2c_scl i2c_sda imu_int1 imu_int2 mag_drdy baro_int tof_int tof_xshut adc_cnv adc_din adc_sck adc_sdo btn_pwr_n "
             "btn1_n btn2_n led0 led1 srv_pwm1 srv_pwm2 srv_pwm3 srv_pwm4 srv_pwm5 srv_pwm6 esp_rx esp_tx shutdown").split()
@@ -104,6 +107,7 @@ def main():
     os.makedirs(build, exist_ok=True)
     mem = sys.argv[sys.argv.index("--mem-mhz") + 1] if "--mem-mhz" in sys.argv else "100"
     seed = sys.argv[sys.argv.index("--seed") + 1] if "--seed" in sys.argv else "1"
+    pnr = sys.argv[sys.argv.index("--pnr") + 1].split() if "--pnr" in sys.argv else PNR_OPTS
     r = subprocess.run([sys.executable, os.path.join(FPGA, "build.py"), "--gen-only", "--out", build, "--mem-mhz", mem],
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if r.returncode:
@@ -115,7 +119,7 @@ def main():
     files = " ".join(["main.v", "fcl_cam.v"] + [s.replace("\\", "/") for s in src])
     run(build, [tool("yosys"), "-p", "read_verilog %s; synth_ecp5 -top fcl_top -json fcl_full.json" % files], "yosys.log")
     out = run(build, [tool("nextpnr-ecp5"), "--85k", "--package", "CABGA381", "--speed", "6", "--json", "fcl_full.json",
-                      "--lpf", "fcl_top.lpf", "--textcfg", "fcl_full.config", "--seed", seed, "--timing-allow-fail"], "nextpnr.log")
+                      "--lpf", "fcl_top.lpf", "--textcfg", "fcl_full.config", "--seed", seed, "--timing-allow-fail"] + pnr, "nextpnr.log")
     run(build, [tool("ecppack"), "--compress", "fcl_full.config", "fcl_full.bit"], "ecppack.log")
     print("pins placed: %d" % pins)
     for name, used, total, pct in re.findall(r"(TRELLIS_COMB|TRELLIS_FF|DP16KD|TRELLIS_IO):\s+(\d+)/\s*(\d+)\s+(\d+)%", out):

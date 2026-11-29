@@ -331,10 +331,11 @@ the ESP32 itself: Xtensa machine code instead of x86, its memory, and its real p
   The SDRAM's own timing against the FPGA's pins (clock out, data back) is not checked by any tool here. A picture
   with wrong pixels on the first board would point at this; the lever is the phase of the SDRAM clock, which is
   the inverted memory clock today.
-- **The drone finder costs the memory clock its margin.** With `fcl_blob.v` in, nextpnr gives 89 to 99 MHz for
-  the 100 MHz memory clock over seeds 1 to 5 (111 MHz without it); the failing path is the camera's own SCCB
-  set-up logic and is mostly routing. The stored bitstream in `fpga/prebuilt/` is the one without the finder. The
-  pixel clock passes (21 MHz for 17.9), but `fcl_blob.v`'s single-cycle box table is its longest path.
+- **Memory clock and the drone finder.** Adding `fcl_blob.v` first cost the 100 MHz memory clock its margin
+  (87 to 99 MHz over 5 seeds); the slow paths were the camera design's own, spread out by the extra logic. Since
+  2026-11-28 the finder is smaller (equality tests for the frames, a merge tree) and `build_full.py` runs nextpnr
+  with `--placer-heap-timingweight 30 --tmg-ripup`: 4 of 4 seeds pass, 104 to 109 MHz. A margin of 5 % is still
+  small; the SDRAM's pin timing is not checked by any tool here.
 - **Tearing.** The camera design keeps one picture in the SDRAM, so the panel can read it while the camera writes
   the next: in the horizon simulation 2 of 22 pictures show the top of one camera frame and the bottom of the next.
   It shows when the view moves. A second picture buffer (the SDRAM has room) would remove it.
