@@ -79,6 +79,8 @@ class Hub:
         self.pan_target, self.pan_us = None, -1
         self.drone_m = fcl_calc.DRONE_M          # drone ranging (page DRONES): the width looked for, metres
         self.drones = []                         # fcl_calc.drone_ranges of the last picture
+        self.drone_noise = 0                     # fcl_calc.drone_noise of the last picture
+        self.drone_thr = fcl_calc.DRONE_THRESHOLD  # the edge threshold now (the DRONES page sets it)
         self._blob_cfg = (0, 0, 0, 0)
         self.apps = fcl_app.Apps(self, plat)     # pages and menu (fcl_app.py)
         bridge.on_sample, bridge.on_adc, bridge.on_inputs = self._sample, self._adc, self._inputs
@@ -429,11 +431,12 @@ class Hub:
                 br.blob_cfg(*bc)
             r = br.blobs()
             if r is not None:
-                self.drones = fcl_calc.drone_ranges(r[0], rl, cfg["hfov"], self.drone_m)
+                self.drones = fcl_calc.drone_ranges(r[0], rl, cfg["hfov"], self.drone_m, self.drone_thr)
+                self.drone_noise = fcl_calc.drone_noise(r[0], r[1])
         elif self._blob_cfg[0]:
             self._blob_cfg = (0, 0, 0, 0)
             br.blob_cfg(0, 0, 0, 0)
-            self.drones = []
+            self.drones, self.drone_noise = [], 0
         if self.follow_on:                                          # servo 1 holds the camera level
             us = int(min(2000, max(1000, 1500 + cfg["tilt_us"] * pt)))
             if us != self.servo_us:

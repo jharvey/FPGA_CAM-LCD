@@ -281,40 +281,76 @@ class Survey(App):
 
 
 class Drones(App):
-    """Drone ranging.  The page switches to the edge view and lowers the edge threshold (by STEPS steps, to 12 from
-    the start-up 48) so that small dark objects against the sky give edges; the FPGA frames every small group of edge
-    pixels above the horizon (fpga/osd/fcl_blob.v) and the hub reads the boxes 20 times a second.  A box's width
-    gives the distance to a drone of the set width (USB command `drone <metres>`, 0.61 m = 2 ft): the distance is
-    written under each box.  B2 switches feet / metres.  Leaving the page puts threshold and view back.
-    Reach for a 2 ft drone with this camera: about 350 ft (4 pixels); further ones show as ">390FT" while seen."""
+    """Drone ranging.  The page switches to the edge view and lowers the edge threshold so that small dark objects
+    against the sky give edges; the FPGA frames every small group of edge pixels above the horizon
+    (fpga/osd/fcl_blob.v) and the hub reads the boxes 20 times a second.  A box's width gives the distance to a
+    drone of the set width (USB command `drone <metres>`, 0.61 m = 2 ft): the distance is written under each box.
+    B2 switches feet / metres.  Leaving the page puts threshold and view back.
+
+    The threshold follows the light (doc/DRONE_RANGE.md): 8 sizes drones best in daylight (lower sees further but
+    sizes worse), but in dim light sensor noise passes it as specks.  The page starts at 8 (STEPS steps down from
+    the start-up 48), goes one step up after a second with NOISY specks or more, and one step down after CLEAN_MS of
+    clean sky, between 8 and 20; a level that was noisy is not gone back to for BAD_MS.  The distances take the
+    threshold's blur correction (fcl_calc.drone_pad)."""
     name = "DRONES"
     hud = HORIZON
     ranging = True
-    STEPS = 9
+    STEPS = 10                   # 48 -> 8
+    LOW, HIGH = 10, 7            # the range in steps down: threshold 8 .. 20
+    NOISY, HOLD_MS, CLEAN_MS, BAD_MS = 3, 1000, 5000, 60000
 
     def __init__(self):
         self.feet = True
         self.edges_before = None
         self._line, self._line_t = None, -1000
+        self.steps = 0
+        self._t = self._clean_t = 0
+        self._bad = {}
+
+    def _go(self, unit, n):
+        while self.steps < n:
+            unit.threshold(-1)
+            self.steps += 1
+        while self.steps > n:
+            unit.threshold(1)
+            self.steps -= 1
+        unit.hub.drone_thr = self.threshold()                   # the width correction follows the threshold
+
+    def threshold(self):
+        return 48 - 4 * self.steps
 
     def start(self, unit):
         self.edges_before = unit.hub.edges
         unit.view(True)
-        for _ in range(self.STEPS):
-            unit.threshold(-1)
+        self._t = self._clean_t = unit.time_ms()
+        self._bad = {}
+        self._go(unit, self.STEPS)
 
     def stop(self, unit):
-        for _ in range(self.STEPS):
-            unit.threshold(1)
+        self._go(unit, 0)
         unit.view(bool(self.edges_before))
+
+    def _adapt(self, unit):
+        now = unit.time_ms()
+        if unit.hub.drone_noise >= self.NOISY:
+            self._clean_t = now
+            if now - self._t >= self.HOLD_MS and self.steps > self.HIGH:
+                self._bad[self.steps] = now
+                self._go(unit, self.steps - 1)
+                self._t = now
+        elif (unit.hub.drone_noise == 0 and self.steps < self.LOW and now - self._clean_t >= self.CLEAN_MS
+              and now - self._t >= self.CLEAN_MS and now - self._bad.get(self.steps + 1, -self.BAD_MS) >= self.BAD_MS):
+            self._go(unit, self.steps + 1)
+            self._t = self._clean_t = now
 
     def button(self, unit):
         self.feet = not self.feet
 
     def draw(self, unit, put):
+        self._adapt(unit)
         ds = unit.hub.drones
         put(12, "%s  %d SEEN" % (self.name, len(ds)))
-        put(13, "%.2fM WIDE  B2 = %s" % (unit.hub.drone_m, "M" if self.feet else "FT"))
+        put(13, "%.2fM  EDGE %d  B2 = %s" % (unit.hub.drone_m, self.threshold(), "M" if self.feet else "FT"))
         line = "$D,%d" % len(ds) + "".join(",%d,%d,%d,%d,%.1f,%d" % (x0, y0, x1, y1, m, far) for x0, y0, x1, y1, m, far in ds)
         now = unit.time_ms()
         if line != self._line and now - self._line_t >= 200:

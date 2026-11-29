@@ -87,9 +87,10 @@ def osd_compose(t):
 
 HUD_RETICLE, HUD_HORIZON, HUD_TAPE = 1, 2, 4
 DRONE_M = 0.61                  # width of the drones looked for, metres (2 ft)
-DRONE_PAD = 0.5                 # a box is this many pixels wider than the object (measured: 0 to 1.5)
+DRONE_THRESHOLD = 12            # the edge threshold the boxes were found with, unless told (fcl_app.Drones tells it)
 DRONE_MIN_PX = 3.0              # below this many pixels the width says little: the distance is shown as "more than"
 DRONE_MARGIN = 8                # objects are looked for this many pixels above the horizon and higher
+DRONE_MAX_DEG = 5.0             # wider objects are left out (clouds, the horizon's leftovers): 60 px with a 40 deg lens
 
 
 def hud_values(heading, pitch, roll, hfov=40.0):
@@ -114,13 +115,22 @@ def blob_line(c, margin=DRONE_MARGIN):
     return max(-1024, min(1023, c + 4 * margin))
 
 
-def drone_ranges(slots, roll, hfov=CAM_HFOV_DEG, width_m=DRONE_M):
+def drone_pad(threshold):
+    """how many pixels wider than the drone its box is, at this edge threshold: blur spreads a drone's edge, a low
+    threshold takes in more of the spread.  Fitted to the realistic-camera study (doc/DRONE_RANGE.md, hazy day):
+    +2.3 px at 4, +0.7 at 12, -0.9 at 20; a clear blue sky gives about 1 px less, a bright overcast one 1 px more."""
+    return 2.3 - 0.2 * (threshold - 4)
+
+
+def drone_ranges(slots, roll, hfov=CAM_HFOV_DEG, width_m=DRONE_M, threshold=DRONE_THRESHOLD):
     """the object finder's boxes -> [(x0, y0, x1, y1, metres, far)] for those shaped like a drone seen from the side
     (wider than high; clouds, the horizon's leftovers and other large things are left out).  The distance is
-    width_m over the angle the box's width spans, at hfov / 480 px per pixel; the box is DRONE_PAD pixels wider than
-    the drone, and with the picture rolled a level drone's box is wider by cos(roll) + 0.3 sin(roll).  far: the box
+    width_m over the angle the box's width spans, at hfov / 480 px per pixel; the box is drone_pad(threshold) pixels
+    wider than the drone, and with the picture rolled a level drone's box is wider by cos(roll) + 0.3 sin(roll).  far: the box
     is too small to measure, the distance is only a lower bound."""
     f = LCD_HALF_PX * 2 / math.radians(hfov)
+    wmax = int(round(math.radians(DRONE_MAX_DEG) * f))
+    pad = drone_pad(threshold)
     r = abs(math.radians(roll))
     k = math.cos(r) + 0.3 * math.sin(r)
     out = []
@@ -129,11 +139,19 @@ def drone_ranges(slots, roll, hfov=CAM_HFOV_DEG, width_m=DRONE_M):
             continue
         x0, y0, x1, y1 = bx
         w, h = x1 - x0 + 1, y1 - y0 + 1
-        if w > 60 or h > 0.6 * w + 3:
+        if w > wmax or h > 0.6 * w + 3:
             continue
-        px = (w - DRONE_PAD) / k
+        px = (w - pad) / k
         out.append((x0, y0, x1, y1, width_m * f / max(px, DRONE_MIN_PX), px < DRONE_MIN_PX))
     return out
+
+
+def drone_noise(slots, over):
+    """how noisy the edge picture is: the number of boxes of at most 2 x 2 pixels (sensor noise at a low edge
+    threshold gives specks like these; one real far drone is one such box), all 8 when the finder ran out of places"""
+    if over:
+        return len(slots)
+    return sum(1 for bx in slots if bx is not None and bx[2] - bx[0] < 2 and bx[3] - bx[1] < 2)
 
 
 def drone_label(metres, far, feet=True):

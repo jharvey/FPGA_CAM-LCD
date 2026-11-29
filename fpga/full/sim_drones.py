@@ -36,9 +36,16 @@ import blob_model                # noqa: E402
 
 RUNS, PER, K, END_MS = sv.RUNS, sv.PER, sv.K, sv.END_MS
 FT = 0.3048
-WORLD = [(30.0, 5.0, 80 * FT), (37.0, 3.0, 160 * FT), (44.0, 6.0, 320 * FT), (50.0, 4.0, 640 * FT)]   # bearing, elevation, m
-STEPS = 9                                        # threshold presses, as fcl_app.Drones.STEPS
-T_STEPS_US, T_VIEW_US = 2000, 61000
+DARK, LIGHT = (38, 38, 44), (150, 150, 155)
+WORLD = [(37.5, 5.0, 80 * FT, DARK), (40.0, 3.0, 160 * FT, DARK), (42.5, 6.0, 320 * FT, DARK), (45.0, 4.0, 640 * FT, DARK),
+         (41.0, 8.0, 100 * FT, LIGHT)]          # bearing, elevation, metres, colour
+# the camera: the stock OV7670 lens (45 degrees diagonal, f = 3.5 mm), blurred by the lens and the colour filter,
+# with sensor noise of a clear day (doc/DRONE_RANGE.md); the unit is told its angle, as the lens calibration would
+LENS_F = 400 / math.tan(math.radians(22.5))      # pixels
+HFOV = math.degrees(480 / LENS_F)                # over the panel's 480 columns, as fcl_calc counts it (28.5)
+BLUR_LENS, BLUR_CFA, NOISE_PCT = 0.7, 0.5, 0.6
+STEPS = 10                                       # threshold presses, as fcl_app.Drones.STEPS: 48 -> 8
+T_VIEW_US, T_STEPS_US = 2000, 8000
 KEY_HOLD_US, KEY_EVERY_US = 3500, 6500           # the camera design ignores a key held under 2.6 ms (2^16 clocks of 25 MHz)
 PICTURE_US = 18135                               # one panel picture (FRAME period_us of the earlier runs)
 FIRST_END_US = 37892                             # the end of picture 1 (FRAME 1 at_us of the earlier runs)
@@ -46,11 +53,24 @@ FIRST_END_US = 37892                             # the end of picture 1 (FRAME 1
 
 def pose(g):
     t = g / 15.0
-    return 36 + 10 * t, 2.5 + 1.0 * math.sin(2 * math.pi * 0.5 * t), 10 * math.sin(2 * math.pi * 0.8 * t)
+    return 37 + 8 * t, 2.5 + 1.0 * math.sin(2 * math.pi * 0.5 * t), 10 * math.sin(2 * math.pi * 0.8 * t)
+
+
+_pic = {}
 
 
 def picture(g):
-    return sv.render(*pose(g), ss=4, drones=WORLD)
+    """camera frame of scene g: the pinhole picture through the lens, the colour filter and the sensor's noise (the
+    noise seeded by g, so that both passes see the same pictures)"""
+    import numpy as np
+    import drone_study
+    if g not in _pic:
+        img = sv.render(*pose(g), ss=4, drones=WORLD, fpx=LENS_F).astype(float)
+        img = drone_study.gauss_blur(img, BLUR_LENS)
+        img = img + np.random.default_rng(1000 + g).normal(0, NOISE_PCT / 100 * 255, img.shape)
+        img = drone_study.gauss_blur(img, BLUR_CFA)
+        _pic[g] = np.clip(img + 0.5, 0, 255).astype(np.uint8)
+    return _pic[g]
 
 
 def pose_at(run, t_us):
@@ -69,7 +89,7 @@ def query_times():
 
 
 def page_rows(n_seen, ranges):
-    rows = {12: "DRONES  %d SEEN" % n_seen, 13: "%.2fM WIDE  B2 = M" % fcl_calc.DRONE_M}
+    rows = {12: "DRONES  %d SEEN" % n_seen, 13: "%.2fM  EDGE %d  B2 = M" % (fcl_calc.DRONE_M, 48 - 4 * STEPS)}
     grid = [" " * 30] * 15
     for r, s in rows.items():
         c = (30 - len(s)) // 2
@@ -94,7 +114,7 @@ def stimulus(run, answers=None):
     for frame in range(K):                                          # per camera frame: horizon line, object finder
         at = 3000 if frame == 0 else int(frame * sv.FRAME_US + 26000)
         h, p, r = pose(sv.scene_of(run, frame))
-        ok, a, b, c, tape = fcl_calc.hud_values(h, p, r)
+        ok, a, b, c, tape = fcl_calc.hud_values(h, p, r, HFOV)
         ev.append((at, f(bm.OSD_HUD, struct.pack("<BhhhB", 2 if ok else 0, a, b, c, 0))))
         ev.append((at + 500, f(bm.BLOB_CFG, struct.pack("<Bhhh", 3, a, b, fcl_calc.blob_line(c)))))
     shown = grid
@@ -103,7 +123,7 @@ def stimulus(run, answers=None):
         if answers is not None and k < len(answers):
             slots, over = blob_model.unpack(bytes(answers[k]))
             h, p, r = pose_at(run, t)
-            ranges = fcl_calc.drone_ranges(slots, r)
+            ranges = fcl_calc.drone_ranges(slots, r, HFOV, threshold=48 - 4 * STEPS)
             new = page_rows(len(ranges), ranges)
             at = t + 1200
             for row in range(15):
@@ -163,7 +183,7 @@ def run_part(p, run):
 
 def project(h, p, r, bear, elev):
     """panel pixel of a direction (pinhole camera as sim_video.render)"""
-    fpx = sv.PPD * 180 / math.pi
+    fpx = LENS_F
     d = [math.cos(math.radians(elev)) * math.sin(math.radians(bear)), math.sin(math.radians(elev)),
          math.cos(math.radians(elev)) * math.cos(math.radians(bear))]
     hr, pr, rr = math.radians(h), math.radians(p), math.radians(r)
@@ -198,7 +218,9 @@ def assemble(out_path=None):
             y += 70 if i == 0 else 38
         emit(im, seconds)
 
-    card(["Drone ranging, simulated", "Four 2 ft drones in the sky at 80, 160, 320 and 640 ft go in at the camera's pins.",
+    card(["Drone ranging, simulated with a realistic camera",
+          "2 ft drones at 80, 160, 320 and 640 ft (dark grey) and 100 ft (light grey) go in at the camera's pins.",
+          "Camera: the stock 3.5 mm lens (45 deg diagonal), lens and colour-filter blur, clear-day sensor noise.",
           "The FPGA's edge filter finds their outlines; a new block (fcl_blob.v) boxes small objects above the horizon.",
           "The ESP32 reads the boxes and writes the distance a box's width gives under it.",
           "Every pixel on the right is what the whole FPGA design puts on the panel's pins (Icarus Verilog).",
@@ -227,10 +249,10 @@ def assemble(out_path=None):
             g = sv.scene_of(run, j)
             h, p, r = pose(g)
             slots, over = blob_model.unpack(bytes(answers[k]))
-            ranges = fcl_calc.drone_ranges(slots, pose_at(run, qt[k])[2])
+            ranges = fcl_calc.drone_ranges(slots, pose_at(run, qt[k])[2], HFOV, threshold=48 - 4 * STEPS)
             im = Image.new("RGB", (W, H), (18, 20, 26))
             d = ImageDraw.Draw(im)
-            d.text((24, 14), "What the camera sees (the four drones enlarged 6x below)", font=fm, fill=(230, 230, 235))
+            d.text((24, 14), "What the camera sees (stock lens, blur, noise; drones enlarged below)", font=fm, fill=(230, 230, 235))
             d.text((760, 14), "What the FPGA sends to the panel (edge view)", font=fm, fill=(230, 230, 235))
             cam = picture(g)
             sc = Image.fromarray(cam).resize((560, 420), Image.LANCZOS)
@@ -239,18 +261,19 @@ def assemble(out_path=None):
             im.paste(sv.panel_image(px), (760, 46))
             y0 = 478
             n_found = 0
-            for i, (bear, elev, dist) in enumerate(WORLD):
+            for i, wd in enumerate(WORLD):
+                bear, elev, dist = wd[:3]
                 ux, uy = project(h, p, r, bear, elev)
                 cx, cy = int(round(ux)) + 80, int(round(uy))
-                x0 = 24 + i * 142
-                if 20 <= cx < 620 and 12 <= cy < 468:
-                    crop = Image.fromarray(cam[cy - 12:cy + 12, cx - 20:cx + 20]).resize((132, 79), Image.NEAREST)
+                x0 = 24 + i * 113
+                if 17 <= cx < 623 and 9 <= cy < 471:
+                    crop = Image.fromarray(cam[cy - 9:cy + 9, cx - 17:cx + 17]).resize((105, 56), Image.NEAREST)
                     im.paste(crop, (x0, y0))
                     sx, sy = 24 + cx * 560 / 640.0, 46 + cy * 420 / 480.0
                     d.ellipse([sx - 9, sy - 9, sx + 9, sy + 9], outline=(250, 120, 60), width=2)
                     d.text((sx + 10, sy - 22), str(i + 1), font=fs, fill=(250, 120, 60))
                 else:
-                    d.rectangle([x0, y0, x0 + 131, y0 + 78], outline=(80, 80, 90))
+                    d.rectangle([x0, y0, x0 + 104, y0 + 55], outline=(80, 80, 90))
                 d.text((x0 + 2, y0 + 1), str(i + 1), font=fs, fill=(250, 120, 60))
                 best = None
                 for x0b, y0b, x1b, y1b, m, far in ranges:
@@ -258,11 +281,11 @@ def assemble(out_path=None):
                     if e < 15 and (best is None or e < best[0]):
                         best = (e, m, far, x1b - x0b + 1)
                 n_found += best is not None
-                truth = "%d ft" % round(dist / FT)
+                truth = "%d ft%s" % (round(dist / FT), " light" if wd[3] == LIGHT else "")
                 got = ("not found" if best is None else
-                       "%s%d ft (%d px)" % (">" if best[2] else "", round(best[1] / FT), best[3]))
-                d.text((x0, y0 + 84), "real %s" % truth, font=fs, fill=(200, 205, 220))
-                d.text((x0, y0 + 106), got, font=fs, fill=(250, 230, 120) if best else (200, 205, 220))
+                       "%s%d ft, %dpx" % (">" if best[2] else "", round(best[1] / FT), best[3]))
+                d.text((x0, y0 + 60), "%s" % truth, font=fs, fill=(200, 205, 220))
+                d.text((x0, y0 + 80), got, font=fs, fill=(250, 230, 120) if best else (200, 205, 220))
                 rows_out.append((run, fr["n"], i, dist / FT, None if best is None else best[1] / FT, None if best is None else best[2]))
             d.text((24, 640), "Real distance: measured from the box the FPGA found (box width in pixels)", font=fs,
                    fill=(160, 165, 180))
@@ -284,7 +307,8 @@ def assemble(out_path=None):
     if still is not None:
         still.save(os.path.join(ROOT, "doc", "manual", "fpga_drones.png"))
     json.dump(rows_out, open(os.path.join(HERE, "sim_video", "drones_results.json"), "w"))
-    for i, (bear, elev, dist) in enumerate(WORLD):
+    for i, wd in enumerate(WORLD):
+        dist = wd[2]
         got = [x for x in rows_out if x[2] == i]
         seen = [x for x in got if x[4] is not None]
         print("drone %d at %d ft: found in %d of %d pictures%s" % (i + 1, round(dist / FT), len(seen), len(got),

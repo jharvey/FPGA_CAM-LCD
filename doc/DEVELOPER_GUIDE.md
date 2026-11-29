@@ -169,9 +169,14 @@ the boxes are latched; bridge command 0x2B reads them (42 bytes), 0x2A sets the 
 yellow frames on. `fpga/osd/blob_model.py` is the same in Python and `fpga/osd/test_blob.py` compares the two.
 
 The ESP32 (`fcl_hubpy._telemetry`, only on a page with `ranging = True`) reads the boxes every telemetry frame;
-`fcl_calc.drone_ranges` turns a box's width (corrected for roll) into metres with the focal length 480 / 40 degrees
-= 687.5 px: `d = width_m * f / (px - 0.5)`. Under 3 pixels it is reported as a lower bound. The DRONES page (5)
-writes the distances under the boxes.
+`fcl_calc.drone_ranges` turns a box's width (corrected for roll) into metres with the focal length from the
+calibrated lens angle (480 / 40 degrees = 687.5 px by default): `d = width_m * f / (px - drone_pad(threshold))`,
+where `drone_pad` takes off the blur the threshold lets in. Under 3 pixels it is reported as a lower bound; boxes
+wider than 5 degrees are left out. The DRONES page (5) writes the distances under the boxes and sets the edge
+threshold from the noise it sees (`fcl_calc.drone_noise`).
+
+`python fpga/full/drone_study.py` simulates a realistic camera (lens, blur, noise, haze, drone colour) through the
+same models and gives the reach in `doc/DRONE_RANGE.md`.
 
 `python fpga/full/sim_drones.py --run P R` / `--assemble` runs it through the whole FPGA design (two passes of 4
 parts, about 2.5 hours each with the 4 parts at once): four drones at 80, 160, 320 and 640 ft; pass 2 writes the

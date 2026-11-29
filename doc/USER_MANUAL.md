@@ -115,11 +115,18 @@ the FPGA frames each small object above the horizon in yellow and the unit write
 
 | | |
 |---|---|
-| ![drones](manual/fpga_drones.png) | Hold the drone in view above the horizon. Each frame gets its distance in feet (B2: metres). `>460FT` means the drone is under 3 pixels wide: further than that, size unknown. Rows 12 and 13 show how many are seen and the width assumed (0.61 m, a 2 ft drone; `drone 0.35` over USB sets another). Leaving the page puts the view and the threshold back. |
+| ![drones](manual/fpga_drones.png) | Hold the drone in view above the horizon. Each frame gets its distance in feet (B2: metres). `>460FT` means the drone is under 3 pixels wide: further than that, size unknown. Rows 12 and 13 show how many are seen, the width assumed (0.61 m, a 2 ft drone; `drone 0.35` over USB sets another) and the edge threshold in use (`EDGE 8`). Leaving the page puts the view and the threshold back. |
 
-How far it reaches: a 2 ft drone is about 17 pixels wide at 80 ft, 9 at 160 ft, 3 at 320 ft. In the simulation
-(`doc/fw/fpga_drones_sim.mp4`) 80 ft read as 74 to 84 ft, 160 ft as 161 to 167 ft, 320 ft as 400 to 460 ft or
-"far", and a drone at 640 ft was not seen. A drone of another size reads wrong in proportion: a 1 ft drone at 80 ft
+The page sets the edge threshold itself: 8, which sizes drones best in daylight, one step higher at a time while
+the sky shows noise specks (in dim light), and back to 8 when it is clean.
+
+How far it reaches, for a dark 2 ft drone with the stock lens (doc/DRONE_RANGE.md, a realistic camera simulated):
+distances right to 15 % out to about 200 ft on a clear day, 320 ft under an overcast sky, 100 ft at dusk; the
+drone is still seen about twice as far. A longer lens reaches further (6 mm: about 320-400 ft in daylight).
+Calibrate the lens angle first: with a wrong angle every distance is wrong by the same factor.
+
+What it cannot do: a light grey drone against a blue sky is about as bright as the sky and the edge filter does not
+see it (against an overcast sky it does). A drone of another size reads wrong in proportion: a 1 ft drone at 80 ft
 reads 40 ft. A bird or anything else small above the horizon gets a distance too.
 
 ## Menu

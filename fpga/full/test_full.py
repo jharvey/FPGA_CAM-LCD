@@ -255,10 +255,16 @@ def prepare(build, again=False):
     for n in os.listdir(build):
         if n.startswith("tb_") and not again:
             os.remove(os.path.join(build, n))
-    r = subprocess.run([sys.executable, os.path.join(FPGA, "build.py"), "--gen-only", "--out", build],
-                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    if r.returncode:
-        raise SystemExit("code generation failed:\n" + r.stdout.decode(errors="replace")[-2000:])
+    gen = os.environ.get("FCL_GEN_FROM")      # a folder with `build.py --gen-only` output, for a machine without
+    if gen:                                    # Icestudio or a JavaScript engine (generate it elsewhere, copy it over)
+        for n in os.listdir(gen):
+            if os.path.isfile(os.path.join(gen, n)):
+                shutil.copy(os.path.join(gen, n), build)
+    else:
+        r = subprocess.run([sys.executable, os.path.join(FPGA, "build.py"), "--gen-only", "--out", build],
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if r.returncode:
+            raise SystemExit("code generation failed:\n" + r.stdout.decode(errors="replace")[-2000:])
     build_full.write_sources(build)
     shutil.copy(os.path.join(FPGA, "osd", "font16x32.hex"), build)
     v = open(os.path.join(build, "main.v"), encoding="utf-8").read()

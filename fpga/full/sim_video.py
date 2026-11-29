@@ -58,17 +58,31 @@ _cache = {}
 DRONE_W, DRONE_H = 0.61, 0.18           # a 2 ft quadcopter: arms and rotors 0.61 m across, 0.18 m high
 
 
-def render(heading, pitch, roll, ss=2, drones=()):
-    """the 640 x 480 picture the camera would see (a pinhole camera, focal length PPD * 180 / pi pixels, so that its
-    horizon falls where hud_values draws the line), as an RGB uint8 array (ss x ss samples per pixel)"""
+def drone_shape(du, dv):
+    """where a level quadcopter seen from the side covers the view; du, dv in drone widths / heights from its middle
+    (dv up).  Arms 0.84 wide with a rotor at each end (the whole 1.0 wide), a body, legs and a skid."""
     import numpy as np
-    key = (heading, pitch, roll, ss, tuple(drones))
+    arm = (np.abs(du) < 0.42) & (np.abs(dv) < 0.09)
+    rotor = (np.abs(np.abs(du) - 0.36) < 0.14) & (np.abs(dv - 0.22) < 0.06)
+    hub_ = (np.abs(np.abs(du) - 0.36) < 0.025) & (dv > 0) & (dv < 0.22)
+    body = ((du / 0.17) ** 2 + (dv / 0.3) ** 2 < 1)
+    legs = (np.abs(np.abs(du) - 0.12) < 0.02) & (dv < 0) & (dv > -0.5)
+    skid = (np.abs(du) < 0.2) & (np.abs(dv + 0.5) < 0.04)
+    return arm | rotor | hub_ | body | legs | skid
+
+
+def render(heading, pitch, roll, ss=2, drones=(), fpx=None):
+    """the 640 x 480 picture the camera would see (a pinhole camera, focal length PPD * 180 / pi pixels, so that its
+    horizon falls where hud_values draws the line; fpx gives another focal length), as an RGB uint8 array (ss x ss
+    samples per pixel).  drones: (bearing, elevation, metres[, RGB]), dark grey without a colour"""
+    import numpy as np
+    key = (heading, pitch, roll, ss, tuple(drones), fpx)
     if key in _cache:
         return _cache[key]
     n = np.arange(640 * ss) / float(ss) + 0.5 / ss - 0.5
     m = np.arange(480 * ss) / float(ss) + 0.5 / ss - 0.5
     dx, dy = np.meshgrid(n - 320, m - 240)
-    f = PPD * 180 / math.pi
+    f = fpx or PPD * 180 / math.pi
     r, p, h = math.radians(roll), math.radians(pitch), math.radians(heading)
     x, y, z = dx, -dy, np.full(dx.shape, f)                        # camera: x right, y up, z along the lens
     x, y = math.cos(r) * x + math.sin(r) * y, -math.sin(r) * x + math.cos(r) * y          # roll: right side down
@@ -92,18 +106,13 @@ def render(heading, pitch, roll, ss=2, drones=()):
     for k, full in enumerate((250, 250, 252)):
         img[..., k] = np.where(cloud & (el > 0), full * shade, img[..., k])
     # drones: dark grey, level, seen from the side: arms with a rotor at each end, a body, legs
-    for bear, elev, dist in drones:
+    for dr in drones:
+        bear, elev, dist = dr[:3]
         w, hh = math.degrees(DRONE_W / dist), math.degrees(DRONE_H / dist)
         du = ((az - bear + 180) % 360 - 180) * math.cos(math.radians(elev)) / w        # in drone widths
         dv = (el - elev) / hh                                                           # in drone heights, up +
-        arm = (np.abs(du) < 0.42) & (np.abs(dv) < 0.09)
-        rotor = (np.abs(np.abs(du) - 0.36) < 0.14) & (np.abs(dv - 0.22) < 0.06)
-        hub_ = (np.abs(np.abs(du) - 0.36) < 0.025) & (dv > 0) & (dv < 0.22)
-        body = ((du / 0.17) ** 2 + (dv / 0.3) ** 2 < 1)
-        legs = (np.abs(np.abs(du) - 0.12) < 0.02) & (dv < 0) & (dv > -0.5)
-        skid = (np.abs(du) < 0.2) & (np.abs(dv + 0.5) < 0.04)
-        m = (arm | rotor | hub_ | body | legs | skid) & (el > 0)
-        img[m] = (38, 38, 44)
+        m = drone_shape(du, dv) & (el > 0)
+        img[m] = dr[3] if len(dr) > 3 else (38, 38, 44)
     # ground: fields seen from 1.6 m, a track, stones; hazy towards the horizon
     g = y < 0
     tt = 1.6 / np.maximum(-y, 1e-6)
