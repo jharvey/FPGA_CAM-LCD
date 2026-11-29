@@ -298,6 +298,7 @@ a diff of `x/main.v` against `fpga/prebuilt/camera/main.v` shows it as Verilog.
 | Test | Covers | Run |
 |---|---|---|
 | `test_track.py` | drone tracking: false boxes left out, track numbers kept while turning, distance averaged, closing speed | `python firmware/sim/test_track.py` |
+| `test_blob.py` | `fcl_blob.v`, the drone finder, against `blob_model.py` in Icarus Verilog: boxes and frame pixels for 10 pictures (drones, borders, a cloud, a wire, noise, thresholds). About 30 minutes | `python fpga/osd/test_blob.py` |
 | `test_app.py` | pages, the tools incl. Survey, the menu, graphics, `$L` / `$H` / `$P` lines, logging, calibration values, pan hold, the example page | `python firmware/sim/test_app.py` |
 | `test_web.py` | the phone page over real sockets: page, state, commands, refusals, the PIN and its lock, files up (CRC, broken, refused names, 300 kB) and down, a silent client | `python firmware/sim/test_web.py` |
 | `test_tools.py` | `fcl.py`, `fcl_survey.py`, `fcl_update.py` against the simulator | `python firmware/sim/test_tools.py` |

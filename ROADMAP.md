@@ -960,7 +960,7 @@ Class data is from a third-party mirror of JLC's list; confirm on a JLC quote. 8
 
 ## Notes
 
-- Original files stay on `master`. All destructive work happens on `monocular-strip`.
+- Since 2026-11-26 all work is on `master`; the original ULX3S files are in its history and in `doc/` (see README).
 - Mark checklist items complete as we finish them.
 - Update this file at the end of each phase.
 - Next power-related work: ADC reference-loading decision, CE pin control, KiCad ERC pass → close Phase 2. Then Phase 2b (USB-C PD 5 V trigger).

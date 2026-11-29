@@ -25,6 +25,7 @@ In the menu: B1 down, B2 select.
 | **Height** | height of an object | 1: at its foot. 2: at its top |
 | **Bearing** | the way back to a marked direction | mark |
 | **Survey** | points, side lengths, area | store a point |
+| **Drones** | distance to each small drone above the horizon, its speed toward you; green ring: nearest, red: next, blinking: coming nearest fastest | feet / metres |
 
 Aim with the cross at the centre. The ranger reaches about 4 m.
 

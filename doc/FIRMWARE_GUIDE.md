@@ -96,6 +96,7 @@ $R,ok,zero
 | `$L,<row>,<text>` | LCD row 0-14 as the page or the menu wrote it (leading spaces kept); empty text: the row is back to the Overview text. At most 5 times a second, only on change |
 | `$H,<flags>,<a>,<b>,<c>,<tape>` | LCD graphics as the FPGA draws them, on change: flags 1 reticle, 2 horizon, 4 compass tape; the horizon is the line a*dx + b*dy + 128*c = 0 in pixels from the screen centre (a, b = 512 x its unit normal); tape = pixels the compass ticks are moved, 0-31 |
 | `$P,<n>,<heading>,<pitch>,<dist>,<x>,<y>,<z>` | a point of the Survey page: number, the readings it came from (degrees, metres), and its place in metres east, north and up from the unit |
+| `$D,<n>[,<x0>,<y0>,<x1>,<y1>,<metres>,<far>,<id>,<speed>]...` | the drones the DRONES page sees: box in screen pixels, distance (far = 1: only a lower bound), track number, closing speed in m/s (+ = coming nearer; empty when not measurable). At most 5 times a second, on change |
 | `$C,<name>=<value>,...` | calibration values, after `cal` |
 | `$B,<button>,<0/1>` | button released / pressed: PWR, B1, B2 |
 | `$S,<us1>..<us6>` | servo pulse widths last commanded over USB, 0 = off |
@@ -129,7 +130,7 @@ $R,ok,zero
 | 18 | `buttons` | bit 0 PWR, bit 1 B1, bit 2 B2 (1 = held) |
 | 19 | `dot_x` | LCD pixels from the centre, + right |
 | 20 | `dot_y` | LCD pixels from the centre, + down |
-| 21 | `mode` | LCD page: 0 overview, 1 level, 2 height, 3 bearing, 4 survey, 5.. your own (B1 steps it) |
+| 21 | `mode` | LCD page: 0 overview, 1 level, 2 height, 3 bearing, 4 survey, 5 drones, 6.. your own (B1 steps it) |
 | 22 | `overlay` | overlay item bits |
 | 23 | `flags` | 1 REC, 2 cell low, 4 cutoff, 8 distance valid, 16 hot, 32 dot in view, 64 edge view, 128 menu open, 256 logging |
 | 24 | `sensors` | bit 0 IMU, 1 compass, 2 barometer, 3 distance, 4 ADC answered |
@@ -143,7 +144,9 @@ $R,ok,zero
 | `stream on|off|<hz>` | telemetry lines per second (1-20), default 10 |
 | `servo <1-6> <us|off>` | servo pulse 500-2500 us; servo 1 stops following pitch |
 | `follow on|off` | servo 1 holds the camera level (pitch) |
-| `mode <n>` | LCD page: 0 overview, 1 level, 2 height, 3 bearing, 4 survey (B1 steps through them) |
+| `mode <n>` | LCD page: 0 overview, 1 level, 2 height, 3 bearing, 4 survey, 5 drones (B1 steps through them) |
+| `drone [metres]` | DRONES page: width of the drones looked for (0.61 = 2 ft); the answer says how many are seen |
+| `drone follow on|off` | DRONES page: servos 2 and 1 aim at the nearest tracked drone |
 | `points` | the Survey page's points ($P lines);  points clear |
 | `key B1|B2|B1L` | press a button from here (B1L = B1 held: menu) |
 | `view camera|edges` | LCD picture;  threshold up|down: edge threshold one step |
@@ -210,23 +213,26 @@ In the simulator the left column is replaced by sensor models and the FPGA by a 
 | 3 | USB text protocol (`fcl_usb.py`): telemetry, servo, mode, overlay, zero, stream rate | simulated, tested |
 | 4 | Buttons, Wi-Fi setup and audio over the USB stream | protocol tested in the simulator; ESP32 code (`fcl_usbdev.py`) not run on hardware |
 | 5 | Terminal dashboard (`fcl_dash.py`) | works on the simulator; serial port path not tried on hardware |
-| 6 | LCD overlay in the FPGA (`fcl_osd.v`) | Verilog simulated, identical pixels to the Python overlay; not in the camera design yet |
+| 6 | LCD overlay in the FPGA (`fcl_osd.v`) | Verilog simulated, identical pixels to the Python overlay; part of the full design (increment 9) |
 | 7 | FPGA bridge (`fcl_bridge.v`): I2C, ADC, servos, buttons, overlay port over the serial link | Verilog simulated against the Python model; builds alone into a bitstream (`build_bridge.py`), timing met; not on hardware |
-| 8 | Hub in MicroPython (`fcl_bridge.py`, `fcl_fix.py`, `fcl_hubpy.py`) with the integer filter | simulated end to end, tested; viper compilation and speed on the ESP32 not checked |
-| 9 | Bridge and overlay merged into the camera design (`fpga/full/fcl_top.v`); B1 / B2 handed to the ESP32, video keys driven through the bridge | builds into one bitstream (27 % of the logic); overlay stage simulated with video timing; the whole design not simulated together, not on hardware. The bridge's 25 MHz clock and the overlay's 18 MHz pixel clock pass timing; the camera design's own SDRAM clock (142.9 MHz) does not by nextpnr's estimate (about 70 MHz): see `fpga/prebuilt/MANIFEST.md` |
+| 8 | Hub in MicroPython (`fcl_bridge.py`, `fcl_fix.py`, `fcl_hubpy.py`) with the integer filter | simulated end to end, tested; the viper code runs under 32-bit MicroPython and on an emulated ESP32 with the same results; speed on the real ESP32 not measured |
+| 9 | Bridge and overlay merged into the camera design (`fpga/full/fcl_top.v`); B1 / B2 handed to the ESP32, video keys driven through the bridge | builds into one bitstream (15 % of the logic with the drone finder); the whole design simulated together with models of the camera and the SDRAM (`test_full.py`, passes); all clocks pass timing, the 100 MHz memory clock with the least margin (102 MHz possible; an 87.5 MHz fallback bitstream exists): see `fpga/prebuilt/MANIFEST.md`. Not on hardware |
 | 10 | App layer (`fcl_app.py`): pages Level, Height, Bearing, your own pages, menu on B1 held | simulated, tested |
 | 11 | Calibration values (`fcl_cfg.py`, `cal`) and the guided calibration (`fcl_calibrate.py`) | simulated against hardware with errors built in, tested |
 | 12 | Second servo axis: `pan` holds a compass heading on servo 2 | simulated, tested; direction and travel per degree are calibration values to set on the real mount |
 | 13 | Log on the unit (`log on`), replay and plots on the PC (`fcl_dash.py --replay`, `fcl_log.py`) | simulated, tested; file writing on the ESP32 not run |
 | 14 | Phone page over Wi-Fi (`fcl_web.py`) | tested over real sockets against the simulator; not run on the ESP32 |
-| 15 | Bring-up on the real board: sensor axes, lens angle, NTC constants, charge table against real cells, filter speed | waits for boards; the calibration tool covers axes, lens, cells, temperatures, distance, heading |
+| 15 | Bring-up on the real board: sensor axes, lens angle, NTC constants, charge table against real cells, filter speed | waits for boards; the calibration tool covers axes, lens, cells, temperatures, distance, heading; `fcl_bringup.py` runs the first board's checks |
+| 16 | Drone ranging: the FPGA's colour contrast object finder (`fcl_blob.v`), distance from width, tracking with closing speed, servo follow, rings (`fcl_osd.v`) | Verilog simulated against the Python model; whole design simulated with drones; range studied with a realistic camera (`doc/DRONE_RANGE.md`); not on hardware |
 
 ## What is tested and what is not
 
 | Test | Covers | Run |
 |---|---|---|
 | `test_usb.py` | the USB stream end to end on the bridge path: every command, buttons, Wi-Fi, audio, overlay (20 checks; also run on the C hub paths) | `python firmware/sim/test_usb.py` |
-| `test_app.py` | pages, the Level / Height / Bearing / Survey tools, the menu, graphics, `$L` / `$H` / `$P` lines, logging, calibration values, pan hold, a page of your own | `python firmware/sim/test_app.py` |
+| `test_app.py` | pages, the Level / Height / Bearing / Survey / Drones tools, the menu, graphics, `$L` / `$H` / `$P` / `$D` lines, logging, calibration values, pan hold, drone follow and rings, a page of your own | `python firmware/sim/test_app.py` |
+| `test_track.py` | drone tracking: false boxes left out, track numbers kept while turning, distance averaged, closing speed | `python firmware/sim/test_track.py` |
+| `test_blob.py` | `fcl_blob.v` (the drone finder) against its Python model, box for box and frame pixel for pixel, 10 pictures | `python fpga/osd/test_blob.py` |
 | `test_web.py` | the phone page over real sockets: page, state, commands, refused commands, the PIN and its lock, files up and down, a silent client | `python firmware/sim/test_web.py` |
 | `test_tools.py` | the PC tools `fcl.py`, `fcl_survey.py`, `fcl_update.py` against the simulator | `python firmware/sim/test_tools.py` |
 | `test_lessons.py` | the six lesson scripts of `doc/lessons` | `python firmware/sim/test_lessons.py` |
@@ -237,6 +243,7 @@ In the simulator the left column is replaced by sensor models and the FPGA by a 
 | `test_bridge.py` | `fcl_bridge.v` in Icarus Verilog against the Python model, frame by frame; servo pulses, outputs, overlay writes; logic size (26 checks) | `python fpga/bridge/test_bridge.py` |
 | `test_osd.py` | `fcl_osd.v` pixel for pixel against the Python overlay (text, dot, graphics), 9 frames, and 5 more behind `fcl_osd_stream.v` with the LCD driver's timing and the text written from a second clock | `python fpga/osd/test_osd.py` |
 | `test_full.py` | the whole FPGA design with models of the camera and the SDRAM: clocks, camera and panel set-up, a camera picture to the panel pins pixel for pixel, the view key, the bridge alongside (about an hour) | `python fpga/full/test_full.py` |
+| `test_esp32_qemu.py` | the viper code and a 40 s session on an emulated ESP32 (Espressif's QEMU, official MicroPython firmware) | see `doc/DEVELOPER_GUIDE.md`, Tests |
 | `fcl_sim`, `test_link_py.py` | the earlier C hub against sensor models (21 + 6 checks) | `make -C firmware/sim test` (needs a C compiler) |
 
-Not tested, because it needs hardware: the ESP32 code that touches pins (I2S audio, Wi-Fi, the UART to the FPGA, USB serial timing), `fcl_fix.py` as 32-bit viper code and how fast it runs (MicroPython's viper compiler accepts it on a 64-bit PC, where it gives the same results as the plain Python path), the ESP32's memory limits, real sensors (the register values follow the datasheets; values marked CHECK are assumptions), and the FPGA on a board.
+Not tested, because it needs hardware: the ESP32 code that touches pins (I2S audio, Wi-Fi, the UART to the FPGA, USB serial timing), how fast `fcl_fix.py`'s viper code runs on the real ESP32 (it gives the same results as plain Python under 32-bit MicroPython and on an emulated ESP32), the ESP32's memory limits (the emulated one runs the unit in a 192 KB heap), real sensors (the register values follow the datasheets; values marked CHECK are assumptions), and the FPGA on a board.

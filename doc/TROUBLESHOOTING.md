@@ -63,6 +63,9 @@ The start line `$I,sensors found 0x1F` has one bit per sensor: 1 IMU, 2 compass,
 | The horizon line disappears | the horizon is out of the picture (more than about 18 degrees of pitch at the standard lens angle) | expected |
 | Horizon line does not sit on the real horizon | lens angle or level trim | `lens` and `level` steps of the calibration (`hfov`, `pitch0`, `roll0`) |
 | My own page does not appear | `fcl_user.py` has an error | the dashboard shows `$I,fcl_user.py stopped: ...` at start |
+| Drones page: every distance wrong by the same factor | the lens angle (`hfov`) or the drone width | `lens` step of the calibration; `drone <metres>` for another drone size |
+| Drones page: specks boxed all over the sky | sensor noise in dim light | the page raises its threshold (`CONTRAST 12`, `16`, ... on row 13) within seconds; wait |
+| Drones page: a drone in view is not boxed | below the horizon line, wider than 5 degrees, taller than drone-shaped, or a large uniform object within 64 pixels left or right | hold it above the horizon; clouds and wires are left out on purpose |
 
 ## Wi-Fi, phone page, updates
 
