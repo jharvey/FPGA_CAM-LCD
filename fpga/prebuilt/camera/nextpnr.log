@@ -180,26 +180,26 @@ Info:     at initial placer iter 1, wirelen = 7437
 Info:     at initial placer iter 2, wirelen = 7189
 Info:     at initial placer iter 3, wirelen = 7033
 Info: Running main analytical placer, max placement attempts per cell = 2526752.
-Info:     at iteration #1, type ALL: wirelen solved = 7001, spread = 23504, legal = 27476; time = 0.18s
-Info:     at iteration #2, type ALL: wirelen solved = 8546, spread = 23476, legal = 26671; time = 0.14s
-Info:     at iteration #3, type ALL: wirelen solved = 8880, spread = 19716, legal = 23057; time = 0.12s
-Info:     at iteration #4, type ALL: wirelen solved = 9235, spread = 18544, legal = 21691; time = 0.11s
-Info:     at iteration #5, type ALL: wirelen solved = 9829, spread = 20657, legal = 22579; time = 0.13s
-Info:     at iteration #6, type ALL: wirelen solved = 10250, spread = 18505, legal = 21963; time = 0.12s
+Info:     at iteration #1, type ALL: wirelen solved = 7001, spread = 23504, legal = 27476; time = 0.13s
+Info:     at iteration #2, type ALL: wirelen solved = 8546, spread = 23476, legal = 26671; time = 0.13s
+Info:     at iteration #3, type ALL: wirelen solved = 8880, spread = 19716, legal = 23057; time = 0.10s
+Info:     at iteration #4, type ALL: wirelen solved = 9235, spread = 18544, legal = 21691; time = 0.08s
+Info:     at iteration #5, type ALL: wirelen solved = 9829, spread = 20657, legal = 22579; time = 0.12s
+Info:     at iteration #6, type ALL: wirelen solved = 10250, spread = 18505, legal = 21963; time = 0.10s
 Info:     at iteration #7, type ALL: wirelen solved = 10439, spread = 18490, legal = 22202; time = 0.12s
 Info:     at iteration #8, type ALL: wirelen solved = 10957, spread = 22980, legal = 26178; time = 0.13s
 Info:     at iteration #9, type ALL: wirelen solved = 11262, spread = 23210, legal = 27624; time = 0.13s
-Info: HeAP Placer Time: 2.08s
-Info:   of which solving equations: 1.10s
+Info: HeAP Placer Time: 1.74s
+Info:   of which solving equations: 0.98s
 Info:   of which spreading cells: 0.14s
-Info:   of which strict legalisation: 0.24s
+Info:   of which strict legalisation: 0.21s
 
 Info: Running simulated annealing placer for refinement.
 Info:   at iteration #1: temp = 0.000000, timing cost = 763, wirelen = 21691
 Info:   at iteration #5: temp = 0.000000, timing cost = 662, wirelen = 18153
 Info:   at iteration #10: temp = 0.000000, timing cost = 519, wirelen = 17806
 Info:   at iteration #14: temp = 0.000000, timing cost = 510, wirelen = 17559 
-Info: SA placement time 5.43s
+Info: SA placement time 4.02s
 
 Info: Max frequency for clock                    '$glbnet$w25': 91.49 MHz (FAIL at 100.00 MHz)
 Info: Max frequency for clock  '$glbnet$v40f83b$TRELLIS_IO_IN': 55.86 MHz (PASS at 25.00 MHz)
@@ -251,25 +251,25 @@ Info: Setting up routing queue.
 Info: Routing 10864 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      483        516 |  483   516 |     10440|       0.42       0.42|
-Info:       2000 |      783       1216 |  300   700 |      9782|       0.25       0.67|
-Info:       3000 |     1054       1945 |  271   729 |      9088|       0.19       0.87|
-Info:       4000 |     1456       2543 |  402   598 |      8545|       0.19       1.06|
-Info:       5000 |     1803       3196 |  347   653 |      7933|       0.19       1.25|
-Info:       6000 |     2130       3820 |  327   624 |      7311|       0.17       1.42|
-Info:       7000 |     2399       4504 |  269   684 |      6590|       0.16       1.59|
-Info:       8000 |     2668       5198 |  269   694 |      5901|       0.15       1.74|
-Info:       9000 |     2903       5883 |  235   685 |      5176|       0.17       1.91|
-Info:      10000 |     3152       6563 |  249   680 |      4444|       0.13       2.04|
-Info:      11000 |     3334       7257 |  182   694 |      3635|       0.13       2.17|
-Info:      12000 |     3544       7956 |  210   699 |      2853|       0.18       2.35|
-Info:      13000 |     3651       8761 |  107   805 |      1970|       0.17       2.52|
-Info:      14000 |     3694       9610 |   43   849 |      1019|       0.23       2.75|
-Info:      15000 |     3792      10401 |   98   791 |       144|       0.25       3.00|
+Info:       1000 |      483        516 |  483   516 |     10440|       0.36       0.36|
+Info:       2000 |      783       1216 |  300   700 |      9782|       0.20       0.56|
+Info:       3000 |     1054       1945 |  271   729 |      9088|       0.18       0.74|
+Info:       4000 |     1456       2543 |  402   598 |      8545|       0.18       0.92|
+Info:       5000 |     1803       3196 |  347   653 |      7933|       0.18       1.10|
+Info:       6000 |     2130       3820 |  327   624 |      7311|       0.15       1.25|
+Info:       7000 |     2399       4504 |  269   684 |      6590|       0.20       1.45|
+Info:       8000 |     2668       5198 |  269   694 |      5901|       0.17       1.62|
+Info:       9000 |     2903       5883 |  235   685 |      5176|       0.17       1.79|
+Info:      10000 |     3152       6563 |  249   680 |      4444|       0.15       1.95|
+Info:      11000 |     3334       7257 |  182   694 |      3635|       0.12       2.06|
+Info:      12000 |     3544       7956 |  210   699 |      2853|       0.14       2.21|
+Info:      13000 |     3651       8761 |  107   805 |      1970|       0.14       2.35|
+Info:      14000 |     3694       9610 |   43   849 |      1019|       0.21       2.56|
+Info:      15000 |     3792      10401 |   98   791 |       144|       0.22       2.78|
 Info:     0 arcs ripped up due to negative slack WNS=0.00ns TNS=0.00ns.
-Info:          0 |     3800      10535 |    8   134 |         0|       0.11       3.10|
+Info:          0 |     3800      10535 |    8   134 |         0|       0.09       2.86|
 Info: Routing complete.
-Info: Router1 time 3.10s
+Info: Router1 time 2.86s
 Info: Checksum: 0xc37cbec0
 
 Info: Critical path report for clock '$glbnet$w25' (posedge -> posedge):

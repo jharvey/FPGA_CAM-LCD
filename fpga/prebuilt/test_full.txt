@@ -1,5 +1,5 @@
-python fpga/full/test_full.py, run 2026-11-29 on VM 105 on the FPGA sources of commit 220e4f21 (the stored bitstreams were built from those sources)
-simulated 113 ms in 1989 s
+python fpga/full/test_full.py, run 2026-11-29 on VM 105 on the FPGA sources of commit ca1b1e73 (the stored bitstreams were built from those sources)
+simulated 113 ms in 1985 s
 clocks: pixel 17.86 MHz, SDRAM 100.00 MHz, camera 25.00 MHz
 PASS  pixel clock 17.86 MHz, SDRAM clock 100 MHz, camera clock 25 MHz
 pictures: 6, one every 18.1 ms (55.1 per second)

@@ -3,13 +3,13 @@ Info: constraining clock net 'clk_25mhz' to 25.00 MHz
 Info: constraining clock net 'cmos_pclk' to 24.00 MHz
 
 Info: Logic utilisation before packing:
-Info:     Total LUT4s:     10440/83640    12%
-Info:         logic LUTs:   7318/83640     8%
-Info:         carry LUTs:   2972/83640     3%
-Info:           RAM LUTs:    100/10455     0%
-Info:          RAMW LUTs:     50/20910     0%
+Info:     Total LUT4s:     11575/83640    13%
+Info:         logic LUTs:   7669/83640     9%
+Info:         carry LUTs:   3396/83640     4%
+Info:           RAM LUTs:    340/10455     3%
+Info:          RAMW LUTs:    170/20910     0%
 
-Info:      Total DFFs:      3903/83640     4%
+Info:      Total DFFs:      4087/83640     4%
 
 Info: Packing IOs..
 Info: $i2c_sda$iobuf_i: i2c_sda_$_TBUF__Y.Y
@@ -154,23 +154,23 @@ Info: Packing carries...
 Info: Packing LUTs...
 Info: Packing LUT5-7s...
 Info: Packing FFs...
-Info:     1820 FFs paired with LUTs.
+Info:     1929 FFs paired with LUTs.
 Info: Generating derived timing constraints...
 Info:     Input frequency of PLL 'cam.m.v9df384.pll_pix' is constrained to 25.0 MHz
 Info:     Derived frequency constraint of 17.9 MHz for net pix_clk_out$TRELLIS_IO_OUT
 Info:     Input frequency of PLL 'cam.m.v3383b1.v32750d.pll_i' is constrained to 25.0 MHz
 Info:     Derived frequency constraint of 100.0 MHz for net cam.m.w25
 Info: Promoting globals...
-Info:     promoting clock net cmos_xclk$TRELLIS_IO_OUT to global network
 Info:     promoting clock net pix_clk_out$TRELLIS_IO_OUT to global network
+Info:     promoting clock net cmos_xclk$TRELLIS_IO_OUT to global network
 Info:     promoting clock net cam.m.w25 to global network
-Info: Checksum: 0xb8bc5c9b
+Info: Checksum: 0x4b95aa46
 
 Info: Device utilisation:
 Info: 	          TRELLIS_IO:   117/  365    32%
 Info: 	                DCCA:     3/   56     5%
-Info: 	              DP16KD:    18/  208     8%
-Info: 	          MULT18X18D:    17/  156    10%
+Info: 	              DP16KD:    34/  208    16%
+Info: 	          MULT18X18D:    19/  156    12%
 Info: 	              ALU54B:     0/   78     0%
 Info: 	             EHXPLLL:     2/    4    50%
 Info: 	             EXTREFB:     0/    2     0%
@@ -192,635 +192,541 @@ Info: 	             DQSBUFM:     0/   14     0%
 Info: 	     TRELLIS_ECLKBUF:     0/    8     0%
 Info: 	        ECLKBRIDGECS:     0/    2     0%
 Info: 	                DCSC:     0/    2     0%
-Info: 	          TRELLIS_FF:  3903/83640     4%
-Info: 	        TRELLIS_COMB: 11472/83640    13%
-Info: 	        TRELLIS_RAMW:    25/10455     0%
+Info: 	          TRELLIS_FF:  4087/83640     4%
+Info: 	        TRELLIS_COMB: 12871/83640    15%
+Info: 	        TRELLIS_RAMW:    85/10455     0%
 
 Info: Placed 120 cells based on constraints.
-Info: Creating initial analytic placement for 8641 cells, random placement wirelen = 1054356.
-Info:     at initial placer iter 0, wirelen = 15952
-Info:     at initial placer iter 1, wirelen = 12167
-Info:     at initial placer iter 2, wirelen = 11595
-Info:     at initial placer iter 3, wirelen = 11298
-Info: Running main analytical placer, max placement attempts per cell = 30256420.
-Info:     at iteration #1, type ALL: wirelen solved = 11343, spread = 119698, legal = 128715; time = 0.73s
-Info:     at iteration #2, type ALL: wirelen solved = 17706, spread = 94195, legal = 99694; time = 0.57s
-Info:     at iteration #3, type ALL: wirelen solved = 20704, spread = 78648, legal = 87803; time = 0.49s
-Info:     at iteration #4, type ALL: wirelen solved = 22763, spread = 77429, legal = 85657; time = 0.46s
-Info:     at iteration #5, type ALL: wirelen solved = 24344, spread = 79687, legal = 87314; time = 0.51s
-Info:     at iteration #6, type ALL: wirelen solved = 26251, spread = 76406, legal = 84131; time = 0.41s
-Info:     at iteration #7, type ALL: wirelen solved = 27444, spread = 86916, legal = 91104; time = 0.46s
-Info:     at iteration #8, type ALL: wirelen solved = 31070, spread = 75250, legal = 81612; time = 0.44s
-Info:     at iteration #9, type ALL: wirelen solved = 30171, spread = 68926, legal = 79010; time = 0.45s
-Info:     at iteration #10, type ALL: wirelen solved = 30251, spread = 68302, legal = 76816; time = 0.46s
-Info:     at iteration #11, type ALL: wirelen solved = 31606, spread = 64764, legal = 74389; time = 0.47s
-Info:     at iteration #12, type ALL: wirelen solved = 32362, spread = 64758, legal = 73820; time = 0.46s
-Info:     at iteration #13, type ALL: wirelen solved = 34089, spread = 63218, legal = 74542; time = 0.50s
-Info:     at iteration #14, type ALL: wirelen solved = 34184, spread = 64403, legal = 71132; time = 0.48s
-Info:     at iteration #15, type ALL: wirelen solved = 35355, spread = 63059, legal = 71134; time = 0.48s
-Info:     at iteration #16, type ALL: wirelen solved = 35690, spread = 65261, legal = 73308; time = 0.40s
-Info:     at iteration #17, type ALL: wirelen solved = 37984, spread = 64974, legal = 71173; time = 0.51s
-Info:     at iteration #18, type ALL: wirelen solved = 38076, spread = 69880, legal = 75012; time = 0.40s
-Info:     at iteration #19, type ALL: wirelen solved = 41398, spread = 69394, legal = 75377; time = 0.43s
-Info: HeAP Placer Time: 13.65s
-Info:   of which solving equations: 7.55s
-Info:   of which spreading cells: 1.48s
-Info:   of which strict legalisation: 1.52s
+Info: Creating initial analytic placement for 9276 cells, random placement wirelen = 1177670.
+Info:     at initial placer iter 0, wirelen = 16648
+Info:     at initial placer iter 1, wirelen = 12630
+Info:     at initial placer iter 2, wirelen = 11984
+Info:     at initial placer iter 3, wirelen = 11553
+Info: Running main analytical placer, max placement attempts per cell = 37061745.
+Info:     at iteration #1, type ALL: wirelen solved = 11698, spread = 142026, legal = 151956; time = 0.74s
+Info:     at iteration #2, type ALL: wirelen solved = 19311, spread = 105707, legal = 114380; time = 0.58s
+Info:     at iteration #3, type ALL: wirelen solved = 21575, spread = 91884, legal = 100938; time = 0.50s
+Info:     at iteration #4, type ALL: wirelen solved = 24577, spread = 89070, legal = 99257; time = 0.54s
+Info:     at iteration #5, type ALL: wirelen solved = 26263, spread = 82373, legal = 91745; time = 0.54s
+Info:     at iteration #6, type ALL: wirelen solved = 26841, spread = 81430, legal = 90224; time = 0.49s
+Info:     at iteration #7, type ALL: wirelen solved = 28773, spread = 81057, legal = 90544; time = 0.56s
+Info:     at iteration #8, type ALL: wirelen solved = 30070, spread = 80303, legal = 89524; time = 0.52s
+Info:     at iteration #9, type ALL: wirelen solved = 30889, spread = 81556, legal = 90902; time = 0.51s
+Info:     at iteration #10, type ALL: wirelen solved = 31542, spread = 105314, legal = 111832; time = 0.47s
+Info:     at iteration #11, type ALL: wirelen solved = 37362, spread = 93652, legal = 100725; time = 0.46s
+Info:     at iteration #12, type ALL: wirelen solved = 37763, spread = 92651, legal = 99810; time = 0.49s
+Info:     at iteration #13, type ALL: wirelen solved = 37456, spread = 95517, legal = 101763; time = 0.51s
+Info: HeAP Placer Time: 11.11s
+Info:   of which solving equations: 6.61s
+Info:   of which spreading cells: 1.06s
+Info:   of which strict legalisation: 1.25s
 
 Info: Running simulated annealing placer for refinement.
-Info:   at iteration #1: temp = 0.000000, timing cost = 3796, wirelen = 71132
-Info:   at iteration #5: temp = 0.000000, timing cost = 4196, wirelen = 59841
-Info:   at iteration #10: temp = 0.000000, timing cost = 4310, wirelen = 57717
-Info:   at iteration #15: temp = 0.000000, timing cost = 3992, wirelen = 56389
-Info:   at iteration #20: temp = 0.000000, timing cost = 3914, wirelen = 55776
-Info:   at iteration #24: temp = 0.000000, timing cost = 3922, wirelen = 55598 
-Info: SA placement time 34.78s
+Info:   at iteration #1: temp = 0.000000, timing cost = 4644, wirelen = 89524
+Info:   at iteration #5: temp = 0.000000, timing cost = 3717, wirelen = 72564
+Info:   at iteration #10: temp = 0.000000, timing cost = 3725, wirelen = 69189
+Info:   at iteration #15: temp = 0.000000, timing cost = 3443, wirelen = 67655
+Info:   at iteration #20: temp = 0.000000, timing cost = 3427, wirelen = 66591
+Info:   at iteration #23: temp = 0.000000, timing cost = 3473, wirelen = 66447 
+Info: SA placement time 35.66s
 
-Info: Max frequency for clock                  '$glbnet$cam.m.w25': 83.40 MHz (FAIL at 100.00 MHz)
-Info: Max frequency for clock   '$glbnet$cmos_xclk$TRELLIS_IO_OUT': 54.76 MHz (PASS at 25.00 MHz)
-Info: Max frequency for clock '$glbnet$pix_clk_out$TRELLIS_IO_OUT': 25.20 MHz (PASS at 17.86 MHz)
+Info: Max frequency for clock                  '$glbnet$cam.m.w25': 84.84 MHz (FAIL at 100.00 MHz)
+Info: Max frequency for clock   '$glbnet$cmos_xclk$TRELLIS_IO_OUT': 48.79 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock '$glbnet$pix_clk_out$TRELLIS_IO_OUT': 27.86 MHz (PASS at 17.86 MHz)
 
 Info: Max delay <async>                                    -> <async>                                   : 1.32 ns
-Info: Max delay <async>                                    -> posedge $glbnet$cam.m.w25                 : 12.60 ns
-Info: Max delay <async>                                    -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 14.99 ns
-Info: Max delay posedge $glbnet$cam.m.w25                  -> <async>                                   : 16.00 ns
-Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 5.68 ns
-Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 2.32 ns
-Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> <async>                                   : 14.68 ns
-Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$cam.m.w25                 : 7.59 ns
-Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 17.63 ns
-Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> <async>                                   : 9.04 ns
-Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> posedge $glbnet$cam.m.w25                 : 2.08 ns
-Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 13.97 ns
+Info: Max delay <async>                                    -> posedge $glbnet$cam.m.w25                 : 11.04 ns
+Info: Max delay <async>                                    -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 17.15 ns
+Info: Max delay posedge $glbnet$cam.m.w25                  -> <async>                                   : 16.97 ns
+Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 5.42 ns
+Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 2.56 ns
+Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> <async>                                   : 13.72 ns
+Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$cam.m.w25                 : 8.51 ns
+Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 12.23 ns
+Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> <async>                                   : 10.00 ns
+Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> posedge $glbnet$cam.m.w25                 : 1.84 ns
+Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 15.91 ns
 
 Info: Slack histogram:
-Info:  legend: * represents 24 endpoint(s)
-Info:          + represents [1,24) endpoint(s)
-Info: [ -1990,    872) |*+
-Info: [   872,   3734) |*******+
-Info: [  3734,   6596) |****************+
-Info: [  6596,   9458) |********+
-Info: [  9458,  12320) | 
-Info: [ 12320,  15182) | 
-Info: [ 15182,  18044) |**+
-Info: [ 18044,  20906) |*****+
-Info: [ 20906,  23768) |*******+
-Info: [ 23768,  26630) |**************************************+
-Info: [ 26630,  29492) |****************************************+
-Info: [ 29492,  32354) |***************+
-Info: [ 32354,  35216) |**********************+
-Info: [ 35216,  38078) |************************************************************ 
-Info: [ 38078,  40940) |*******************************************+
-Info: [ 40940,  43802) |*****************+
-Info: [ 43802,  46664) |******+
-Info: [ 46664,  49526) |**+
-Info: [ 49526,  52388) |**********+
-Info: [ 52388,  55250) |************************+
-Info: Checksum: 0xefa0f34b
+Info:  legend: * represents 31 endpoint(s)
+Info:          + represents [1,31) endpoint(s)
+Info: [ -1787,   1065) |+
+Info: [  1065,   3917) |********+
+Info: [  3917,   6769) |*************+
+Info: [  6769,   9621) |*****+
+Info: [  9621,  12473) | 
+Info: [ 12473,  15325) | 
+Info: [ 15325,  18177) | 
+Info: [ 18177,  21029) |*+
+Info: [ 21029,  23881) |********+
+Info: [ 23881,  26733) |******************************+
+Info: [ 26733,  29585) |**********************+
+Info: [ 29585,  32437) |********************+
+Info: [ 32437,  35289) |******************************+
+Info: [ 35289,  38141) |*************************************+
+Info: [ 38141,  40993) |*****************************+
+Info: [ 40993,  43845) |********************************+
+Info: [ 43845,  46697) |***************+
+Info: [ 46697,  49549) |****+
+Info: [ 49549,  52401) |**************+
+Info: [ 52401,  55253) |************************************************************ 
+Info: Checksum: 0x257aa092
 Info: Routing globals...
 Info:     routing clock net $glbnet$cam.m.w25 using global 0
-Info:     routing clock net $glbnet$pix_clk_out$TRELLIS_IO_OUT using global 1
-Info:     routing clock net $glbnet$cmos_xclk$TRELLIS_IO_OUT using global 2
+Info:     routing clock net $glbnet$cmos_xclk$TRELLIS_IO_OUT using global 1
+Info:     routing clock net $glbnet$pix_clk_out$TRELLIS_IO_OUT using global 2
 
 Info: Routing..
 Info: Setting up routing queue.
-Info: Routing 39181 arcs.
+Info: Routing 44883 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      253        746 |  253   746 |     38978|       1.08       1.08|
-Info:       2000 |      425       1574 |  172   828 |     38165|       0.22       1.30|
-Info:       3000 |      803       2196 |  378   622 |     37623|       0.22       1.52|
-Info:       4000 |     1165       2834 |  362   638 |     37072|       0.20       1.71|
-Info:       5000 |     1518       3481 |  353   647 |     36529|       0.25       1.97|
-Info:       6000 |     1850       4149 |  332   668 |     35922|       0.23       2.20|
-Info:       7000 |     2207       4792 |  357   643 |     35439|       0.22       2.41|
-Info:       8000 |     2568       5431 |  361   639 |     34973|       0.23       2.65|
-Info:       9000 |     2925       6074 |  357   643 |     34461|       0.24       2.89|
-Info:      10000 |     3362       6637 |  437   563 |     34018|       0.22       3.11|
-Info:      11000 |     3845       7154 |  483   517 |     33755|       0.25       3.35|
-Info:      12000 |     4267       7732 |  422   578 |     33262|       0.25       3.61|
-Info:      13000 |     4693       8306 |  426   574 |     32836|       0.26       3.87|
-Info:      14000 |     5125       8874 |  432   568 |     32498|       0.24       4.11|
-Info:      15000 |     5666       9333 |  541   459 |     32183|       0.26       4.37|
-Info:      16000 |     6110       9889 |  444   556 |     31792|       0.25       4.62|
-Info:      17000 |     6538      10461 |  428   572 |     31388|       0.22       4.84|
-Info:      18000 |     7023      10976 |  485   515 |     31013|       0.25       5.09|
-Info:      19000 |     7497      11502 |  474   526 |     30570|       0.24       5.32|
-Info:      20000 |     7906      12093 |  409   591 |     30107|       0.24       5.56|
-Info:      21000 |     8287      12712 |  381   619 |     29598|       0.22       5.78|
-Info:      22000 |     8850      13149 |  563   437 |     29347|       0.33       6.11|
-Info:      23000 |     9324      13675 |  474   526 |     28987|       0.27       6.39|
-Info:      24000 |     9853      14146 |  529   471 |     28655|       0.27       6.65|
-Info:      25000 |    10414      14585 |  561   439 |     28323|       0.27       6.92|
-Info:      26000 |    10951      15048 |  537   463 |     27990|       0.29       7.21|
-Info:      27000 |    11417      15582 |  466   534 |     27655|       0.26       7.47|
-Info:      28000 |    11860      16139 |  443   557 |     27381|       0.33       7.80|
-Info:      29000 |    12437      16562 |  577   423 |     27089|       0.27       8.08|
-Info:      30000 |    12930      17069 |  493   507 |     26798|       0.27       8.35|
-Info:      31000 |    13330      17669 |  400   600 |     26372|       0.25       8.60|
-Info:      32000 |    13854      18145 |  524   476 |     26059|       0.24       8.84|
-Info:      33000 |    14155      18844 |  301   699 |     25467|       0.23       9.08|
-Info:      34000 |    14514      19411 |  359   567 |     24921|       0.21       9.29|
-Info:      35000 |    15078      19791 |  564   380 |     24596|       0.26       9.54|
-Info:      36000 |    15438      20314 |  360   523 |     24009|       0.21       9.75|
-Info:      37000 |    15907      20771 |  469   457 |     23544|       0.20       9.95|
-Info:      38000 |    16164      21446 |  257   675 |     23404|       0.24      10.20|
-Info:      39000 |    16459      22116 |  295   670 |     22854|       0.26      10.46|
-Info:      40000 |    16904      22632 |  445   516 |     22347|       0.22      10.68|
-Info:      41000 |    17312      23181 |  408   549 |     21815|       0.25      10.93|
-Info:      42000 |    17697      23766 |  385   585 |     21285|       0.27      11.20|
-Info:      43000 |    18032      24372 |  335   606 |     20703|       0.24      11.45|
-Info:      44000 |    18458      24924 |  426   552 |     20190|       0.26      11.71|
-Info:      45000 |    18834      25541 |  376   617 |     19701|       0.28      11.98|
-Info:      46000 |    19121      26242 |  287   701 |     19193|       0.30      12.29|
-Info:      47000 |    19345      27010 |  224   768 |     18481|       0.26      12.54|
-Info:      48000 |    19609      27730 |  264   720 |     17815|       0.30      12.85|
-Info:      49000 |    19886      28420 |  277   690 |     17160|       0.25      13.10|
-Info:      50000 |    20139      29103 |  253   683 |     16475|       0.26      13.36|
-Info:      51000 |    20425      29773 |  286   670 |     15833|       0.23      13.59|
-Info:      52000 |    20715      30443 |  290   670 |     15211|       0.28      13.87|
-Info:      53000 |    20975      31129 |  260   686 |     14515|       0.25      14.12|
-Info:      54000 |    21241      31815 |  266   686 |     13844|       0.26      14.38|
-Info:      55000 |    21507      32492 |  266   677 |     13180|       0.25      14.63|
-Info:      56000 |    21782      33175 |  275   683 |     12546|       0.27      14.90|
-Info:      57000 |    22044      33847 |  262   672 |     11916|       0.29      15.20|
-Info:      58000 |    22303      34504 |  259   657 |     11194|       0.22      15.42|
-Info:      59000 |    22524      35169 |  221   665 |     10481|       0.34      15.76|
-Info:      60000 |    22767      35793 |  243   624 |      9760|       0.26      16.01|
-Info:      61000 |    23007      36417 |  240   624 |      9051|       0.27      16.28|
-Info:      62000 |    23242      37072 |  235   655 |      8322|       0.24      16.52|
-Info:      63000 |    23548      37700 |  306   628 |      7720|       0.31      16.83|
-Info:      64000 |    23823      38369 |  275   669 |      7070|       0.30      17.13|
-Info:      65000 |    24093      39032 |  270   663 |      6425|       0.35      17.48|
-Info:      66000 |    24341      39736 |  248   704 |      5715|       0.29      17.76|
-Info:      67000 |    24603      40408 |  262   672 |      5053|       0.32      18.08|
-Info:      68000 |    24840      41090 |  237   682 |      4326|       0.30      18.38|
-Info:      69000 |    25125      41751 |  285   661 |      3700|       0.31      18.69|
-Info:      70000 |    25514      42360 |  389   609 |      3247|       0.39      19.08|
-Info:      71000 |    25762      43036 |  248   676 |      2538|       0.34      19.42|
-Info:      72000 |    25860      43723 |   98   687 |      1713|       0.24      19.66|
-Info:      73000 |    25908      44426 |   48   703 |       782|       0.22      19.88|
+Info:       1000 |      257        742 |  257   742 |     44266|       0.96       0.96|
+Info:       2000 |      541       1458 |  284   716 |     43635|       0.30       1.26|
+Info:       3000 |      845       2154 |  304   696 |     43079|       0.29       1.54|
+Info:       4000 |     1264       2735 |  419   581 |     42713|       0.20       1.75|
+Info:       5000 |     1579       3420 |  315   685 |     42224|       0.22       1.97|
+Info:       6000 |     1916       4083 |  337   663 |     41738|       0.25       2.22|
+Info:       7000 |     2227       4772 |  311   689 |     41174|       0.20       2.42|
+Info:       8000 |     2637       5362 |  410   590 |     40749|       0.21       2.63|
+Info:       9000 |     3049       5950 |  412   588 |     40296|       0.20       2.83|
+Info:      10000 |     3432       6567 |  383   617 |     39851|       0.23       3.06|
+Info:      11000 |     3780       7219 |  348   652 |     39332|       0.22       3.29|
+Info:      12000 |     4241       7758 |  461   539 |     38893|       0.27       3.56|
+Info:      13000 |     4632       8367 |  391   609 |     38468|       0.24       3.79|
+Info:      14000 |     5026       8973 |  394   606 |     37943|       0.25       4.04|
+Info:      15000 |     5344       9655 |  318   682 |     37405|       0.22       4.26|
+Info:      16000 |     5719      10280 |  375   625 |     36942|       0.23       4.49|
+Info:      17000 |     6199      10800 |  480   520 |     36567|       0.25       4.75|
+Info:      18000 |     6660      11339 |  461   539 |     36152|       0.25       4.99|
+Info:      19000 |     7122      11877 |  462   538 |     35730|       0.23       5.23|
+Info:      20000 |     7478      12521 |  356   644 |     35228|       0.27       5.49|
+Info:      21000 |     7984      13015 |  506   494 |     34930|       0.25       5.75|
+Info:      22000 |     8312      13687 |  328   672 |     34444|       0.27       6.02|
+Info:      23000 |     8638      14361 |  326   674 |     33916|       0.24       6.26|
+Info:      24000 |     9177      14822 |  539   461 |     33615|       0.24       6.50|
+Info:      25000 |     9796      15203 |  619   381 |     33365|       0.27       6.76|
+Info:      26000 |    10370      15629 |  574   426 |     33019|       0.27       7.04|
+Info:      27000 |    10868      16131 |  498   502 |     32724|       0.27       7.30|
+Info:      28000 |    11470      16529 |  602   398 |     32460|       0.29       7.59|
+Info:      29000 |    11915      17084 |  445   555 |     32079|       0.26       7.85|
+Info:      30000 |    12389      17610 |  474   526 |     31809|       0.24       8.09|
+Info:      31000 |    12799      18200 |  410   590 |     31294|       0.27       8.36|
+Info:      32000 |    13261      18738 |  462   538 |     30872|       0.24       8.60|
+Info:      33000 |    13633      19366 |  372   628 |     30339|       0.22       8.82|
+Info:      34000 |    13976      20023 |  343   657 |     29760|       0.25       9.07|
+Info:      35000 |    14307      20650 |  331   627 |     29193|       0.21       9.28|
+Info:      36000 |    14667      21226 |  360   576 |     28654|       0.21       9.49|
+Info:      37000 |    15024      21783 |  357   557 |     28114|       0.20       9.70|
+Info:      38000 |    15484      22262 |  460   479 |     27612|       0.20       9.90|
+Info:      39000 |    16080      22641 |  596   379 |     27302|       0.24      10.15|
+Info:      40000 |    16597      23097 |  517   456 |     26957|       0.24      10.39|
+Info:      41000 |    17098      23564 |  501   467 |     26549|       0.24      10.63|
+Info:      42000 |    17620      24011 |  522   447 |     26152|       0.23      10.87|
+Info:      43000 |    18076      24505 |  456   494 |     25663|       0.22      11.08|
+Info:      44000 |    18581      24971 |  505   466 |     25277|       0.23      11.31|
+Info:      45000 |    19013      25467 |  432   496 |     24748|       0.23      11.54|
+Info:      46000 |    19331      26102 |  318   635 |     24133|       0.24      11.78|
+Info:      47000 |    19634      26725 |  303   623 |     23481|       0.20      11.99|
+Info:      48000 |    19912      27403 |  278   678 |     22814|       0.22      12.21|
+Info:      49000 |    20155      28139 |  243   736 |     22142|       0.24      12.44|
+Info:      50000 |    20361      28898 |  206   759 |     21401|       0.21      12.65|
+Info:      51000 |    20600      29615 |  239   717 |     20686|       0.20      12.86|
+Info:      52000 |    20875      30305 |  275   690 |     20058|       0.24      13.09|
+Info:      53000 |    21097      31050 |  222   745 |     19523|       0.23      13.33|
+Info:      54000 |    21415      31685 |  318   635 |     18976|       0.25      13.58|
+Info:      55000 |    21683      32372 |  268   687 |     18350|       0.22      13.80|
+Info:      56000 |    21944      33056 |  261   684 |     17682|       0.26      14.06|
+Info:      57000 |    22196      33728 |  252   672 |     16987|       0.30      14.35|
+Info:      58000 |    22431      34449 |  235   721 |     16282|       0.27      14.62|
+Info:      59000 |    22752      35063 |  321   614 |     15803|       0.32      14.94|
+Info:      60000 |    22939      35767 |  187   704 |     15024|       0.23      15.17|
+Info:      61000 |    23168      36470 |  229   703 |     14332|       0.26      15.43|
+Info:      62000 |    23330      37181 |  162   711 |     13510|       0.20      15.63|
+Info:      63000 |    23527      37862 |  197   681 |     12741|       0.21      15.84|
+Info:      64000 |    23712      38581 |  185   719 |     11999|       0.27      16.11|
+Info:      65000 |    23945      39284 |  233   703 |     11271|       0.27      16.37|
+Info:      66000 |    24115      40042 |  170   758 |     10497|       0.25      16.62|
+Info:      67000 |    24310      40784 |  195   742 |      9756|       0.24      16.86|
+Info:      68000 |    24532      41504 |  222   720 |      9047|       0.25      17.11|
+Info:      69000 |    24717      42258 |  185   754 |      8248|       0.25      17.36|
+Info:      70000 |    24898      43031 |  181   773 |      7479|       0.28      17.65|
+Info:      71000 |    25245      43658 |  347   627 |      6963|       0.33      17.97|
+Info:      72000 |    25410      44392 |  165   734 |      6143|       0.24      18.22|
+Info:      73000 |    25708      45049 |  298   657 |      5593|       0.39      18.61|
+Info:      74000 |    25928      45767 |  220   718 |      4849|       0.29      18.90|
+Info:      75000 |    26071      46614 |  143   847 |      4052|       0.25      19.15|
+Info:      76000 |    26313      47336 |  242   722 |      3386|       0.29      19.43|
+Info:      77000 |    26490      48050 |  177   714 |      2965|       0.26      19.69|
+Info:      78000 |    26559      48780 |   69   730 |      2072|       0.20      19.90|
+Info:      79000 |    26651      49471 |   92   691 |      1311|       0.25      20.14|
+Info:      80000 |    26736      50188 |   85   717 |       437|       0.21      20.36|
 Info:     0 arcs ripped up due to negative slack WNS=0.00ns TNS=0.00ns.
-Info:          0 |    25962      45043 |   54   617 |         0|       0.35      20.24|
+Info:          0 |    26828      50571 |   92   383 |         0|       0.34      20.70|
 Info: Routing complete.
-Info: Router1 time 20.24s
-Info: Checksum: 0xe6fa83d7
+Info: Router1 time 20.70s
+Info: Checksum: 0xac28c57e
 
 Info: Critical path report for clock '$glbnet$cam.m.w25' (posedge -> posedge):
 Info: curr total
 Info:  0.5  0.5  Source cam.m.v50aef8.vbdbe11.vf775c2.state_q_TRELLIS_FF_Q_1.Q
-Info:  1.0  1.5    Net cam.m.v50aef8.vbdbe11.vf775c2.cmd_d_LUT4_Z_1_C_LUT4_D_Z[3] (101,32) -> (101,33)
-Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.nxt_d_LUT4_Z_D_LUT4_Z_1.C
+Info:  0.9  1.5    Net cam.m.v50aef8.vbdbe11.vf775c2.cmd_d_LUT4_Z_1_C_LUT4_D_Z[3] (108,32) -> (109,31)
+Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.state_d_LUT4_Z_B_LUT4_C_D_LUT4_Z.D
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2436.18-2457.3
 Info:                  main.v:2530.12-2530.19
 Info:                  main.v:1937.10-1958.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  1.7  Source cam.m.v50aef8.vbdbe11.vf775c2.nxt_d_LUT4_Z_D_LUT4_Z_1.F
-Info:  0.9  2.6    Net cam.m.v50aef8.vbdbe11.vf775c2.nxt_d_LUT4_Z_2_D[2] (101,33) -> (103,33)
+Info:  0.2  1.7  Source cam.m.v50aef8.vbdbe11.vf775c2.state_d_LUT4_Z_B_LUT4_C_D_LUT4_Z.F
+Info:  0.6  2.3    Net cam.m.v50aef8.vbdbe11.vf775c2.state_d_LUT4_Z_B[1] (109,31) -> (109,31)
+Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.state_d_LUT4_Z_B_LUT4_C_D_LUT4_C.C
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  2.6  Source cam.m.v50aef8.vbdbe11.vf775c2.state_d_LUT4_Z_B_LUT4_C_D_LUT4_C.F
+Info:  0.4  3.0    Net cam.m.v50aef8.vbdbe11.vf775c2.nxt_d_LUT4_Z_1_D[0] (109,31) -> (109,31)
 Info:                Sink cam.m.v50aef8.vbdbe11.vf775c2.rw_en_q_LUT4_D.C
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  2.8  Source cam.m.v50aef8.vbdbe11.vf775c2.rw_en_q_LUT4_D.F
-Info:  0.4  3.3    Net cam.m.v50aef8.vd61c04.cam_full_q_LUT4_C_1_Z_PFUMX_ALUT_Z[2] (103,33) -> (103,33)
-Info:                Sink cam.m.v50aef8.vd61c04.cam_full_q_LUT4_D.C
+Info:  0.2  3.3  Source cam.m.v50aef8.vbdbe11.vf775c2.rw_en_q_LUT4_D.F
+Info:  0.6  3.9    Net cam.m.v50aef8.vd61c04.cam_full_q_LUT4_D_C[4] (109,31) -> (110,31)
+Info:                Sink cam.m.v50aef8.vd61c04.cam_full_q_LUT4_D_Z_LUT4_Z.C
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  3.5  Source cam.m.v50aef8.vd61c04.cam_full_q_LUT4_D.F
-Info:  1.5  4.9    Net cam.m.v50aef8.vd61c04.cam_full_q_LUT4_B_Z[0] (103,33) -> (104,29)
-Info:                Sink cam.m.v50aef8.vd61c04.orig_d_LUT4_Z.D
+Info:  0.2  4.1  Source cam.m.v50aef8.vd61c04.cam_full_q_LUT4_D_Z_LUT4_Z.F
+Info:  0.0  4.2    Net cam.m.v50aef8.vd61c04.cam_full_q_LUT4_D_Z[2] (110,31) -> (110,31)
+Info:                Sink cam.m.v50aef8.vd61c04.orig_q_LUT4_D.C
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  5.2  Source cam.m.v50aef8.vd61c04.orig_d_LUT4_Z.F
-Info:  1.0  6.2    Net cam.m.v50aef8.vd61c04.orig_d (104,29) -> (109,27)
-Info:                Sink cam.m.vc07f95.v41db97.v65c4d4.empty_LUT4_B.D
+Info:  0.4  4.6  Source cam.m.v50aef8.vd61c04.orig_q_LUT4_D.OFX
+Info:  2.0  6.6    Net cam.m.v50aef8.vd61c04.orig_d (110,31) -> (109,8)
+Info:                Sink cam.m.vc07f95.v41db97.v65c4d4.empty_LUT4_C.D
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  6.5  Source cam.m.vc07f95.v41db97.v65c4d4.empty_LUT4_B.F
-Info:  0.9  7.4    Net cam.m.vc07f95.v41db97.v65c4d4.empty_LUT4_B_Z[2] (109,27) -> (108,28)
-Info:                Sink cam.m.vc07f95.v41db97.v65c4d4.r_ptr_LUT4_Z_5.D
+Info:  0.2  6.8  Source cam.m.vc07f95.v41db97.v65c4d4.empty_LUT4_C.F
+Info:  0.7  7.5    Net cam.m.vc07f95.v41db97.v65c4d4.empty_LUT4_C_Z[2] (109,8) -> (108,7)
+Info:                Sink cam.m.vc07f95.v41db97.v65c4d4.r_ptr_LUT4_Z_7.D
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  7.6  Source cam.m.vc07f95.v41db97.v65c4d4.r_ptr_LUT4_Z_5.F
-Info:  1.4  9.1    Net cam.m.vc07f95.v41db97.w9[5] (108,28) -> (109,22)
-Info:                Sink cam.m.vc07f95.v41db97.vac59aa.v21516f.ram.0.0.ADB8
+Info:  0.2  7.8  Source cam.m.vc07f95.v41db97.v65c4d4.r_ptr_LUT4_Z_7.F
+Info:  1.8  9.6    Net cam.m.vc07f95.v41db97.w9[7] (108,7) -> (109,22)
+Info:                Sink cam.m.vc07f95.v41db97.vac59aa.v21516f.ram.0.0.ADB6
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:225.10-245.3
 Info:                  main.v:1334.13-1334.15
 Info:                  main.v:585.10-594.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  9.3  Setup cam.m.vc07f95.v41db97.vac59aa.v21516f.ram.0.0.ADB8
-Info: 2.1 ns logic, 7.1 ns routing
+Info:  0.2  9.8  Setup cam.m.vc07f95.v41db97.vac59aa.v21516f.ram.0.0.ADB6
+Info: 2.5 ns logic, 7.2 ns routing
 
 Info: Critical path report for clock '$glbnet$cmos_xclk$TRELLIS_IO_OUT' (posedge -> posedge):
 Info: curr total
-Info:  5.8  5.8  Source cam.m.v32ef04.v7e62b7.v21516f.ram.0.0.DOB0
-Info:  1.6  7.4    Net cam.m.v32ef04.v7e62b7.v21516f.ram.0.0_DOB0[1] (100,22) -> (105,24)
-Info:                Sink cam.m.v32ef04.v285763.dout_2_LUT4_Z_7.C
+Info:  5.8  5.8  Source cam.m.v32ef04.v22f959.v21516f.ram.0.0.DOB0
+Info:  2.6  8.4    Net cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB0[1] (109,46) -> (111,18)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.ram.0.0_DOB0_LUT4_Z.C
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/brams_map.v:46.13-46.16
-Info:  0.2  7.7  Source cam.m.v32ef04.v285763.dout_2_LUT4_Z_7.F
-Info:  1.1  8.7    Net cam.m.v32ef04.w68[8] (105,24) -> (106,24)
-Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_3$CCU2_COMB0.A
+Info:  0.2  8.7  Source cam.m.v32ef04.v10bcc8.v21516f.ram.0.0_DOB0_LUT4_Z.F
+Info:  0.6  9.3    Net cam.m.v32ef04.v10bcc8.v21516f.ram.0.0_DOB0[3] (111,18) -> (111,18)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.ram.0.0_DOB1_LUT4_B_Z_PFUMX_ALUT_Z_PFUMX_Z_ALUT_LUT4_Z.D
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
-Info:                  main.v:271.10-286.3
-Info:                  main.v:2887.13-2887.16
-Info:                  fcl_cam.v:58.10-113.6
-Info:  0.4  9.2  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_3$CCU2_COMB0.FCO
-Info:  0.0  9.2    Net cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_3$CCU2_FCI_INT (106,24) -> (106,24)
-Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_3$CCU2_COMB1.FCI
-Info:  0.0  9.2  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_3$CCU2_COMB1.FCO
-Info:  0.0  9.2    Net cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_3_COUT[2] (106,24) -> (106,24)
-Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  9.5  Source cam.m.v32ef04.v10bcc8.v21516f.ram.0.0_DOB1_LUT4_B_Z_PFUMX_ALUT_Z_PFUMX_Z_ALUT_LUT4_Z.F
+Info:  0.0  9.5    Net cam.m.v32ef04.v10bcc8.v21516f.ram.0.0_DOB1_LUT4_B_Z_PFUMX_ALUT_Z_PFUMX_Z_ALUT (111,18) -> (111,18)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.ram.0.0_DOB1_LUT4_B_Z_PFUMX_ALUT_Z_PFUMX_Z_BLUT_LUT4_Z.F1
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
-Info:                  main.v:271.10-286.3
-Info:                  main.v:3462.11-3462.24
-Info:                  main.v:3213.18-3239.3
-Info:                  fcl_cam.v:58.10-113.6
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:133.22-133.24
+Info:  0.2  9.7  Source cam.m.v32ef04.v10bcc8.v21516f.ram.0.0_DOB1_LUT4_B_Z_PFUMX_ALUT_Z_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  1.1 10.8    Net cam.m.v32ef04.v10bcc8.v21516f.ram.0.0_DOB1_LUT4_B_Z_PFUMX_ALUT_Z[0] (111,18) -> (110,16)
+Info:                Sink cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_3$CCU2_COMB1.B
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/techmap.v:200.21-200.22
+Info:  0.4 11.3  Source cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_3$CCU2_COMB1.FCO
+Info:  0.0 11.3    Net cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_3_COUT[2] (110,16) -> (110,16)
+Info:                Sink cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_2$CCU2_COMB0.FCI
+Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  9.2  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_2$CCU2_COMB0.FCO
-Info:  0.0  9.2    Net cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_2$CCU2_FCI_INT (106,24) -> (106,24)
-Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_2$CCU2_COMB1.FCI
-Info:  0.0  9.2  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_2$CCU2_COMB1.FCO
-Info:  0.0  9.2    Net cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_3_COUT[4] (106,24) -> (106,24)
-Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:  0.1 11.3  Source cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_2$CCU2_COMB0.FCO
+Info:  0.0 11.3    Net cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_2$CCU2_FCI_INT (110,16) -> (110,16)
+Info:                Sink cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_2$CCU2_COMB1.FCI
+Info:  0.0 11.3  Source cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_2$CCU2_COMB1.FCO
+Info:  0.0 11.3    Net cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_3_COUT[4] (110,16) -> (110,16)
+Info:                Sink cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_1$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
-Info:                  main.v:271.10-286.3
-Info:                  main.v:3462.11-3462.24
-Info:                  main.v:3213.18-3239.3
-Info:                  fcl_cam.v:58.10-113.6
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  9.3  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_1$CCU2_COMB0.FCO
-Info:  0.0  9.3    Net cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_1$CCU2_FCI_INT (106,24) -> (106,24)
-Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_1$CCU2_COMB1.FCI
-Info:  0.0  9.3  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_1$CCU2_COMB1.FCO
-Info:  0.0  9.3    Net cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0_3_COUT[6] (106,24) -> (107,24)
-Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0$CCU2_COMB0.FCI
+Info:  0.1 11.4  Source cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_1$CCU2_COMB0.FCO
+Info:  0.0 11.4    Net cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_1$CCU2_FCI_INT (110,16) -> (110,16)
+Info:                Sink cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_1$CCU2_COMB1.FCI
+Info:  0.0 11.4  Source cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_1$CCU2_COMB1.FCO
+Info:  0.0 11.4    Net cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_3_COUT[6] (110,16) -> (111,16)
+Info:                Sink cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
-Info:                  main.v:271.10-286.3
-Info:                  main.v:3462.11-3462.24
-Info:                  main.v:3213.18-3239.3
-Info:                  fcl_cam.v:58.10-113.6
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  9.4  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0  9.4    Net cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0$CCU2_FCI_INT (107,24) -> (107,24)
-Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.4  9.8  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B_CCU2C_S0$CCU2_COMB1.F
-Info:  0.9 10.7    Net cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_B[7] (107,24) -> (107,26)
-Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_7.B
+Info:  0.1 11.5  Source cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0$CCU2_COMB0.FCO
+Info:  0.0 11.5    Net cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0$CCU2_FCI_INT (111,16) -> (111,16)
+Info:                Sink cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0$CCU2_COMB1.FCI
+Info:  0.4 11.9  Source cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0$CCU2_COMB1.F
+Info:  1.0 12.9    Net cam.m.v32ef04.v22f959.v21516f.ram.0.0_DOB7_LUT4_B_Z_CCU2C_A0_S0[7] (111,16) -> (110,15)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_B_LUT4_Z_D_LUT4_C_Z_LUT4_B_Z_LUT4_A_Z_LUT4_C_Z_CCU2C_A0_B0_LUT4_Z_2.C
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
-Info:                  main.v:271.10-286.3
-Info:                  main.v:3462.11-3462.24
-Info:                  main.v:3213.18-3239.3
-Info:                  fcl_cam.v:58.10-113.6
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:34.26-34.27
-Info:  0.2 10.9  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_7.F
-Info:  0.4 11.3    Net cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_7_Z[2] (107,26) -> (107,26)
-Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_6_Z_LUT4_Z.D
+Info:  0.2 13.1  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_B_LUT4_Z_D_LUT4_C_Z_LUT4_B_Z_LUT4_A_Z_LUT4_C_Z_CCU2C_A0_B0_LUT4_Z_2.F
+Info:  1.1 14.2    Net cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_B_LUT4_Z_D_LUT4_C_Z_LUT4_B_Z_LUT4_A_Z_LUT4_C_Z_CCU2C_A0_B0[4] (110,15) -> (110,13)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_B_LUT4_Z_D_LUT4_C_Z_LUT4_B_Z_LUT4_A_Z_LUT4_C_Z_CCU2C_A0_1$CCU2_COMB0.B
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 11.6  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_6_Z_LUT4_Z.F
-Info:  0.9 12.5    Net cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_1_Z[3] (107,26) -> (106,27)
-Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_1_Z_LUT4_C.D
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 12.7  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_1_Z_LUT4_C.F
-Info:  1.1 13.8    Net cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_D_LUT4_Z_C_LUT4_Z_D_LUT4_D_Z_LUT4_B_Z_LUT4_A_Z_LUT4_C_Z[5] (106,27) -> (104,27)
-Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB1.B
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3473.19-3473.22
 Info:                  main.v:3213.18-3239.3
 Info:                  fcl_cam.v:58.10-113.6
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:32.22-32.23
-Info:  0.4 14.3  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB1.FCO
-Info:  0.0 14.3    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3_COUT[6] (104,27) -> (105,27)
-Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB0.FCI
+Info:  0.4 14.7  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_B_LUT4_Z_D_LUT4_C_Z_LUT4_B_Z_LUT4_A_Z_LUT4_C_Z_CCU2C_A0_1$CCU2_COMB0.FCO
+Info:  0.0 14.7    Net cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_B_LUT4_Z_D_LUT4_C_Z_LUT4_B_Z_LUT4_A_Z_LUT4_C_Z_CCU2C_A0_1$CCU2_FCI_INT (110,13) -> (110,13)
+Info:                Sink cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_B_LUT4_Z_D_LUT4_C_Z_LUT4_B_Z_LUT4_A_Z_LUT4_C_Z_CCU2C_A0_1$CCU2_COMB1.FCI
+Info:  0.4 15.1  Source cam.m.v32ef04.v10bcc8.v21516f.addr_a_LUT4_Z_9_C_LUT4_Z_B_LUT4_Z_D_LUT4_C_Z_LUT4_B_Z_LUT4_A_Z_LUT4_C_Z_CCU2C_A0_1$CCU2_COMB1.F
+Info:  0.6 15.7    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D[5] (110,13) -> (111,13)
+Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_3.D
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
-Info:                  main.v:271.10-286.3
-Info:                  main.v:3473.19-3473.22
-Info:                  main.v:3213.18-3239.3
-Info:                  fcl_cam.v:58.10-113.6
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1 14.3  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0 14.3    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_FCI_INT (105,27) -> (105,27)
-Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.4 14.7  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB1.F
-Info:  0.8 15.5    Net cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D[7] (105,27) -> (105,23)
-Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_1.D
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3473.19-3473.22
 Info:                  main.v:3213.18-3239.3
 Info:                  fcl_cam.v:58.10-113.6
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:34.26-34.27
-Info:  0.2 15.8  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_1.F
-Info:  1.1 16.9    Net cam.m.v32ef04.w51[1] (105,23) -> (102,22)
-Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.ram.0.0.DIA7
+Info:  0.2 16.0  Source cam.m.v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_3.F
+Info:  1.5 17.5    Net cam.m.v32ef04.w51[3] (111,13) -> (111,22)
+Info:                Sink cam.m.v32ef04.veb1519.v95f545.v21516f.ram.0.0.DIA5
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:271.10-286.3
 Info:                  main.v:2870.13-2870.16
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2 17.1  Setup cam.m.v32ef04.veb1519.v95f545.v21516f.ram.0.0.DIA7
-Info: 9.2 ns logic, 7.9 ns routing
+Info:  0.2 17.7  Setup cam.m.v32ef04.veb1519.v95f545.v21516f.ram.0.0.DIA5
+Info: 9.1 ns logic, 8.6 ns routing
 
 Info: Critical path report for clock '$glbnet$pix_clk_out$TRELLIS_IO_OUT' (posedge -> posedge):
 Info: curr total
-Info:  0.5  0.5  Source blob.yc_TRELLIS_FF_Q_6.Q
-Info:  2.6  3.1    Net blob.y0[7]_TRELLIS_FF_Q_5_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D[3] (47,28) -> (59,18)
-Info:                Sink blob.ym_CCU2C_S0_3$CCU2_COMB1.A
+Info:  0.5  0.5  Source blob.x2r_TRELLIS_FF_Q_3.Q
+Info:  1.6  2.1    Net blob.x1[5]_TRELLIS_FF_Q_3_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z_D[5] (71,21) -> (70,24)
+Info:                Sink blob.xp_CCU2C_S0_1$CCU2_COMB0.B
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:30.23-30.25
-Info:  0.4  3.6  Source blob.ym_CCU2C_S0_3$CCU2_COMB1.FCO
-Info:  0.0  3.6    Net blob.ym_CCU2C_S0_4_COUT[4] (59,18) -> (59,18)
-Info:                Sink blob.ym_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:110.41-110.44
+Info:  0.4  2.6  Source blob.xp_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0  2.6    Net blob.xp_CCU2C_S0_1$CCU2_FCI_INT (70,24) -> (70,24)
+Info:                Sink blob.xp_CCU2C_S0_1$CCU2_COMB1.FCI
+Info:  0.4  3.0  Source blob.xp_CCU2C_S0_1$CCU2_COMB1.F
+Info:  1.5  4.5    Net blob.xp[6] (70,24) -> (71,17)
+Info:                Sink blob.x0[6]_CCU2C_B0$CCU2_COMB0.A
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:70.49-70.56
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:65.22-65.25
-Info:  0.4  4.0  Source blob.ym_CCU2C_S0_2$CCU2_COMB0.F
-Info:  1.4  5.4    Net blob.vx0[0]_CCU2C_A0_COUT_LUT4_Z_1_A_LUT4_Z_2_A_LUT4_Z_3_D[0] (59,18) -> (57,16)
-Info:                Sink blob.y1[2]_CCU2C_A0_1$CCU2_COMB0.B
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:131.16-131.18
+Info:  0.4  4.9  Source blob.x0[6]_CCU2C_B0$CCU2_COMB0.FCO
+Info:  0.0  4.9    Net blob.x0[6]_CCU2C_B0$CCU2_FCI_INT (71,17) -> (71,17)
+Info:                Sink blob.x0[6]_CCU2C_B0$CCU2_COMB1.FCI
+Info:  0.0  4.9  Source blob.x0[6]_CCU2C_B0$CCU2_COMB1.FCO
+Info:  0.0  4.9    Net $nextpnr_CCU2C_237$CIN (71,17) -> (71,17)
+Info:                Sink $nextpnr_CCU2C_237$CCU2_COMB0.FCI
+Info:  0.4  5.4  Source $nextpnr_CCU2C_237$CCU2_COMB0.F
+Info:  0.2  5.6    Net blob.x0[6]_CCU2C_B0_COUT[8] (71,17) -> (71,17)
+Info:                Sink blob.x0[6]_LUT4_C.D
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:70.44-70.46
-Info:  0.4  5.9  Source blob.y1[2]_CCU2C_A0_1$CCU2_COMB0.FCO
-Info:  0.0  5.9    Net blob.y1[2]_CCU2C_A0_1$CCU2_FCI_INT (57,16) -> (57,16)
-Info:                Sink blob.y1[2]_CCU2C_A0_1$CCU2_COMB1.FCI
-Info:  0.0  5.9  Source blob.y1[2]_CCU2C_A0_1$CCU2_COMB1.FCO
-Info:  0.0  5.9    Net blob.y1[2]_CCU2C_A0_COUT[6] (57,16) -> (58,16)
-Info:                Sink blob.y1[2]_CCU2C_A0$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:80.65-80.76
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:141.35-141.46
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  5.9  Source blob.y1[2]_CCU2C_A0$CCU2_COMB0.FCO
-Info:  0.0  5.9    Net blob.y1[2]_CCU2C_A0$CCU2_FCI_INT (58,16) -> (58,16)
-Info:                Sink blob.y1[2]_CCU2C_A0$CCU2_COMB1.FCI
-Info:  0.0  5.9  Source blob.y1[2]_CCU2C_A0$CCU2_COMB1.FCO
-Info:  0.0  5.9    Net $nextpnr_CCU2C_280$CIN (58,16) -> (58,16)
-Info:                Sink $nextpnr_CCU2C_280$CCU2_COMB0.FCI
-Info:  0.4  6.4  Source $nextpnr_CCU2C_280$CCU2_COMB0.F
-Info:  0.9  7.3    Net blob.y1[2]_CCU2C_A0_COUT[8] (58,16) -> (58,17)
-Info:                Sink blob.y1[2]_LUT4_B.D
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:80.65-80.76
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.2  7.5  Source blob.y1[2]_LUT4_B.F
-Info:  0.6  8.1    Net blob.y1[2]_LUT4_B_Z[3] (58,17) -> (58,17)
-Info:                Sink blob.y1[2]_LUT4_C_Z_LUT4_C_Z_LUT4_Z_3.D
+Info:  0.2  5.8  Source blob.x0[6]_LUT4_C.F
+Info:  0.9  6.8    Net blob.x0[6]_LUT4_A_Z[6] (71,17) -> (73,19)
+Info:                Sink blob.x1[6]_L6MUX21_SD_Z_L6MUX21_D1_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  8.4  Source blob.y1[2]_LUT4_C_Z_LUT4_C_Z_LUT4_Z_3.F
-Info:  1.4  9.8    Net blob.y1[2]_LUT4_C_Z_LUT4_C_Z[3] (58,17) -> (56,31)
-Info:                Sink blob.y1[2]_LUT4_C_Z_LUT4_C_Z_LUT4_A.D
+Info:  0.3  7.0  Source blob.x1[6]_L6MUX21_SD_Z_L6MUX21_D1_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  1.4  8.4    Net blob.x1[6]_L6MUX21_SD_Z_L6MUX21_D1_Z[1] (73,19) -> (72,15)
+Info:                Sink blob.x1[6]_L6MUX21_SD_Z_L6MUX21_D1_Z_LUT4_A.B
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 10.0  Source blob.y1[2]_LUT4_C_Z_LUT4_C_Z_LUT4_A.F
-Info:  0.0 10.0    Net blob.y1[2]_LUT4_C_Z_LUT4_C_Z_LUT4_A_Z (56,31) -> (56,31)
-Info:                Sink blob.y1[2]_LUT4_C_Z_LUT4_C_Z_PFUMX_C0_BLUT_LUT4_Z.F1
+Info:  0.2  8.6  Source blob.x1[6]_L6MUX21_SD_Z_L6MUX21_D1_Z_LUT4_A.F
+Info:  1.2  9.8    Net blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D[4] (72,15) -> (74,14)
+Info:                Sink blob.vx0[6]_LUT4_Z_2.D
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 10.0  Source blob.vx0[6]_LUT4_Z_2.F
+Info:  0.8 10.9    Net blob.vx0[6][3] (74,14) -> (74,14)
+Info:                Sink blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_A_LUT4_Z_1.D
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:135.15-135.18
+Info:  0.2 11.1  Source blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_A_LUT4_Z_1.F
+Info:  1.1 12.2    Net blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1_A[2] (74,14) -> (73,13)
+Info:                Sink blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1.C
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 12.5  Source blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D_LUT4_Z_1.F
+Info:  0.9 13.3    Net blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D[1] (73,13) -> (71,13)
+Info:                Sink blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D_LUT4_A.B
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 13.6  Source blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D_LUT4_A.F
+Info:  0.0 13.6    Net blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D_LUT4_A_Z (71,13) -> (71,13)
+Info:                Sink blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D_LUT4_B.F1
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:133.22-133.24
-Info:  0.2 10.2  Source blob.y1[2]_LUT4_C_Z_LUT4_C_Z_PFUMX_C0_BLUT_LUT4_Z.OFX
-Info:  2.3 12.5    Net blob.ax0[1]_CCU2C_B0_COUT_LUT4_Z_1_D[1] (56,31) -> (60,5)
-Info:                Sink blob.vx1[2]_LUT4_Z_4.C
+Info:  0.2 13.7  Source blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D_LUT4_B.OFX
+Info:  0.7 14.4    Net blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D_LUT4_A_Z_PFUMX_ALUT_Z[4] (71,13) -> (70,13)
+Info:                Sink blob.ax0[3]_LUT4_Z_4.D
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 12.7  Source blob.vx1[2]_LUT4_Z_4.F
-Info:  1.1 13.8    Net blob.vx1[2][1] (60,5) -> (60,6)
-Info:                Sink blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.B
+Info:  0.2 14.7  Source blob.ax0[3]_LUT4_Z_4.F
+Info:  1.1 15.8    Net blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_Z_D_LUT4_A_Z_PFUMX_ALUT_Z_LUT4_C_Z[2] (70,13) -> (70,12)
+Info:                Sink blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.A
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:74.37-74.40
-Info:  0.4 14.2  Source blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCO
-Info:  0.0 14.2    Net blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_COUT[2] (60,6) -> (60,6)
-Info:                Sink blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:136.15-136.18
+Info:  0.4 16.3  Source blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0 16.3    Net blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_COUT[4] (70,12) -> (70,12)
+Info:                Sink blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:94.22-94.49
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:158.22-158.49
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 14.3  Source blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCO
-Info:  0.0 14.3    Net blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_FCI_INT (60,6) -> (60,6)
-Info:                Sink blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCI
-Info:  0.0 14.3  Source blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
-Info:  0.0 14.3    Net blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_COUT[4] (60,6) -> (60,6)
-Info:                Sink blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
+Info:  0.1 16.3  Source blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0 16.3    Net blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT (70,12) -> (70,12)
+Info:                Sink blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.0 16.3  Source blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0 16.3    Net blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_COUT[6] (70,12) -> (71,12)
+Info:                Sink blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:94.22-94.49
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:158.22-158.49
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 14.4  Source blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0 14.4    Net blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT (60,6) -> (60,6)
-Info:                Sink blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.0 14.4  Source blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
-Info:  0.0 14.4    Net blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT_S0_CCU2C_S0_COUT[6] (60,6) -> (61,6)
-Info:                Sink blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT$CCU2_COMB0.FCI
+Info:  0.1 16.4  Source blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0 16.4    Net blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT$CCU2_FCI_INT (71,12) -> (71,12)
+Info:                Sink blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0 16.4  Source blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0 16.4    Net $nextpnr_CCU2C_643$CIN (71,12) -> (71,12)
+Info:                Sink $nextpnr_CCU2C_643$CCU2_COMB0.FCI
+Info:  0.4 16.9  Source $nextpnr_CCU2C_643$CCU2_COMB0.F
+Info:  0.8 17.6    Net blob.ax0[2]_LUT4_Z_D_LUT4_Z_A[4] (71,12) -> (69,13)
+Info:                Sink blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_PFUMX_C0_BLUT_LUT4_Z.M
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:94.22-94.49
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:158.22-158.49
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 14.4  Source blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT$CCU2_COMB0.FCO
-Info:  0.0 14.4    Net blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT$CCU2_FCI_INT (61,6) -> (61,6)
-Info:                Sink blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT$CCU2_COMB1.FCI
-Info:  0.0 14.4  Source blob.vx1[3]_LUT4_Z_C_LUT4_C_Z_CCU2C_COUT$CCU2_COMB1.FCO
-Info:  0.0 14.4    Net $nextpnr_CCU2C_388$CIN (61,6) -> (61,6)
-Info:                Sink $nextpnr_CCU2C_388$CCU2_COMB0.FCI
-Info:  0.4 14.9  Source $nextpnr_CCU2C_388$CCU2_COMB0.F
-Info:  0.7 15.6    Net blob.vx1[3]_LUT4_Z_C_LUT4_C_Z[4] (61,6) -> (61,5)
-Info:                Sink blob.ax1[1]_LUT4_Z_D_LUT4_Z.D
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:94.22-94.49
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.2 15.9  Source blob.ax1[1]_LUT4_Z_D_LUT4_Z.F
-Info:  0.7 16.6    Net blob.ax1[1]_LUT4_Z_D[2] (61,5) -> (61,4)
-Info:                Sink blob.ax1[1]_LUT4_Z_4.D
+Info:  0.3 17.9  Source blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_PFUMX_C0_BLUT_LUT4_Z.OFX
+Info:  0.2 18.0    Net blob.ax0[2]_LUT4_Z_D_LUT4_Z_A_LUT4_C_1_Z[3] (69,13) -> (69,13)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_LUT4_B_Z_PFUMX_Z_BLUT_LUT4_Z.D
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 16.8  Source blob.ax1[1]_LUT4_Z_4.F
-Info:  0.9 17.7    Net blob.ax1[1][0] (61,4) -> (61,3)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_3$CCU2_COMB0.B
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:75.37-75.40
-Info:  0.4 18.2  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_3$CCU2_COMB0.FCO
-Info:  0.0 18.2    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_3$CCU2_FCI_INT (61,3) -> (61,3)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_3$CCU2_COMB1.FCI
-Info:  0.0 18.2  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_3$CCU2_COMB1.FCO
-Info:  0.0 18.2    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D[2] (61,3) -> (61,3)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:99.22-99.49
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 18.2  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_COMB0.FCO
-Info:  0.0 18.2    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_FCI_INT (61,3) -> (61,3)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_COMB1.FCI
-Info:  0.0 18.2  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_COMB1.FCO
-Info:  0.0 18.2    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D[4] (61,3) -> (61,3)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:99.22-99.49
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 18.3  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_COMB0.FCO
-Info:  0.0 18.3    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_FCI_INT (61,3) -> (61,3)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_COMB1.FCI
-Info:  0.0 18.3  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_COMB1.FCO
-Info:  0.0 18.3    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D[6] (61,3) -> (62,3)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:99.22-99.49
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 18.4  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_COMB0.FCO
-Info:  0.0 18.4    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_FCI_INT (62,3) -> (62,3)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_COMB1.FCI
-Info:  0.0 18.4  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_COMB1.FCO
-Info:  0.0 18.4    Net $nextpnr_CCU2C_354$CIN (62,3) -> (62,3)
-Info:                Sink $nextpnr_CCU2C_354$CCU2_COMB0.FCI
-Info:  0.4 18.8  Source $nextpnr_CCU2C_354$CCU2_COMB0.F
-Info:  0.7 19.5    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_D[8] (62,3) -> (62,5)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B.D
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:99.22-99.49
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.2 19.8  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B.F
-Info:  0.9 20.6    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_Z_C_LUT4_B_Z[3] (62,5) -> (62,5)
-Info:                Sink blob.bx1[0]_LUT4_Z_D_PFUMX_Z_BLUT_LUT4_Z.D
+Info:  0.4 18.4  Source blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_LUT4_B_Z_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.7 19.2    Net blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_LUT4_B_Z[4] (69,13) -> (68,13)
+Info:                Sink blob.bx0[1]_LUT4_Z_5.D
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.4 21.0  Source blob.bx1[0]_LUT4_Z_D_PFUMX_Z_BLUT_LUT4_Z.OFX
-Info:  0.7 21.7    Net blob.bx1[0]_LUT4_Z_D[4] (62,5) -> (61,6)
-Info:                Sink blob.bx1[0]_LUT4_Z_3.D
+Info:  0.2 19.4  Source blob.bx0[1]_LUT4_Z_5.F
+Info:  1.7 21.1    Net blob.bx0[1][2] (68,13) -> (68,19)
+Info:                Sink blob.bx0[1]_CCU2C_B0_2$CCU2_COMB0.B
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:136.48-136.51
+Info:  0.4 21.5  Source blob.bx0[1]_CCU2C_B0_2$CCU2_COMB0.FCO
+Info:  0.0 21.5    Net blob.bx0[1]_CCU2C_B0_2$CCU2_FCI_INT (68,19) -> (68,19)
+Info:                Sink blob.bx0[1]_CCU2C_B0_2$CCU2_COMB1.FCI
+Info:  0.0 21.5  Source blob.bx0[1]_CCU2C_B0_2$CCU2_COMB1.FCO
+Info:  0.0 21.5    Net blob.bx0[1]_CCU2C_B0_COUT[4] (68,19) -> (68,19)
+Info:                Sink blob.bx0[1]_CCU2C_B0_1$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:162.15-162.30
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 21.6  Source blob.bx0[1]_CCU2C_B0_1$CCU2_COMB0.FCO
+Info:  0.0 21.6    Net blob.bx0[1]_CCU2C_B0_1$CCU2_FCI_INT (68,19) -> (68,19)
+Info:                Sink blob.bx0[1]_CCU2C_B0_1$CCU2_COMB1.FCI
+Info:  0.0 21.6  Source blob.bx0[1]_CCU2C_B0_1$CCU2_COMB1.FCO
+Info:  0.0 21.6    Net blob.bx0[1]_CCU2C_B0_COUT[6] (68,19) -> (69,19)
+Info:                Sink blob.bx0[1]_CCU2C_B0$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:162.15-162.30
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1 21.7  Source blob.bx0[1]_CCU2C_B0$CCU2_COMB0.FCO
+Info:  0.0 21.7    Net blob.bx0[1]_CCU2C_B0$CCU2_FCI_INT (69,19) -> (69,19)
+Info:                Sink blob.bx0[1]_CCU2C_B0$CCU2_COMB1.FCI
+Info:  0.0 21.7  Source blob.bx0[1]_CCU2C_B0$CCU2_COMB1.FCO
+Info:  0.0 21.7    Net $nextpnr_CCU2C_577$CIN (69,19) -> (69,19)
+Info:                Sink $nextpnr_CCU2C_577$CCU2_COMB0.FCI
+Info:  0.4 22.1  Source $nextpnr_CCU2C_577$CCU2_COMB0.F
+Info:  1.0 23.2    Net blob.bx0[1]_CCU2C_B0_COUT[8] (69,19) -> (68,14)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_LUT4_B.D
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:162.15-162.30
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.2 23.4  Source blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_LUT4_B.F
+Info:  0.8 24.2    Net blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_LUT4_B_Z[5] (68,14) -> (67,12)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_B0_PFUMX_Z_7_BLUT_LUT4_Z.M
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 21.9  Source blob.bx1[0]_LUT4_Z_3.F
-Info:  1.1 23.1    Net blob.bx1[0][2] (61,6) -> (63,8)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_COMB0.A
+Info:  0.3 24.5  Source blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_B0_PFUMX_Z_7_BLUT_LUT4_Z.OFX
+Info:  1.1 25.6    Net blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_B0[0] (67,12) -> (66,13)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.B
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:75.70-75.73
-Info:  0.4 23.5  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_COMB0.FCO
-Info:  0.0 23.5    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_FCI_INT (63,8) -> (63,8)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_COMB1.FCI
-Info:  0.0 23.5  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_2$CCU2_COMB1.FCO
-Info:  0.0 23.5    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D[4] (63,8) -> (63,8)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_COMB0.FCI
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:165.13-165.20
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:32.22-32.23
+Info:  0.4 26.0  Source blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0 26.0    Net blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_FCI_INT (66,13) -> (66,13)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCI
+Info:  0.0 26.0  Source blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0 26.0    Net blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0_COUT[2] (66,13) -> (66,13)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:103.15-103.30
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:165.13-165.20
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 23.6  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_COMB0.FCO
-Info:  0.0 23.6    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_FCI_INT (63,8) -> (63,8)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_COMB1.FCI
-Info:  0.0 23.6  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT_1$CCU2_COMB1.FCO
-Info:  0.0 23.6    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D[6] (63,8) -> (64,8)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_COMB0.FCI
+Info:  0.1 26.1  Source blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0 26.1    Net blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_FCI_INT (66,13) -> (66,13)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCI
+Info:  0.0 26.1  Source blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0 26.1    Net blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0_COUT[4] (66,13) -> (66,13)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:103.15-103.30
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:165.13-165.20
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 23.7  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_COMB0.FCO
-Info:  0.0 23.7    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_FCI_INT (64,8) -> (64,8)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_COMB1.FCI
-Info:  0.0 23.7  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D_CCU2C_COUT$CCU2_COMB1.FCO
-Info:  0.0 23.7    Net $nextpnr_CCU2C_358$CIN (64,8) -> (64,8)
-Info:                Sink $nextpnr_CCU2C_358$CCU2_COMB0.FCI
-Info:  0.4 24.1  Source $nextpnr_CCU2C_358$CCU2_COMB0.F
-Info:  0.8 24.9    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B_D[8] (64,8) -> (63,6)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B.D
+Info:  0.1 26.2  Source blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0 26.2    Net blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT (66,13) -> (66,13)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.0 26.2  Source blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0 26.2    Net blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT_S0_CCU2C_S0_COUT[6] (66,13) -> (67,13)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:103.15-103.30
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:165.13-165.20
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.2 25.1  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_B.F
-Info:  0.7 25.8    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_C_LUT4_C_Z[5] (63,6) -> (62,6)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:  0.1 26.2  Source blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0 26.2    Net blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT$CCU2_FCI_INT (67,13) -> (67,13)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0 26.2  Source blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0 26.2    Net $nextpnr_CCU2C_251$CIN (67,13) -> (67,13)
+Info:                Sink $nextpnr_CCU2C_251$CCU2_COMB0.FCI
+Info:  0.4 26.7  Source $nextpnr_CCU2C_251$CCU2_COMB0.F
+Info:  0.7 27.4    Net blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B[2] (67,13) -> (68,14)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_LUT4_D.D
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:142.26-143.123
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_blob.v:165.13-165.20
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.4 27.8  Source blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_LUT4_D.OFX
+Info:  1.5 29.3    Net blob.x0[1]_TRELLIS_FF_Q_DI_LUT4_Z_B_LUT4_B_Z[6] (68,14) -> (72,18)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.3 26.0  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:  0.0 26.0    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_Z_L6MUX21_Z_D1 (62,6) -> (62,6)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:157.70-157.72
-Info:  0.2 26.3  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:  0.9 27.2    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_Z[3] (62,6) -> (62,7)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_A0_LUT4_Z_6.D
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 27.4  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_A0_LUT4_Z_6.F
-Info:  0.9 28.3    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_A0[1] (62,7) -> (61,7)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_3$CCU2_COMB1.A
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:106.13-106.20
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:30.22-30.23
-Info:  0.4 28.8  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_3$CCU2_COMB1.FCO
-Info:  0.0 28.8    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C[2] (61,7) -> (61,7)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_2$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:106.13-106.20
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 28.8  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_2$CCU2_COMB0.FCO
-Info:  0.0 28.8    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_2$CCU2_FCI_INT (61,7) -> (61,7)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_2$CCU2_COMB1.FCI
-Info:  0.0 28.8  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_2$CCU2_COMB1.FCO
-Info:  0.0 28.8    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C[4] (61,7) -> (61,7)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_1$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:106.13-106.20
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 28.9  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_1$CCU2_COMB0.FCO
-Info:  0.0 28.9    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_1$CCU2_FCI_INT (61,7) -> (61,7)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_1$CCU2_COMB1.FCI
-Info:  0.0 28.9  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT_1$CCU2_COMB1.FCO
-Info:  0.0 28.9    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C[6] (61,7) -> (62,7)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:106.13-106.20
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 29.0  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT$CCU2_COMB0.FCO
-Info:  0.0 29.0    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT$CCU2_FCI_INT (62,7) -> (62,7)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT$CCU2_COMB1.FCI
-Info:  0.0 29.0  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_C_CCU2C_COUT$CCU2_COMB1.FCO
-Info:  0.0 29.0    Net $nextpnr_CCU2C_360$CIN (62,7) -> (62,7)
-Info:                Sink $nextpnr_CCU2C_360$CCU2_COMB0.FCI
-Info:  0.4 29.4  Source $nextpnr_CCU2C_360$CCU2_COMB0.F
-Info:  1.0 30.4    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D[2] (62,7) -> (62,11)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A.C
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:142.26-143.123
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_blob.v:106.13-106.20
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.2 30.7  Source blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A.F
-Info:  0.8 31.5    Net blob.x1[4]_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_A_Z[4] (62,11) -> (61,9)
-Info:                Sink blob.x1[4]_TRELLIS_FF_Q_7_DI_PFUMX_Z_BLUT_LUT4_Z.M
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.3 31.8  Source blob.x1[4]_TRELLIS_FF_Q_7_DI_PFUMX_Z_BLUT_LUT4_Z.OFX
-Info:  1.2 32.9    Net blob.x1[4]_TRELLIS_FF_Q_7_DI (61,9) -> (59,13)
-Info:                Sink blob.x1[0]_TRELLIS_FF_Q_7.M
-Info:  0.0 32.9  Setup blob.x1[0]_TRELLIS_FF_Q_7.M
-Info: 10.6 ns logic, 22.3 ns routing
+Info:  0.3 29.6  Source blob.x0[1]_TRELLIS_FF_Q_2_DI_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  1.2 30.8    Net blob.x0[1]_TRELLIS_FF_Q_2_DI (72,18) -> (72,24)
+Info:                Sink blob.x0[1]_TRELLIS_FF_Q_2.M
+Info:  0.0 30.8  Setup blob.x0[1]_TRELLIS_FF_Q_2.M
+Info: 9.5 ns logic, 21.3 ns routing
 
 Info: Critical path report for cross-domain path '<async>' -> '<async>':
 Info: curr total
@@ -828,8 +734,8 @@ Info:  0.0  0.0  Source clk_25mhz$tr_io.O
 Info:  0.2  0.2    Net cmos_xclk$TRELLIS_IO_OUT (0,47) -> (3,46)
 Info:                Sink $gbuf$cmos_xclk$TRELLIS_IO_OUT.CLKI
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:144.61-148.106
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/osd/fcl_osd_stream.v:21.30-21.34
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:144.61-148.106
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/osd/fcl_osd_stream.v:21.30-21.34
 Info:  0.0  0.2  Source $gbuf$cmos_xclk$TRELLIS_IO_OUT.CLKO
 Info:  0.0  0.2    Net $glbnet$cmos_xclk$TRELLIS_IO_OUT (3,46) -> (119,0)
 Info:                Sink cmos_xclk$tr_io.I
@@ -838,451 +744,438 @@ Info: 0.0 ns logic, 0.2 ns routing
 Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$cam.m.w25':
 Info: curr total
 Info:  0.0  0.0  Source cam.m.vc07f95.v385830.vb70907.tristate.O
-Info:  1.4  1.4    Net cam.m.vc07f95.v385830.vb70907.op_q_LUT4_D_C[0] (119,0) -> (112,6)
-Info:                Sink cam.m.vc07f95.v385830.vb70907.sda_in_LUT4_B.B
+Info:  2.4  2.4    Net cam.m.vc07f95.v385830.vb70907.sda_in (119,0) -> (104,5)
+Info:                Sink cam.m.vc07f95.v385830.vb70907.sda_in_LUT4_A.A
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:225.10-245.3
 Info:                  main.v:1091.4-1103.3
 Info:                  main.v:1161.9-1161.15
 Info:                  main.v:574.10-584.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  1.7  Source cam.m.vc07f95.v385830.vb70907.sda_in_LUT4_B.F
-Info:  0.8  2.5    Net cam.m.vc07f95.v93ba14.addr_q_LUT4_D_Z_LUT4_Z_B_LUT4_Z_1_A[2] (112,6) -> (111,9)
-Info:                Sink cam.m.vc07f95.v93ba14.addr_q_LUT4_D_Z_LUT4_Z_B_LUT4_Z_1.C
+Info:  0.2  2.6  Source cam.m.vc07f95.v385830.vb70907.sda_in_LUT4_A.F
+Info:  0.2  2.9    Net cam.m.vc07f95.v93ba14.state_d_LUT4_Z_1_B[0] (104,5) -> (104,5)
+Info:                Sink cam.m.vc07f95.v93ba14.addr_q_LUT4_D_Z_LUT4_Z_1.D
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  2.7  Source cam.m.vc07f95.v93ba14.addr_q_LUT4_D_Z_LUT4_Z_B_LUT4_Z_1.F
-Info:  0.8  3.6    Net cam.m.vc07f95.v93ba14.addr_q_LUT4_D_Z_LUT4_Z_B[1] (111,9) -> (110,9)
-Info:                Sink cam.m.vc07f95.v93ba14.addr_q_LUT4_D_Z_LUT4_Z.B
+Info:  0.2  3.1  Source cam.m.vc07f95.v93ba14.addr_q_LUT4_D_Z_LUT4_Z_1.F
+Info:  1.0  4.1    Net cam.m.vc07f95.v93ba14.addr_q_LUT4_D_Z[1] (104,5) -> (107,4)
+Info:                Sink cam.m.vc07f95.v385830.vb70907.wr_data_LUT4_Z_5_C_PFUMX_Z_BLUT_LUT4_Z.M
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  3.8  Source cam.m.vc07f95.v93ba14.addr_q_LUT4_D_Z_LUT4_Z.F
-Info:  1.2  5.0    Net cam.m.vc07f95.v93ba14.addr_q_LUT4_D_Z[3] (110,9) -> (109,6)
-Info:                Sink cam.m.vc07f95.v385830.vb70907.wr_data_LUT4_Z_1_D_LUT4_Z.D
+Info:  0.3  4.4  Source cam.m.vc07f95.v385830.vb70907.wr_data_LUT4_Z_5_C_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.7  5.1    Net cam.m.vc07f95.v385830.vb70907.wr_data_LUT4_Z_5_C[4] (107,4) -> (105,5)
+Info:                Sink cam.m.vc07f95.v385830.vb70907.wr_data_PFUMX_Z_BLUT_LUT4_Z.M
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  5.2  Source cam.m.vc07f95.v385830.vb70907.wr_data_LUT4_Z_1_D_LUT4_Z.F
-Info:  0.7  5.9    Net cam.m.vc07f95.v385830.vb70907.wr_data_LUT4_Z_1_D[2] (109,6) -> (109,6)
-Info:                Sink cam.m.vc07f95.v385830.vb70907.wr_data_LUT4_Z_1.D
+Info:  0.3  5.3  Source cam.m.vc07f95.v385830.vb70907.wr_data_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.7  6.0    Net cam.m.vc07f95.w42[1] (105,5) -> (106,6)
+Info:                Sink cam.m.vc07f95.v385830.vb70907.wr_data_q_TRELLIS_FF_Q_1.M
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  6.2  Source cam.m.vc07f95.v385830.vb70907.wr_data_LUT4_Z_1.F
-Info:  0.1  6.3    Net cam.m.vc07f95.w42[1] (109,6) -> (109,6)
-Info:                Sink cam.m.vc07f95.v385830.vb70907.wr_data_q_TRELLIS_FF_Q_1.DI
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:225.10-245.3
 Info:                  main.v:471.13-471.16
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.0  6.3  Setup cam.m.vc07f95.v385830.vb70907.wr_data_q_TRELLIS_FF_Q_1.DI
-Info: 1.2 ns logic, 5.1 ns routing
+Info:  0.0  6.0  Setup cam.m.vc07f95.v385830.vb70907.wr_data_q_TRELLIS_FF_Q_1.M
+Info: 1.0 ns logic, 5.1 ns routing
 
 Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT':
 Info: curr total
-Info:  0.0  0.0  Source btn1_n$tr_io.O
-Info:  5.3  5.3    Net btn1_n$TRELLIS_IO_IN (0,83) -> (35,40)
-Info:                Sink cam.m.v32ef04.v5bfbe7.va7041c.in_LUT4_Z.B
+Info:  0.0  0.0  Source btn2_n$tr_io.O
+Info:  5.9  5.9    Net btn2_n$TRELLIS_IO_IN (0,77) -> (42,30)
+Info:                Sink cam.m.v32ef04.v61e668.va7041c.in_LUT4_Z.B
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:64.24-64.30
-Info:  0.2  5.5  Source cam.m.v32ef04.v5bfbe7.va7041c.in_LUT4_Z.F
-Info:  0.2  5.7    Net key_view_n (35,40) -> (35,40)
-Info:                Sink cam.m.v32ef04.v5bfbe7.va7041c.in_LUT4_C.C
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:65.24-65.30
+Info:  0.2  6.2  Source cam.m.v32ef04.v61e668.va7041c.in_LUT4_Z.F
+Info:  0.4  6.6    Net key_inc_n (42,30) -> (42,30)
+Info:                Sink cam.m.v32ef04.v61e668.va7041c.in_LUT4_C.C
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:117.10-117.20
-Info:  0.2  6.0  Source cam.m.v32ef04.v5bfbe7.va7041c.in_LUT4_C.F
-Info:  1.8  7.7    Net cam.m.v32ef04.v5bfbe7.va7041c.in_LUT4_C_Z[0] (35,40) -> (45,44)
-Info:                Sink cam.m.v32ef04.v5bfbe7.va7041c.counter_TRELLIS_FF_Q_16.LSR
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:118.10-118.19
+Info:  0.2  6.8  Source cam.m.v32ef04.v61e668.va7041c.in_LUT4_C.F
+Info:  1.8  8.6    Net cam.m.v32ef04.v61e668.va7041c.in_LUT4_C_Z[0] (42,30) -> (62,29)
+Info:                Sink cam.m.v32ef04.v61e668.va7041c.btn_out_r_TRELLIS_FF_Q_CE_LUT4_Z.C
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.4  8.1  Setup cam.m.v32ef04.v5bfbe7.va7041c.counter_TRELLIS_FF_Q_16.LSR
-Info: 0.9 ns logic, 7.2 ns routing
+Info:  0.2  8.9  Source cam.m.v32ef04.v61e668.va7041c.btn_out_r_TRELLIS_FF_Q_CE_LUT4_Z.F
+Info:  0.8  9.6    Net cam.m.v32ef04.v61e668.va7041c.btn_out_r_TRELLIS_FF_Q_CE (62,29) -> (62,28)
+Info:                Sink cam.m.v32ef04.v61e668.va7041c.btn_out_r_TRELLIS_FF_Q.CE
+Info:  0.0  9.6  Setup cam.m.v32ef04.v61e668.va7041c.btn_out_r_TRELLIS_FF_Q.CE
+Info: 0.7 ns logic, 8.9 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$cam.m.w25' -> '<async>':
 Info: curr total
 Info:  0.5  0.5  Source cam.m.vc07f95.v93ba14.led_o_TRELLIS_FF_Q_1.Q
-Info:  7.1  7.6    Net c_led[5] (87,15) -> (0,44)
+Info:  7.1  7.6    Net c_led[5] (91,11) -> (0,44)
 Info:                Sink cam_led[3]$tr_io.I
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:52.24-52.31
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:52.24-52.31
 Info: 0.5 ns logic, 7.1 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$cam.m.w25' -> 'posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT':
 Info: curr total
-Info:  0.5  0.5  Source cam.m.vc07f95.vdb3cff.v65c4d4.r_ptr_sync_TRELLIS_FF_Q_11.Q
-Info:  0.8  1.3    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_D[1] (96,23) -> (97,23)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_A0_LUT4_Z_10.D
+Info:  0.5  0.5  Source cam.m.vc07f95.vdb3cff.v65c4d4.r_ptr_sync_TRELLIS_FF_Q_8.Q
+Info:  1.7  2.2    Net cam.m.vc07f95.vdb3cff.v65c4d4.r_ptr_sync[3] (100,15) -> (98,12)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB1.B
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:225.10-245.3
 Info:                  main.v:1626.18-1639.3
 Info:                  main.v:1676.28-1676.38
 Info:                  main.v:595.10-604.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  1.6  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_A0_LUT4_Z_10.F
-Info:  1.3  2.8    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_A0[0] (97,23) -> (98,24)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_5$CCU2_COMB0.B
+Info:  0.4  2.6  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB1.FCO
+Info:  0.0  2.6    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D[3] (98,12) -> (98,12)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:225.10-245.3
 Info:                  main.v:1626.18-1639.3
-Info:                  main.v:1731.44-1731.62
+Info:                  main.v:1731.21-1731.40
 Info:                  main.v:595.10-604.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:59.22-59.24
-Info:  0.4  3.3  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_5$CCU2_COMB0.FCO
-Info:  0.0  3.3    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_5$CCU2_FCI_INT (98,24) -> (98,24)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_5$CCU2_COMB1.FCI
-Info:  0.0  3.3  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_5$CCU2_COMB1.FCO
-Info:  0.0  3.3    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_4_COUT[0] (98,24) -> (98,24)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_3$CCU2_COMB0.FCI
-Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  3.3  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_3$CCU2_COMB0.FCO
-Info:  0.0  3.3    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_3$CCU2_FCI_INT (98,24) -> (98,24)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_3$CCU2_COMB1.FCI
-Info:  0.0  3.3  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_3$CCU2_COMB1.FCO
-Info:  0.0  3.3    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_4_COUT[2] (98,24) -> (98,24)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:  0.1  2.7  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0  2.7    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_FCI_INT (98,12) -> (98,12)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCI
+Info:  0.0  2.7  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0  2.7    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D[5] (98,12) -> (99,12)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCI
 Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
+Info:                  main.v:225.10-245.3
+Info:                  main.v:1626.18-1639.3
+Info:                  main.v:1731.21-1731.40
+Info:                  main.v:595.10-604.3
+Info:                  fcl_cam.v:58.10-113.6
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  3.4  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_2$CCU2_COMB0.FCO
-Info:  0.0  3.4    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_2$CCU2_FCI_INT (98,24) -> (98,24)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_2$CCU2_COMB1.FCI
-Info:  0.0  3.4  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_2$CCU2_COMB1.FCO
-Info:  0.0  3.4    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_4_COUT[4] (98,24) -> (99,24)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:  0.1  2.8  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0  2.8    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_FCI_INT (99,12) -> (99,12)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCI
+Info:  0.0  2.8  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0  2.8    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D[7] (99,12) -> (99,12)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
 Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
+Info:                  main.v:225.10-245.3
+Info:                  main.v:1626.18-1639.3
+Info:                  main.v:1731.21-1731.40
+Info:                  main.v:595.10-604.3
+Info:                  fcl_cam.v:58.10-113.6
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  3.5  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_1$CCU2_COMB0.FCO
-Info:  0.0  3.5    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_1$CCU2_FCI_INT (99,24) -> (99,24)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_1$CCU2_COMB1.FCI
-Info:  0.0  3.5  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_1$CCU2_COMB1.FCO
-Info:  0.0  3.5    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_4_COUT[6] (99,24) -> (99,24)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0$CCU2_COMB0.FCI
+Info:  0.1  2.8  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0  2.8    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT (99,12) -> (99,12)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.0  2.8  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0  2.8    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D[9] (99,12) -> (99,12)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCI
 Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
+Info:                  main.v:225.10-245.3
+Info:                  main.v:1626.18-1639.3
+Info:                  main.v:1731.21-1731.40
+Info:                  main.v:595.10-604.3
+Info:                  fcl_cam.v:58.10-113.6
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  3.5  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0  3.5    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0$CCU2_FCI_INT (99,24) -> (99,24)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.4  3.9  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0$CCU2_COMB1.F
-Info:  1.1  5.1    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_B[9] (99,24) -> (97,23)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_1_DI_LUT4_Z.B
+Info:  0.1  2.9  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0  2.9    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_FCI_INT (99,12) -> (99,12)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0  2.9  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0  2.9    Net $nextpnr_CCU2C_183$CIN (99,12) -> (99,12)
+Info:                Sink $nextpnr_CCU2C_183$CCU2_COMB0.FCI
+Info:  0.4  3.4  Source $nextpnr_CCU2C_183$CCU2_COMB0.F
+Info:  0.9  4.2    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_B[2] (99,12) -> (99,13)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.D
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:65.27-65.29
-Info:  0.2  5.3  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_1_DI_LUT4_Z.F
-Info:  0.1  5.4    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_1_DI (97,23) -> (97,23)
-Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_1.DI
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
+Info:                  main.v:225.10-245.3
+Info:                  main.v:1626.18-1639.3
+Info:                  main.v:1731.21-1731.40
+Info:                  main.v:595.10-604.3
+Info:                  fcl_cam.v:58.10-113.6
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.2  4.5  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.F
+Info:  0.7  5.2    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D[2] (99,13) -> (97,14)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_8_DI_LUT4_Z.D
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  5.5  Source cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_8_DI_LUT4_Z.F
+Info:  0.1  5.6    Net cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_8_DI (97,14) -> (97,14)
+Info:                Sink cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_8.DI
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:225.10-245.3
 Info:                  main.v:1626.18-1639.3
 Info:                  main.v:1720.4-1733.7
 Info:                  main.v:595.10-604.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.0  5.4  Setup cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_1.DI
-Info: 2.1 ns logic, 3.3 ns routing
+Info:  0.0  5.6  Setup cam.m.vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_8.DI
+Info: 2.2 ns logic, 3.4 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$cam.m.w25' -> 'posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT':
 Info: curr total
-Info:  0.5  0.5  Source cam.m.v50aef8.vb01cee.v65c4d4.w_ptr_q_TRELLIS_FF_Q_2.Q
-Info:  1.2  1.7    Net cam.m.v50aef8.vb01cee.w8[1] (89,26) -> (85,27)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.w_grey_LUT4_Z_2.D
+Info:  0.5  0.5  Source cam.m.v50aef8.vb01cee.v65c4d4.w_ptr_q_TRELLIS_FF_Q_10.Q
+Info:  1.3  1.8    Net cam.m.v50aef8.vb01cee.w8[9] (88,40) -> (87,35)
+Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.w_grey_LUT4_Z_9.C
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2135.14-2135.16
 Info:                  main.v:1926.10-1936.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  2.0  Source cam.m.v50aef8.vb01cee.v65c4d4.w_grey_LUT4_Z_2.F
-Info:  0.1  2.1    Net cam.m.v50aef8.vb01cee.v65c4d4.full_TRELLIS_FF_Q_DI_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C[0] (85,27) -> (85,27)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.w_grey_sync_temp_TRELLIS_FF_Q_2.DI
+Info:  0.2  2.1  Source cam.m.v50aef8.vb01cee.v65c4d4.w_grey_LUT4_Z_9.F
+Info:  0.1  2.2    Net cam.m.v50aef8.vb01cee.v65c4d4.w_grey[1] (87,35) -> (87,35)
+Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.w_grey_sync_temp_TRELLIS_FF_Q_10.DI
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2167.18-2180.3
 Info:                  main.v:2218.29-2218.35
 Info:                  main.v:1926.10-1936.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.0  2.1  Setup cam.m.v50aef8.vb01cee.v65c4d4.w_grey_sync_temp_TRELLIS_FF_Q_2.DI
-Info: 0.8 ns logic, 1.3 ns routing
+Info:  0.0  2.2  Setup cam.m.v50aef8.vb01cee.v65c4d4.w_grey_sync_temp_TRELLIS_FF_Q_10.DI
+Info: 0.8 ns logic, 1.4 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT' -> '<async>':
 Info: curr total
-Info:  0.5  0.5  Source bridge.scl_oe_TRELLIS_FF_Q.Q
-Info:  2.8  3.4    Net scl_oe (52,39) -> (83,52)
-Info:                Sink i2c_scl$tr_io$invert_T.A
+Info:  0.5  0.5  Source bridge.tx_sr_TRELLIS_FF_Q.Q
+Info:  0.9  1.4    Net bridge.tx_sr[0] (43,40) -> (43,41)
+Info:                Sink esp_tx_LUT4_Z.C
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:87.10-87.16
-Info:  0.2  3.6  Source i2c_scl$tr_io$invert_T.F
-Info:  3.1  6.7    Net i2c_scl$tr_io$invert_T$conn$Z (83,52) -> (126,56)
-Info:                Sink i2c_scl$tr_io.T
-Info: 0.8 ns logic, 6.0 ns routing
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:105.52-113.50
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/bridge/fcl_bridge.v:182.16-182.21
+Info:  0.2  1.6  Source esp_tx_LUT4_Z.F
+Info:  5.5  7.1    Net esp_tx$TRELLIS_IO_OUT (43,41) -> (0,86)
+Info:                Sink esp_tx$tr_io.I
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:56.24-56.30
+Info: 0.8 ns logic, 6.4 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT' -> 'posedge $glbnet$cam.m.w25':
 Info: curr total
-Info:  0.5  0.5  Source cam.m.v32ef04.veb1519.v65c4d4.r_ptr_sync_TRELLIS_FF_Q_11.Q
-Info:  1.2  1.7    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_PFUMX_Z_1_C0[0] (97,30) -> (98,29)
-Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_C_LUT4_Z_1_D_LUT4_Z.B
+Info:  0.5  0.5  Source cam.m.v32ef04.veb1519.v65c4d4.w_ptr_q_TRELLIS_FF_Q_2.Q
+Info:  1.2  1.7    Net cam.m.v32ef04.veb1519.w10[1] (118,16) -> (116,17)
+Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_2_B_PFUMX_Z_C0_LUT4_Z_2.C
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:271.10-286.3
-Info:                  main.v:3632.18-3645.3
-Info:                  main.v:3682.28-3682.38
+Info:                  main.v:3602.14-3602.17
 Info:                  main.v:3194.10-3203.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  1.9  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_C_LUT4_Z_1_D_LUT4_Z.F
-Info:  0.2  2.1    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_C_LUT4_Z_1_D[2] (98,29) -> (98,29)
-Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_C_LUT4_Z_1.D
+Info:  0.2  1.9  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_2_B_PFUMX_Z_C0_LUT4_Z_2.F
+Info:  0.8  2.7    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_2_B_PFUMX_Z_C0[3] (116,17) -> (116,17)
+Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_2_B_PFUMX_Z_ALUT_LUT4_Z.D
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  2.4  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_C_LUT4_Z_1.F
-Info:  0.6  3.0    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_C[2] (98,29) -> (98,29)
-Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z.C
+Info:  0.2  3.0  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_2_B_PFUMX_Z_ALUT_LUT4_Z.F
+Info:  0.0  3.0    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_2_B_PFUMX_Z_ALUT (116,17) -> (116,17)
+Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_2_B_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:133.22-133.24
+Info:  0.2  3.1  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_2_B_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.6  3.8    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_2_B[0] (116,17) -> (115,17)
+Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_2.B
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  3.2  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z.F
-Info:  1.4  4.6    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A[1] (98,29) -> (95,31)
+Info:  0.2  4.0  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_2.F
+Info:  0.7  4.7    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A[1] (115,17) -> (114,17)
 Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.B
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  4.8  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.F
-Info:  0.9  5.8    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D[2] (95,31) -> (93,32)
-Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_7_DI_LUT4_Z.D
+Info:  0.2  4.9  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.F
+Info:  1.0  5.9    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D[2] (114,17) -> (115,20)
+Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_4_DI_LUT4_Z.D
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  6.0  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_7_DI_LUT4_Z.F
-Info:  0.1  6.1    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_7_DI (93,32) -> (93,32)
-Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_7.DI
+Info:  0.2  6.1  Source cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_4_DI_LUT4_Z.F
+Info:  0.1  6.3    Net cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_4_DI (115,20) -> (115,20)
+Info:                Sink cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_4.DI
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3632.18-3645.3
 Info:                  main.v:3726.4-3739.7
 Info:                  main.v:3194.10-3203.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.0  6.1  Setup cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_7.DI
-Info: 1.7 ns logic, 4.4 ns routing
+Info:  0.0  6.3  Setup cam.m.v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_4.DI
+Info: 1.9 ns logic, 4.4 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT' -> 'posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT':
 Info: curr total
-Info:  0.5  0.5  Source cam.m.v32ef04.v2d8c02.threshold_TRELLIS_FF_Q_5.Q
-Info:  0.7  1.2    Net cam.m.w46[5] (68,33) -> (68,35)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.empty_LUT4_D_Z_LUT4_Z_1_A_PFUMX_Z_C0_LUT4_Z.A
+Info:  0.5  0.5  Source cam.m.v32ef04.v2d8c02.threshold_TRELLIS_FF_Q_1.Q
+Info:  1.3  1.9    Net cam.m.w46[1] (91,20) -> (89,21)
+Info:                Sink cam.LCD_R0_LUT4_Z_B_LUT4_Z_C_PFUMX_Z_C0_CCU2C_COUT$CCU2_COMB0.B
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:108.13-108.16
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  1.5  Source cam.m.v50aef8.vb01cee.v65c4d4.empty_LUT4_D_Z_LUT4_Z_1_A_PFUMX_Z_C0_LUT4_Z.F
-Info:  0.7  2.1    Net cam.m.v50aef8.vb01cee.v65c4d4.empty_LUT4_D_Z_LUT4_Z_1_A_PFUMX_Z_C0[4] (68,35) -> (68,36)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.empty_LUT4_D_Z_LUT4_Z_1_A_PFUMX_Z_BLUT_LUT4_Z.M
+Info:  0.4  2.3  Source cam.LCD_R0_LUT4_Z_B_LUT4_Z_C_PFUMX_Z_C0_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0  2.3    Net cam.LCD_R0_LUT4_Z_B_LUT4_Z_C_PFUMX_Z_C0_CCU2C_COUT$CCU2_FCI_INT (89,21) -> (89,21)
+Info:                Sink cam.LCD_R0_LUT4_Z_B_LUT4_Z_C_PFUMX_Z_C0_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0  2.3  Source cam.LCD_R0_LUT4_Z_B_LUT4_Z_C_PFUMX_Z_C0_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0  2.3    Net $nextpnr_CCU2C_173$CIN (89,21) -> (89,21)
+Info:                Sink $nextpnr_CCU2C_173$CCU2_COMB0.FCI
+Info:  0.4  2.8  Source $nextpnr_CCU2C_173$CCU2_COMB0.F
+Info:  0.9  3.7    Net cam.LCD_R0_LUT4_Z_B_LUT4_Z_C_PFUMX_Z_C0[4] (89,21) -> (87,20)
+Info:                Sink cam.LCD_R0_LUT4_Z_B_LUT4_Z_C_PFUMX_Z_BLUT_LUT4_Z.M
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.3  2.4  Source cam.m.v50aef8.vb01cee.v65c4d4.empty_LUT4_D_Z_LUT4_Z_1_A_PFUMX_Z_BLUT_LUT4_Z.OFX
-Info:  0.9  3.3    Net cam.m.v50aef8.vb01cee.v65c4d4.empty_LUT4_D_Z_LUT4_Z_1_A[1] (68,36) -> (67,35)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.empty_LUT4_D_Z_LUT4_Z_1.B
+Info:  0.3  4.0  Source cam.LCD_R0_LUT4_Z_B_LUT4_Z_C_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  1.4  5.3    Net cam.LCD_R0_LUT4_Z_B_LUT4_Z_C[2] (87,20) -> (84,19)
+Info:                Sink cam.LCD_R0_LUT4_Z_C_LUT4_Z.C
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  3.5  Source cam.m.v50aef8.vb01cee.v65c4d4.empty_LUT4_D_Z_LUT4_Z_1.F
-Info:  1.0  4.5    Net cam.m.v50aef8.vb01cee.v65c4d4.empty_LUT4_D_Z[3] (67,35) -> (65,33)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.empty_LUT4_D_1.C
+Info:  0.2  5.6  Source cam.LCD_R0_LUT4_Z_C_LUT4_Z.F
+Info:  0.6  6.2    Net cam.LCD_R0_LUT4_Z_C[1] (84,19) -> (84,19)
+Info:                Sink cam.LCD_R1_LUT4_Z.B
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  4.7  Source cam.m.v50aef8.vb01cee.v65c4d4.empty_LUT4_D_1.F
-Info:  0.7  5.5    Net cam.m.v50aef8.vb01cee.v65c4d4.empty_LUT4_D_1_Z[3] (65,33) -> (64,31)
-Info:                Sink cam.LCD_R3_LUT4_Z_B_LUT4_Z.C
+Info:  0.2  6.4  Source cam.LCD_R1_LUT4_Z.F
+Info:  1.5  7.9    Net c_r[1] (84,19) -> (85,14)
+Info:                Sink blob.dl_d.mem.0.3$RAMW_SLICE.A1
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  5.7  Source cam.LCD_R3_LUT4_Z_B_LUT4_Z.F
-Info:  0.6  6.3    Net cam.LCD_R3_LUT4_Z_B[0] (64,31) -> (64,31)
-Info:                Sink cam.LCD_R3_LUT4_Z.B
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  6.6  Source cam.LCD_R3_LUT4_Z.F
-Info:  0.7  7.2    Net c_r[3] (64,31) -> (64,33)
-Info:                Sink cam.LCD_R3_LUT4_D.D
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
-Info:                  main.v:128.7-128.10
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
+Info:                  main.v:126.7-126.10
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  7.5  Source cam.LCD_R3_LUT4_D.F
-Info:  0.6  8.1    Net cam.LCD_R3_LUT4_D_Z[0] (64,33) -> (64,33)
-Info:                Sink blob.vs_d_LUT4_D_Z_LUT4_Z_1.A
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  8.3  Source blob.vs_d_LUT4_D_Z_LUT4_Z_1.F
-Info:  1.0  9.3    Net blob.vs_d_LUT4_D_Z[2] (64,33) -> (62,36)
-Info:                Sink blob.free_LUT4_C_B_LUT4_Z_1.C
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  9.6  Source blob.free_LUT4_C_B_LUT4_Z_1.F
-Info:  0.0  9.6    Net blob.free_LUT4_C_B[2] (62,36) -> (62,36)
-Info:                Sink blob.free_LUT4_C_2.B
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  9.8  Source blob.free_LUT4_C_2.F
-Info:  0.6 10.5    Net blob.free_LUT4_C_2_Z[0] (62,36) -> (62,36)
-Info:                Sink blob.free_LUT4_C_2_Z_LUT4_C.C
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 10.7  Source blob.free_LUT4_C_2_Z_LUT4_C.F
-Info:  1.5 12.2    Net blob.free_LUT4_C_2_Z_LUT4_C_Z[1] (62,36) -> (59,28)
-Info:                Sink blob.free_LUT4_C_2_Z_LUT4_C_Z_LUT4_D_1.D
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 12.5  Source blob.free_LUT4_C_2_Z_LUT4_C_Z_LUT4_D_1.F
-Info:  1.9 14.4    Net blob.free_LUT4_C_2_Z_LUT4_C_Z_LUT4_D_1_Z (59,28) -> (58,12)
-Info:                Sink blob.x1[0]_TRELLIS_FF_Q_5.CE
-Info:  0.0 14.4  Setup blob.x1[0]_TRELLIS_FF_Q_5.CE
-Info: 3.4 ns logic, 11.0 ns routing
+Info:  0.0  7.9  Source blob.dl_d.mem.0.3$RAMW_SLICE.WDO1
+Info:  0.1  8.0    Net blob.dl_d.mem.0.3$RAMW_SLICE$conn$WDO1 (85,14) -> (85,14)
+Info:                Sink blob.dl_d.mem.0.3$DPRAM_COMB1.WD
+Info:  0.0  8.0  Setup blob.dl_d.mem.0.3$DPRAM_COMB1.WD
+Info: 2.1 ns logic, 5.8 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT' -> '<async>':
 Info: curr total
 Info:  0.5  0.5  Source cam.m.v5ec133.init_done_TRELLIS_FF_Q.Q
-Info:  1.6  2.1    Net blob.de_LUT4_Z_A[2] (35,3) -> (16,5)
+Info:  2.5  3.0    Net cam.LCD_R0_LUT4_Z_C_LUT4_Z_1_D_LUT4_Z_A_LUT4_D_Z[2] (45,5) -> (17,12)
 Info:                Sink LCD_PCLK_LUT4_Z.D
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
-Info:                  main.v:287.15-323.3
-Info:                  main.v:3944.6-3944.15
-Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  2.4  Source LCD_PCLK_LUT4_Z.F
-Info:  2.4  4.7    Net LCD_PCLK$TRELLIS_IO_OUT (16,5) -> (0,14)
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  3.3  Source LCD_PCLK_LUT4_Z.F
+Info:  1.9  5.2    Net LCD_PCLK$TRELLIS_IO_OUT (17,12) -> (0,14)
 Info:                Sink LCD_PCLK$tr_io.I
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:111.7-111.10
 Info:                  fcl_cam.v:58.10-113.6
-Info: 0.8 ns logic, 4.0 ns routing
+Info: 0.8 ns logic, 4.4 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT' -> 'posedge $glbnet$cam.m.w25':
 Info: curr total
-Info:  0.5  0.5  Source cam.m.v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_7.Q
-Info:  1.0  1.5    Net cam.m.v50aef8.vb01cee.v65c4d4.r_ptr_q[4] (81,28) -> (82,28)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.r_grey_LUT4_Z_9.D
+Info:  0.5  0.5  Source cam.m.v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_2.Q
+Info:  1.1  1.6    Net cam.m.v50aef8.vb01cee.v65c4d4.r_ptr_q[9] (91,32) -> (88,32)
+Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.r_grey_LUT4_Z_10.C
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:126.13-138.94
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2167.18-2180.3
 Info:                  main.v:2249.28-2249.35
 Info:                  main.v:1926.10-1936.3
 Info:                  fcl_cam.v:58.10-113.6
-Info:  0.2  1.7  Source cam.m.v50aef8.vb01cee.v65c4d4.r_grey_LUT4_Z_9.F
-Info:  0.1  1.9    Net cam.m.v50aef8.vb01cee.v65c4d4.empty_TRELLIS_FF_Q_DI_LUT4_Z_B_LUT4_Z_1_A_LUT4_Z_3_C_PFUMX_Z_C0[0] (82,28) -> (82,28)
-Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.r_grey_sync_temp_TRELLIS_FF_Q_8.DI
+Info:  0.2  1.9  Source cam.m.v50aef8.vb01cee.v65c4d4.r_grey_LUT4_Z_10.F
+Info:  0.1  2.0    Net cam.m.v50aef8.vb01cee.v65c4d4.r_grey[9] (88,32) -> (88,32)
+Info:                Sink cam.m.v50aef8.vb01cee.v65c4d4.r_grey_sync_temp_TRELLIS_FF_Q_2.DI
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:126.13-138.94
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2253.29-2253.35
-Info:                  main.v:1926.10-1936.3
-Info:                  fcl_cam.v:58.10-113.6
-Info:  0.0  1.9  Setup cam.m.v50aef8.vb01cee.v65c4d4.r_grey_sync_temp_TRELLIS_FF_Q_8.DI
-Info: 0.8 ns logic, 1.1 ns routing
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.0  2.0  Setup cam.m.v50aef8.vb01cee.v65c4d4.r_grey_sync_temp_TRELLIS_FF_Q_2.DI
+Info: 0.8 ns logic, 1.2 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT' -> 'posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT':
 Info: curr total
-Info:  0.5  0.5  Source blob.result_TRELLIS_FF_Q_231.Q
-Info:  1.3  1.8    Net blob_res[281] (62,14) -> (52,13)
-Info:                Sink bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_2_C_PFUMX_Z_C0_LUT4_Z.D
+Info:  0.5  0.5  Source blob.result_TRELLIS_FF_Q_191.Q
+Info:  0.7  1.2    Net blob.result[105] (76,37) -> (77,37)
+Info:                Sink bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1_C_LUT4_Z_1_A_LUT4_Z_3_C_LUT4_Z_1_D_LUT4_Z.D
 Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/full/fcl_top.v:105.52-113.50
-Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge.v:77.25-77.33
-Info:  0.2  2.1  Source bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_2_C_PFUMX_Z_C0_LUT4_Z.F
-Info:  0.7  2.7    Net bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_2_C_PFUMX_Z_C0[4] (52,13) -> (52,14)
-Info:                Sink bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_2_C_PFUMX_Z_BLUT_LUT4_Z.M
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.3  3.0  Source bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_2_C_PFUMX_Z_BLUT_LUT4_Z.OFX
-Info:  0.8  3.8    Net bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_2_C[2] (52,14) -> (52,15)
-Info:                Sink bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_2.C
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/full/fcl_top.v:105.52-113.50
+Info:                  /home/debian13/fpga-cases/fcl-build2/fpga/bridge/fcl_bridge.v:78.25-78.33
+Info:  0.2  1.5  Source bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1_C_LUT4_Z_1_A_LUT4_Z_3_C_LUT4_Z_1_D_LUT4_Z.F
+Info:  0.6  2.1    Net bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1_C_LUT4_Z_1_A_LUT4_Z_3_C_LUT4_Z_1_D[2] (77,37) -> (77,37)
+Info:                Sink bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1_C_LUT4_Z_1_A_LUT4_Z_3_C_LUT4_Z_1.D
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  4.1  Source bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_2.F
-Info:  0.7  4.8    Net bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A[1] (52,15) -> (52,18)
-Info:                Sink bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3.B
+Info:  0.2  2.3  Source bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1_C_LUT4_Z_1_A_LUT4_Z_3_C_LUT4_Z_1.F
+Info:  0.2  2.5    Net bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1_C_LUT4_Z_1_A_LUT4_Z_3_C[2] (77,37) -> (77,37)
+Info:                Sink bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1_C_LUT4_Z_1_A_LUT4_Z_3.C
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  5.0  Source bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3.F
-Info:  0.6  5.7    Net bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3_A[0] (52,18) -> (52,18)
-Info:                Sink bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3.A
+Info:  0.2  2.8  Source bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1_C_LUT4_Z_1_A_LUT4_Z_3.F
+Info:  0.8  3.6    Net bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1_C_LUT4_Z_1_A[0] (77,37) -> (77,32)
+Info:                Sink bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1_C_LUT4_Z_1.A
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  5.9  Source bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A_LUT4_Z_3.F
-Info:  0.6  6.5    Net bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3_A[0] (52,18) -> (52,18)
-Info:                Sink bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3.A
+Info:  0.2  3.9  Source bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1_C_LUT4_Z_1.F
+Info:  0.4  4.3    Net bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1_C[2] (77,32) -> (77,32)
+Info:                Sink bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1.C
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  6.7  Source bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A_LUT4_Z_3.F
-Info:  0.7  7.4    Net bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3_A[0] (52,18) -> (50,18)
-Info:                Sink bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3.A
+Info:  0.2  4.5  Source bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C_LUT4_Z_1.F
+Info:  0.4  4.9    Net bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2_C[2] (77,32) -> (77,32)
+Info:                Sink bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2.C
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  7.6  Source bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_3.F
-Info:  0.7  8.3    Net bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A[0] (50,18) -> (49,19)
-Info:                Sink bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z.A
+Info:  0.2  5.2  Source bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A_LUT4_Z_2.F
+Info:  0.9  6.1    Net bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2_A[0] (77,32) -> (76,33)
+Info:                Sink bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2.A
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  8.6  Source bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z.F
-Info:  0.2  8.8    Net bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z[0] (49,19) -> (49,18)
-Info:                Sink bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_A.A
+Info:  0.2  6.3  Source bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A_LUT4_Z_2.F
+Info:  1.3  7.7    Net bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z_A[1] (76,33) -> (79,28)
+Info:                Sink bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z.B
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  9.0  Source bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_A.F
-Info:  0.0  9.0    Net bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_LUT4_A_Z (49,18) -> (49,18)
-Info:                Sink bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_PFUMX_C0_BLUT_LUT4_Z.F1
-Info:                Defined in:
-Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:133.22-133.24
-Info:  0.2  9.2  Source bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_PFUMX_C0_BLUT_LUT4_Z.OFX
-Info:  0.7  9.9    Net bridge.osd_we_TRELLIS_FF_Q_DI_LUT4_C_Z_LUT4_Z_C_LUT4_C_Z_PFUMX_C0_Z[1] (49,18) -> (49,20)
-Info:                Sink bridge.b_snap_TRELLIS_FF_Q_327_LSR_LUT4_Z.D
+Info:  0.2  7.9  Source bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_Z.F
+Info:  1.8  9.8    Net bridge.e_TRELLIS_FF_Q_1_DI_LUT4_Z_C[1] (79,28) -> (62,30)
+Info:                Sink bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_C.C
 Info:                Defined in:
 Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 10.1  Source bridge.b_snap_TRELLIS_FF_Q_327_LSR_LUT4_Z.F
-Info:  1.3 11.4    Net bridge.b_snap_TRELLIS_FF_Q_327_LSR (49,20) -> (49,26)
-Info:                Sink bridge.b_snap_TRELLIS_FF_Q_327.LSR
-Info:  0.4 11.8  Setup bridge.b_snap_TRELLIS_FF_Q_327.LSR
-Info: 3.5 ns logic, 8.3 ns routing
+Info:  0.2 10.0  Source bridge.pre_n_TRELLIS_FF_Q_2_DI_LUT4_Z_B_LUT4_D_Z_LUT4_Z_C_LUT4_C_Z_LUT4_C.F
+Info:  1.0 11.0    Net bridge.e_TRELLIS_FF_Q_13_DI_LUT4_Z_B[0] (62,30) -> (59,31)
+Info:                Sink bridge.o_i_TRELLIS_FF_Q_CE_LUT4_Z.B
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 11.2  Source bridge.o_i_TRELLIS_FF_Q_CE_LUT4_Z.F
+Info:  0.7 11.9    Net bridge.o_i_TRELLIS_FF_Q_CE (59,31) -> (56,31)
+Info:                Sink bridge.o_i_TRELLIS_FF_Q_2.CE
+Info:  0.0 11.9  Setup bridge.o_i_TRELLIS_FF_Q_2.CE
+Info: 2.9 ns logic, 9.1 ns routing
 
-Info: Max frequency for clock                  '$glbnet$cam.m.w25': 107.78 MHz (PASS at 100.00 MHz)
-Info: Max frequency for clock   '$glbnet$cmos_xclk$TRELLIS_IO_OUT': 58.54 MHz (PASS at 25.00 MHz)
-Info: Max frequency for clock '$glbnet$pix_clk_out$TRELLIS_IO_OUT': 30.37 MHz (PASS at 17.86 MHz)
+Info: Max frequency for clock                  '$glbnet$cam.m.w25': 102.12 MHz (PASS at 100.00 MHz)
+Info: Max frequency for clock   '$glbnet$cmos_xclk$TRELLIS_IO_OUT': 56.53 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock '$glbnet$pix_clk_out$TRELLIS_IO_OUT': 32.45 MHz (PASS at 17.86 MHz)
 
 Info: Max delay <async>                                    -> <async>                                   : 0.25 ns
-Info: Max delay <async>                                    -> posedge $glbnet$cam.m.w25                 : 6.29 ns
-Info: Max delay <async>                                    -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 8.13 ns
+Info: Max delay <async>                                    -> posedge $glbnet$cam.m.w25                 : 6.05 ns
+Info: Max delay <async>                                    -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 9.61 ns
 Info: Max delay posedge $glbnet$cam.m.w25                  -> <async>                                   : 7.62 ns
-Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 5.43 ns
-Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 2.11 ns
-Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> <async>                                   : 6.72 ns
-Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$cam.m.w25                 : 6.15 ns
-Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 14.35 ns
-Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> <async>                                   : 4.75 ns
-Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> posedge $glbnet$cam.m.w25                 : 1.87 ns
-Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 11.81 ns
+Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 5.59 ns
+Info: Max delay posedge $glbnet$cam.m.w25                  -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 2.18 ns
+Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> <async>                                   : 7.11 ns
+Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$cam.m.w25                 : 6.27 ns
+Info: Max delay posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT   -> posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT: 7.99 ns
+Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> <async>                                   : 5.17 ns
+Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> posedge $glbnet$cam.m.w25                 : 2.01 ns
+Info: Max delay posedge $glbnet$pix_clk_out$TRELLIS_IO_OUT -> posedge $glbnet$cmos_xclk$TRELLIS_IO_OUT  : 11.94 ns
 
 Info: Slack histogram:
-Info:  legend: * represents 30 endpoint(s)
-Info:          + represents [1,30) endpoint(s)
-Info: [   722,   3439) |****+
-Info: [  3439,   6156) |*************+
-Info: [  6156,   8873) |*********+
-Info: [  8873,  11590) |*+
-Info: [ 11590,  14307) | 
-Info: [ 14307,  17024) | 
-Info: [ 17024,  19741) | 
-Info: [ 19741,  22458) | 
-Info: [ 22458,  25175) |***+
-Info: [ 25175,  27892) |**+
-Info: [ 27892,  30609) |**********************+
-Info: [ 30609,  33326) |*******************************+
-Info: [ 33326,  36043) |*******************************************+
-Info: [ 36043,  38760) |************************************************************ 
-Info: [ 38760,  41477) |****+
-Info: [ 41477,  44194) |*******+
-Info: [ 44194,  46911) |**************************+
-Info: [ 46911,  49628) |**********+
-Info: [ 49628,  52345) |**+
-Info: [ 52345,  55062) |**************************+
+Info:  legend: * represents 37 endpoint(s)
+Info:          + represents [1,37) endpoint(s)
+Info: [   208,   2955) |***+
+Info: [  2955,   5702) |*********+
+Info: [  5702,   8449) |*******+
+Info: [  8449,  11196) |*+
+Info: [ 11196,  13943) | 
+Info: [ 13943,  16690) | 
+Info: [ 16690,  19437) | 
+Info: [ 19437,  22184) | 
+Info: [ 22184,  24931) |+
+Info: [ 24931,  27678) |*****+
+Info: [ 27678,  30425) |****************+
+Info: [ 30425,  33172) |************************+
+Info: [ 33172,  35919) |******************************+
+Info: [ 35919,  38666) |******************************************************+
+Info: [ 38666,  41413) |*******+
+Info: [ 41413,  44160) |*******+
+Info: [ 44160,  46907) |*************************+
+Info: [ 46907,  49654) |*******************+
+Info: [ 49654,  52401) |*****+
+Info: [ 52401,  55148) |************************************************************ 
 
 Info: Program finished normally.

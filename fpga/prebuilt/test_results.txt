@@ -110,11 +110,11 @@ PASS  Survey: 4 corners within 85 mm, area 7.20 m2 (7.20), around 10.80 m (10.80
 PASS  Survey: $P line per point; LCD 'SURVEY  4 PT' / 'AREA 7.2m2  AROUND 10.8m'
 PASS  Survey: no point when the ranger sees nothing; 'points' lists them again
 PASS  points clear
-PASS  DRONES page: edge view, threshold 10 steps down (8), object finder on above the horizon (line c -65)
-PASS  DRONES page: 2 of 3 boxes are drones (a cloud left out), '95FT' under the 16 px box (threshold 8: 1.5 px of blur taken off), '>460FT' under the 3 px one, $D line 2,200,150,215,155,28.9,0,1
-PASS  DRONES page: B2 switches to metres ('29M')
+PASS  DRONES page: camera view, object finder on above the horizon (line c -65) at contrast threshold 8
+PASS  DRONES page: 2 of 3 boxes are drones (a cloud left out), '86FT' under the 16 px box (threshold 8: no correction), '>460FT' under the 3 px one, $D line 2,200,150,215,155,26.2,0,1
+PASS  DRONES page: B2 switches to metres ('26M')
 PASS  drone 1.22: twice the width, twice the distance
-PASS  DRONES page: noise (5 specks) raises the threshold: 8 steps down, '0.61M  EDGE 16  B2 = FT'
+PASS  DRONES page: noise (5 specks) raises the threshold: 8 steps down, '0.61M  CONTRAST 16  B2 = FT'
 PASS  DRONES page: clean sky, but the noisy level is not gone back to for a minute (8 steps)
 PASS  DRONES page: a minute of clean sky lowers the threshold back to 8, not below (10 steps down)
 PASS  drone follow on: servo 2 1472 us (1472), servo 1 1572 us (1572): aimed at the 16 px drone (bearing 37.3, elevation 9.2), 'FOLLOW 22  2 SEEN', '*' on its distance
@@ -122,7 +122,7 @@ PASS  drone lost: servos stay ([1572, 1473]), 'FOLLOW --  0 SEEN'
 PASS  drone follow off: servo 2 off, servo 1 back to level hold (1479 us)
 PASS  rings: green (208, 153, 20, 1, 0) around the nearest drone, red (104, 202, 13, 1, 1) around the next, the far one none
 PASS  rings: the drone coming nearer blinks (red on in 8 of 20 samples), the hovering one does not (20 of 20)
-PASS  leaving the DRONES page: threshold and camera view back, object finder off, distances and rings gone
+PASS  leaving the DRONES page: camera view kept, object finder off, distances and rings gone
 PASS  example page CLIMB: 'B2 = START' -> '+2.0m  0:05', '+20.0 m/min'; reported 'climb +2.0 m in 6 s'
 ALL CHECKS PASSED
 
@@ -141,7 +141,7 @@ PASS  wrong PIN: upload refused; right PIN: 'cal set hfov 50' taken
 PASS  PUT /f/fcl_user.py with the PIN: stored, CRC 354392d1
 PASS  an upload with the wrong CRC is thrown away and the old file stays
 PASS  only .py and .bit with a plain name: .txt, .. and a folder are refused
-PASS  a 300 kB bitstream arrives whole (208 calls of poll, the unit ran 0.0 s meanwhile)
+PASS  a 300 kB bitstream arrives whole (209 calls of poll, the unit ran 0.0 s meanwhile)
 PASS  GET /files: names, sizes and CRCs; the PIN file is not listed
 PASS  fpga and reboot with the PIN: '$R,ok,fpga fcl_full.bit: written to the configuration memory'; without it refused
 PASS  five wrong PINs: locked for a minute, even for the right one
@@ -192,7 +192,7 @@ PASS  lesson1_readings.py    cells: 4.04 V (84 %), 3.97 V (76 %), 3.66 V (17 %)
 PASS  lesson2_slope.py       A wheelchair ramp may be at most about 8 % (1 in 12): that is only 4.8 degrees.
 PASS  lesson3_height.py      worked out here: 2.05 m     the unit says: height 2.05 m at 2.50 m     the door really is 2.05 m
 PASS  lesson4_compass.py     worst error: 10.3 with the bend, 0.7 after the second calibration  OK
-PASS  lesson5_room.py        plan written to /home/debian13/fpga-cases/fcl-build/doc/lessons/examples/lesson5_plan.svg
+PASS  lesson5_room.py        plan written to /home/debian13/fpga-cases/fcl-build2/doc/lessons/examples/lesson5_plan.svg
 PASS  lesson6_page.py        after B2: 'B2 = SOUND ON', 0 beeps in 2 s
 ALL CHECKS PASSED
 
@@ -201,18 +201,18 @@ MicroPython: 3.4.0; MicroPython v1.24.1 on 2026-11-27
 PASS  MicroPython compiles and imports 11 files of firmware/esp32
 PASS  the session runs to its end under both (732 and 732 lines)
 PASS  the two outputs agree: 732 lines, 732 identical to the character
-PASS  under MicroPython: 378 telemetry lines, frames 15396 crc errors 0
+PASS  under MicroPython: 378 telemetry lines, frames 15352 crc errors 0
 PASS  fcl_usbdev.run() starts, runs and returns on 'repl'
 PASS  the main loop finds all five sensors through the bridge driver
-PASS  telemetry in real time: 83 lines in 8.2 s (10 per second)
+PASS  telemetry in real time: 83 lines in 8.1 s (10 per second)
 PASS  key B1: event, and LEVEL on the LCD model
 PASS  servo 3 1700 reaches the bridge model
 PASS  tone: samples written to the I2S stand-in
 PASS  wifi: saved and reported connected
 PASS  log on / off: fcl001.log with 15 telemetry lines
 PASS  cal set and wifi write cal.json and wifiman.conf
-PASS  web, while the unit runs: a 440 kB bitstream uploaded whole in 0.4 s, the log downloaded
-      heap 180032 in use after the run, of 2072832 bytes (FCL_HEAP=default; the ESP32-S3 N8R2 has about 2 MB)
+PASS  web, while the unit runs: a 440 kB bitstream uploaded whole in 0.3 s, the log downloaded
+      heap 181024 in use after the run, of 2072832 bytes (FCL_HEAP=default; the ESP32-S3 N8R2 has about 2 MB)
 PASS  no Python error in the stream
 ALL CHECKS PASSED
 
@@ -249,9 +249,9 @@ PASS  overlay text written at cells 45..53: 'HELLO 123'
 PASS  overlay dot set to (250, 380), on, inside
 PASS  overlay graphics set: flags 5, line (-106, 499, -240), tape 19, as in the model
 PASS  overlay rings set: green at (300, 120) r 22, red at (479, 5) r 9, as in the model
-PASS  object finder set: on and framed, line (89, 504, -310), as in the model
+PASS  object finder set: on and framed, line (89, 504, -310), threshold 22, as in the model
 PASS  object finder's boxes read: [(10, 40, 60, 45), (231, 118, 250, 122), (400, 290, 420, 300)]
-PASS  logic size (Yosys, ECP5): about 3013 LUT4 (3.6 % of the 85F's 83640), 1473 flip-flops, 1 block RAM
+PASS  logic size (Yosys, ECP5): about 3001 LUT4 (3.6 % of the 85F's 83640), 1479 flip-flops, 1 block RAM
 ALL CHECKS PASSED
 
 ===== python fpga/osd/test_osd.py   (exit code 0)

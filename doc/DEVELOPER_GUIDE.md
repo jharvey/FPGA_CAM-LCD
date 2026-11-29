@@ -364,7 +364,9 @@ the ESP32 itself: Xtensa machine code instead of x86, its memory, and its real p
   design's FIFO, its synchronised grey read pointer turned to binary (a 6-level XOR chain) and subtracted in one
   cycle. That conversion is now registered (`r_ptr_sync[i] <= ...` in the .ice; one more cycle on a pointer
   already 2 cycles old, so the count can only read fuller): full 107.8 MHz, full87 106.5, camera 115.9 (`build.py`
-  now uses the same nextpnr options). The SDRAM's pin timing is still not checked by any tool here.
+  now uses the same nextpnr options). The colour contrast finder (2026-11-29, 16 more block RAMs, about 2,500
+  LUTs) leaves full at 102.1 MHz and full87 at 91.3 (at 87.5): passing, with 2-4 % to spare. If a later change
+  takes it under, try seeds before anything else. The SDRAM's pin timing is still not checked by any tool here.
 - **Tearing.** The camera design keeps one picture in the SDRAM, so the panel can read it while the camera writes
   the next: in the horizon simulation 2 of 22 pictures show the top of one camera frame and the bottom of the next.
   It shows when the view moves. A second picture buffer (the SDRAM has room) would remove it.
