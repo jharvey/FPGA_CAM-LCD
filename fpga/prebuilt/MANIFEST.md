@@ -33,7 +33,7 @@ All clocks pass by this estimate; the memory clock (100 MHz) has the smallest ma
 
 ## Whole-design simulation
 
-`python fpga/full/test_full.py` takes about an hour and is run by hand, not by this script. Its last stored output is `test_full.txt`: first line `python fpga/full/test_full.py, run 2026-11-28 on the FPGA sources of commit 33813603 (the stored bitstreams were built from those sources)`, last line `clocks: pixel 17.86 MHz, SDRAM 100.00 MHz, camera 25.00 MHz`. Check that the commit named there is the one these bitstreams were built from, or that no FPGA source changed in between.
+`python fpga/full/test_full.py` takes about an hour and is run by hand, not by this script. Its last stored output is `test_full.txt`: first line `python fpga/full/test_full.py, run 2026-11-29 on the FPGA sources of commit 7920e3e2 (the stored bitstreams were built from those sources)`, last line `ALL CHECKS PASSED`. Check that the commit named there is the one these bitstreams were built from, or that no FPGA source changed in between.
 
 ## Tools
 
