@@ -194,7 +194,15 @@ def main():
     ap.add_argument('--mem-mhz', type=float, default=100.0, choices=sorted(MEM_CLOCKS), help='memory clock (default 100)')
     ap.add_argument('--seed', type=int, default=1, help='nextpnr placement seed (default 1)')
     a = ap.parse_args()
-    generate(a.ice, a.out, a.board)
+    gen = os.environ.get('FCL_GEN_FROM')       # a folder with --gen-only output (100 MHz), for a machine without
+    if gen:                                    # Icestudio or a JavaScript engine: generated elsewhere, copied over
+        os.makedirs(a.out, exist_ok=True)
+        for name in os.listdir(gen):
+            if os.path.isfile(os.path.join(gen, name)):
+                shutil.copy(os.path.join(gen, name), a.out)
+        print('generated: taken from', gen)
+    else:
+        generate(a.ice, a.out, a.board)
     mem_clock(a.out, a.mem_mhz)
     if a.gen_only:
         return
