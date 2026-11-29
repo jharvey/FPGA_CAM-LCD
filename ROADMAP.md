@@ -1,7 +1,9 @@
 # Monocular FPGA Vision Device – Roadmap
 
 **Repo**: https://github.com/jharvey/FPGA_CAM-LCD  
-**Branch**: `monocular-strip` (newest board and case: `merged-board`, 2026-11-26, not merged back yet)  
+**Branch**: `master` (everything merged; the work is pushed there)
+**Last updated**: 2026-11-29. Development is paused (owner's decision, 2026-11-29); nothing has been built or run
+on real hardware yet.  
 **Base**: ULX3S open hardware (emard)  
 **Goal**: Single-board monocular with ECP5 + OV7670 + Newhaven 2.1" TFT + 3×18650 + USB charging + WiFi + SD
 
@@ -24,6 +26,29 @@
 | 4b | Battery end blocks + caps | **In progress** – one common machined block at all three cells, MS3181-16 bayonet caps; hole pattern under review |
 | 4c | Case | **Draft 4 modelled**, not printed; to be rebuilt with the common block |
 | 5 | BOM / JLCPCB / first prototype | Files generated 2026-11-26 for both battery variants (`production/`); not ordered |
+| 6 | FPGA design: camera to LCD, overlay, sensor bridge | **Done in simulation** – one bitstream (`fpga/prebuilt/full`), 87.5 MHz fallback, all clocks pass; whole-design simulation passes. Not loaded on a board |
+| 7 | ESP32 firmware (MicroPython, viper): sensors, compass, pages, menu, USB, Wi-Fi dashboard, updates | **Done in simulation** – PC simulator, real MicroPython (64- and 32-bit), emulated ESP32 (QEMU); all tests pass |
+| 8 | Bring-up and production tools | **Written** – `firmware/tools/fcl_bringup.py`, `fcl_install.py`, `doc/BRINGUP.md`, `doc/PRODUCTION_TEST.md`; not used on a board |
+| 9 | Drone ranging: detect, size, track, follow, rings | **Done in simulation** – colour contrast finder in the FPGA, distance from width, tracking with closing speed, servo follow, green/red rings (blinking for the fastest approach). See `doc/DRONE_RANGE.md` |
+
+### Where it stands (2026-11-29)
+
+Hardware: board routed and production files made, not ordered. FPGA and firmware: complete enough for a first
+board and tested only in simulation. The next real step is ordering and bringing up the first board.
+
+**Still to do, in the order the owner set** (software, all simulation-only until a board exists):
+
+- [ ] Finer width measurement and lens calibration (the lens angle sets every drone distance)
+- [ ] Double buffering in the SDRAM (removes tearing when the view moves)
+- [ ] Bring-up scripts checked on the first board
+- [ ] Production-cost clean-up
+- [ ] A video of the LCD only (no side-by-side)
+- [ ] Re-run the whole-design drone video with the colour contrast finder (the stored one shows the old edge filter)
+- [ ] Rank the blinking ring by time to contact (width / its growth) instead of closing speed
+- [ ] Drone detection on a switch to save battery (`doc/TODO.txt`, Future features)
+
+**To watch on the first board:** memory clock margin (102.1 MHz at 100, 2 %), the SDRAM's pin timing, the real
+lens angle, camera noise and colour, and the battery current with the drone finder on and off.
 
 ---
 
@@ -1081,3 +1106,24 @@ New:
 - **Installer** `firmware/tools/fcl_install.py` (tested on a fresh emulated ESP32): found that `boot.py` stopped at an unconfigured WebREPL, so `main.py` and the unit's software never started on a new board. Fixed. **Production set** `fcl_bringup.py --production`; `doc/PRODUCTION_TEST.md` brought up to date. **Precompiled .mpy** measured (23 % less heap, a third faster import) and not adopted: not needed with 2 MB.
 - **Pin check** `fpga/check_pins.py`: all 117 pins of the full design, the 4 JTAG pins and the 18 GPIOs of the firmware are on their nets in `FCL.kicad_pcb`, camera and display signals traced to their J1 / J7 pins. `doc/constraints/camera_display_pinmap.md` has old ball numbers (marked).
 - **Pictures and video refreshed**: the tour video (92 s: pages, menu, graphics), the manual's pictures, the firmware guide, the PDFs; the FPGA's own camera and edge pictures in the manual; lesson 4 extended to soft iron; a sample bring-up report.
+
+### 2026-11-29 – Drone ranging finished in simulation, colour contrast finder, builds on VM 105
+
+- **Realistic-camera study** (`fpga/full/drone_study.py`, `doc/DRONE_RANGE.md`): lens blur, colour-filter blur,
+  noise, haze, three lenses, five lights, two drone colours.
+- **Tracking** (`fcl_calc.DroneTracker`): boxes followed in world directions while the unit turns; a drone is shown
+  after 3 pictures; distance averaged over 2 s; closing speed (`IN 12` / `OUT 5`).
+- **Drone follow**: servos 2 and 1 aim at the nearest tracked drone (menu or USB `drone follow on`).
+- **Rings** (FPGA overlay, bridge 0x2C): green around the nearest drone, red around the next; the one approaching
+  fastest blinks.
+- **Colour contrast finder** replaces the edge view for drones: a pixel counts when it differs in colour from four
+  pixels 64 columns and 16 rows away and from their mean. With the stock lens, a dark 2 ft drone is now sized to
+  15 % at 320 ft on a clear day (edge filter: 200 ft), a light grey one to 130 ft (edge filter: not seen). The
+  DRONES page keeps the camera picture.
+- **Memory clock fix**: the camera FIFO's grey-to-binary pointer is registered. Bitstreams rebuilt on VM 105
+  (`fpga/prebuilt`, commit ca1b1e73): full 102.1 MHz at 100, full87 91.3 at 87.5, camera 115.9; 34 of 208 block
+  RAMs, 15 % of the logic.
+- **Build machine**: FPGA tools on VM 105, so builds and long simulations no longer load the desktop PC
+  (`FCL_GEN_FROM`, `FCL_COMMIT`).
+- **Open:** nothing on hardware; the drone video still shows the old finder; see "Where it stands" at the top for
+  the remaining list.
