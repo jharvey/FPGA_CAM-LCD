@@ -187,6 +187,29 @@ def drone_marks(ranges, feet=True, mark_id=None):
     return out
 
 
+RING_BLINK_MS = 250             # the fastest approaching drone's ring: this long on, this long off
+
+
+def drone_rings(drones, t_ms):
+    """the overlay's two rings for the tracked drones (DroneTracker.update): ring 0 green around the nearest, ring 1
+    red around the next (a drone that can be sized before one that is too small), each a little outside its box
+    (the green one at least 20 px, the red 13).  The ring of the drone coming nearer fastest blinks.
+    -> two (x, y, r, on, red); r = 0 / on = 0 for a ring not in use"""
+    ds = sorted(drones, key=lambda d: (d[5], d[4]))
+    fast, best = None, 0.0
+    for d in drones:
+        if len(d) > 7 and d[7] is not None and d[7] > best:
+            fast, best = d[6], d[7]
+    out = [(0, 0, 0, 0, 0), (0, 0, 0, 0, 1)]
+    for i, d in enumerate(ds[:2]):
+        x0, y0, x1, y1 = d[:4]
+        half = (max(x1 - x0, y1 - y0) + 1) // 2
+        r = max(20, half + 8) if i == 0 else max(13, half + 5)
+        on = not (d[6] == fast and (t_ms // RING_BLINK_MS) & 1)
+        out[i] = ((x0 + x1 + 1) // 2, (y0 + y1 + 1) // 2, min(255, r), 1 if on else 0, i)
+    return out
+
+
 def box_direction(cx, cy, heading, pitch, roll, hfov=CAM_HFOV_DEG):
     """screen pixel (0..479, y down) -> (bearing, elevation) in degrees: where that pixel looks in the world, with the
     unit's heading, pitch and roll (the same camera as hud_values: lens up moves the horizon down, right side down

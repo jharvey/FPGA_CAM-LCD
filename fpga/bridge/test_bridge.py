@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "firmware", "sim"))
 sys.path.insert(0, os.path.join(HERE, "..", "osd"))
 import bridge_model as bm        # noqa: E402
 import fcl_hub                   # noqa: E402
+import fcl_osd                   # noqa: E402
 from test_osd import tool, env   # noqa: E402
 
 import blob_model                # noqa: E402
@@ -58,6 +59,8 @@ def script():
         f(bm.OSD_HUD, struct.pack("<BhhhB", 5, -106, 499, -240, 19)),   # graphics: reticle and tape on, a line
         f(bm.BLOB_CFG, struct.pack("<Bhhh", 3, 89, 504, -310)),       # object finder: on, framed, above a line
         f(bm.BLOBS, b""),                                              # the boxes (fixed in the test bench)
+        f(bm.OSD_RING, struct.pack("<BHHB", 2, 300, 120, 22)),           # ring 0: green, on
+        f(bm.OSD_RING, struct.pack("<BHHB", 7, 479, 5, 9)),              # ring 1: red, on
         f(0x3F, b"\x01\x02"),                                          # unknown command
         f(bm.PING, b"")[:-1] + b"\x00",                                # broken CRC: must be ignored
         f(bm.SCHED, struct.pack("<BHBBBBB", 0, 50, 0x68, 1, 0x00, 0x1D, 14)),      # IMU every 5 ms
@@ -189,6 +192,11 @@ def main():
     hud = re.findall(r"HUD (\d+) (-?\d+) (-?\d+) (-?\d+) (\d+)", log)
     check(hud and hud[-1] == ("5", "-106", "499", "-240", "19") and m.hud == (5, -106, 499, -240, 19),
           "overlay graphics set: flags 5, line (-106, 499, -240), tape 19, as in the model")
+
+    rings = re.findall(r"RINGS (\d+) (\d+)", log)
+    want = (fcl_osd.ring_bits(300, 120, 22, 1, 0), fcl_osd.ring_bits(479, 5, 9, 1, 1))
+    check(rings and tuple(int(v) for v in rings[-1]) == want and m.rings == ((300, 120, 22, 1, 0), (479, 5, 9, 1, 1)),
+          "overlay rings set: green at (300, 120) r 22, red at (479, 5) r 9, as in the model")
 
     cfgs = re.findall(r"BLOBCFG (\d+) (-?\d+) (-?\d+) (-?\d+)", log)
     check(cfgs and cfgs[-1] == ("3", "89", "504", "-310") and m.blob_cfg == (3, 89, 504, -310),

@@ -25,6 +25,8 @@
 //                  where a*dx + b*dy + 128*c < 0 (fpga/osd/fcl_blob.v)  -> status
 //   0x2B BLOBS     -   -> valid mask, overflow, 8 x 5 bytes {y1, x1, y0, x0} (9 bits each, little-endian): the boxes
 //                  of the last picture (fpga/osd/blob_model.py: pack)
+//   0x2C OSD_RING  flags (bit 0 which ring, bit 1 on, bit 2 red), x(2), y(2), radius (1-255): a ring of the
+//                  overlay (fpga/osd/fcl_osd.v; green 3 px wide, red 2 px)  -> status
 // Sent without being asked:
 //   0x30 SAMPLE    slot, t_us(4), data[rlen], status      a scheduled read, time-stamped when it started
 //   0x31 ADC       t_us(4), 8 x code(2)                   inputs 0..7
@@ -69,6 +71,7 @@ module fcl_bridge #(
     output reg         dot_on,
     output reg         dot_inside,
     output reg  [40:0] hud,              // {tape[4:0], c[10:0], b[10:0], a[10:0], flags[2:0]}
+    output reg  [59:0] rings,            // 2 x {r[7:0], y[9:0], x[9:0], red, on}
     // object finder (fcl_blob.v), pixel-clock side: taken over by fcl_blob / read here when two samples agree
     output reg  [34:0] blob_cfg,         // {c[10:0], b[10:0], a[10:0], draw, on}
     input  wire [296:0] blob_res         // {over, valid[7:0], 8 x {y1, x1, y0, x0}}
@@ -387,7 +390,7 @@ module fcl_bridge #(
         fb_we <= 0;
         if (rst) begin
             e <= E_IDLE; op_on <= 0; snd_busy <= 0; adc_cnv <= 1; adc_sck <= 0; adc_din <= 0;
-            led <= 0; aux <= 0; tof_xshut <= 0; out_shutdown <= 0; dot_on <= 0; dot_inside <= 0; dot_x <= 240; dot_y <= 240; hud <= 0; blob_cfg <= 0;
+            led <= 0; aux <= 0; tof_xshut <= 0; out_shutdown <= 0; dot_on <= 0; dot_inside <= 0; dot_x <= 240; dot_y <= 240; hud <= 0; blob_cfg <= 0; rings <= 0;
             for (ci = 0; ci < 6; ci = ci + 1) sv_us[ci] <= 0;
         end else begin
             // ---- frame sender: A5 5A type len prefix data crc
@@ -447,6 +450,10 @@ module fcl_bridge #(
                     8'h29: hud <= {hd[7][4:0], hd[6][2:0], hd[5], hd[4][2:0], hd[3], hd[2][2:0], hd[1], hd[0][2:0]};
                     8'h2A: blob_cfg <= {hd[6][2:0], hd[5], hd[4][2:0], hd[3], hd[2][2:0], hd[1], hd[0][1:0]};
                     8'h2B: begin pre_n <= 0; e <= E_BLOB0; end
+                    8'h2C: begin
+                        if (hd[0][0]) rings[59:30] <= {hd[5], hd[4][1:0], hd[3], hd[2][1:0], hd[1], hd[0][2:1]};
+                        else          rings[29:0]  <= {hd[5], hd[4][1:0], hd[3], hd[2][1:0], hd[1], hd[0][2:1]};
+                    end
                     8'h28: begin fb_type <= 8'h32; stamp(3'd0); pre[4] <= {5'b0, btn_db}; pre[5] <= {3'b0, int_s1}; pre_n <= 6; end
                     default: pre[0] <= 8'hFF;
                 endcase

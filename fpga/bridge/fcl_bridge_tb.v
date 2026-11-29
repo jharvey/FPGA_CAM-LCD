@@ -33,6 +33,7 @@ module fcl_bridge_tb;
     wire [9:0] dot_x, dot_y;
     wire       dot_on, dot_inside;
     wire [40:0] hud;
+    wire [59:0] rings;
     wire [34:0] blob_cfg;
     // the object finder's answer: slots 0, 2 and 7 hold boxes, overflow set (the same as TEST_BLOBS in test_bridge.py)
     wire [296:0] blob_res = {1'b1, 8'b1000_0101, 9'd300, 9'd420, 9'd290, 9'd400, 144'd0,
@@ -43,7 +44,7 @@ module fcl_bridge_tb;
         .adc_cnv(adc_cnv), .adc_sck(adc_sck), .adc_din(adc_din), .adc_sdo(adc_sdo),
         .btn_n(~btn), .int_in(ints), .led(led), .tof_xshut(tof_xshut), .shutdown(shutdown), .servo(servo), .aux(aux),
         .osd_we(osd_we), .osd_addr(osd_addr), .osd_data(osd_data),
-        .dot_x(dot_x), .dot_y(dot_y), .dot_on(dot_on), .dot_inside(dot_inside), .hud(hud),
+        .dot_x(dot_x), .dot_y(dot_y), .dot_on(dot_on), .dot_inside(dot_inside), .hud(hud), .rings(rings),
         .blob_cfg(blob_cfg), .blob_res(blob_res));
 
     // ---------------------------------------------------------------- I2C devices
@@ -137,6 +138,7 @@ module fcl_bridge_tb;
                                           $signed(blob_cfg[23:13]), $signed(blob_cfg[34:24]));
     always @(hud) if (!rst) $display("HUD %0d %0d %0d %0d %0d", hud[2:0], $signed(hud[13:3]), $signed(hud[24:14]), $signed(hud[35:25]), hud[40:36]);
     always @(dot_x or dot_y or dot_on or dot_inside) if (!rst) $display("DOT %0d %0d %0d %0d", dot_x, dot_y, dot_on, dot_inside);
+    always @(rings) if (!rst) $display("RINGS %0d %0d", rings[29:0], rings[59:30]);
 
     // ---------------------------------------------------------------- stimulus
     integer fi, n, val, bk;

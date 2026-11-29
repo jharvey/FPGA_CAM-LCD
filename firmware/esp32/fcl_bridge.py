@@ -12,7 +12,7 @@
 from struct import pack, unpack
 
 PING, I2C, SCHED, ADC, SERVO, OUT, OSD_TEXT, OSD_DOT, INPUTS, OSD_HUD = 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29
-BLOB_CFG, BLOBS = 0x2A, 0x2B
+BLOB_CFG, BLOBS, OSD_RING = 0x2A, 0x2B, 0x2C
 SAMPLE, ADC_DATA, INPUT_DATA = 0x30, 0x31, 0x32
 OUT_LED0, OUT_LED1, OUT_TOF_XSHUT, OUT_SHUTDOWN = 1, 2, 4, 8
 
@@ -177,6 +177,12 @@ class Bridge:
         """object finder (fpga/osd/fcl_blob.v): flags bit 0 find, bit 1 frame them in yellow; objects are looked for
         where a*dx + b*dy + 128*c < 0 (the horizon line's numbers, c moved: fcl_calc.blob_line)"""
         return self.request(BLOB_CFG, pack("<Bhhh", flags & 3, a, b, c)) is not None
+
+    def osd_ring(self, i, x, y, r, on, red):
+        """ring i (0, 1) of the overlay: centre (x, y) in screen pixels, radius r (1..255); green 3 px wide, or red
+        2 px wide; with a black edge"""
+        return self.request(OSD_RING, pack("<BHHB", (i & 1) | (2 if on else 0) | (4 if red else 0), x, y,
+                                           max(1, min(255, r)))) is not None
 
     def blobs(self):
         """-> (slots, overflow): the object finder's 8 places, each (x0, y0, x1, y1) in screen pixels or None;

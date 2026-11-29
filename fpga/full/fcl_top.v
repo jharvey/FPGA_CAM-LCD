@@ -95,6 +95,7 @@ module fcl_top #(
     wire [6:0] osd_data;
     wire [9:0] dot_x, dot_y;
     wire [40:0] hud;
+    wire [59:0] rings;
     wire [34:0] blob_cfg;
     wire [296:0] blob_res;
     wire        blob_box;
@@ -108,7 +109,7 @@ module fcl_top #(
         .btn_n({btn2_n, btn1_n, btn_pwr_n}), .int_in({tof_int, baro_int, mag_drdy, imu_int2, imu_int1}),
         .led(led), .tof_xshut(tof_xshut), .shutdown(shutdown), .servo(servo), .aux(aux),
         .osd_we(osd_we), .osd_addr(osd_addr), .osd_data(osd_data),
-        .dot_x(dot_x), .dot_y(dot_y), .dot_on(dot_on), .dot_inside(dot_inside), .hud(hud),
+        .dot_x(dot_x), .dot_y(dot_y), .dot_on(dot_on), .dot_inside(dot_inside), .hud(hud), .rings(rings),
         .blob_cfg(blob_cfg), .blob_res(blob_res));
 
     // ---- camera design; its key inputs are active low
@@ -144,5 +145,5 @@ module fcl_top #(
         .pix_clk(pix_clk), .de(c_de), .hs(c_hs), .vs(c_vs), .rgb(blob_box ? 18'h3FFC0 : {c_r, c_g, c_b}),
         .de_o(LCD_DE), .hs_o(LCD_HS), .vs_o(LCD_VS), .rgb_o({LCD_R, LCD_G, LCD_B}),
         .wclk(clk_25mhz), .char_we(osd_we), .char_addr(osd_addr), .char_data(osd_data),
-        .dot_x(dot_x), .dot_y(dot_y), .dot_on(dot_on), .dot_inside(dot_inside), .hud(hud));
+        .dot_x(dot_x), .dot_y(dot_y), .dot_on(dot_on), .dot_inside(dot_inside), .hud(hud), .rings(rings));
 endmodule

@@ -145,11 +145,30 @@ def hud_pixel(x, y, rgb, hud, white=255):
     return rgb
 
 
-def overlay_pixel(x, y, rgb, grid, dot, hud=None, white=255):
+RING_GREEN, RING_RED = (40, 255, 80), (255, 40, 40)
+
+
+def ring_bits(x, y, r, on, red):
+    """a ring's 30 bits as fcl_osd.v keeps them: {r, y, x, red, on}"""
+    return (r & 255) << 22 | (y & 1023) << 12 | (x & 1023) << 2 | (2 if red else 0) | (1 if on else 0)
+
+
+def overlay_pixel(x, y, rgb, grid, dot, hud=None, white=255, rings=()):
     """one output pixel, exactly as fcl_osd.v computes it. dot = (x, y, on, inside) in screen pixels (0..479);
-    hud = (flags, a, b, c, tape) or None; white = 255 for 8 bits per colour, 63 for the panel's 6"""
+    hud = (flags, a, b, c, tape) or None; white = 255 for 8 bits per colour, 63 for the panel's 6;
+    rings = up to two (x, y, r, on, red): green 3 px or red 2 px wide from radius r, black edge 1 px each side"""
     if hud is not None and hud[0]:
         rgb = hud_pixel(x, y, rgb, hud, white)
+    for rx, ry, r, on, red in rings:
+        if on:
+            d2 = (x - rx) * (x - rx) + (y - ry) * (y - ry)
+            t = 2 if red else 3
+            if r * r <= d2 < (r + t) * (r + t):
+                rgb = RING_RED if red else RING_GREEN
+                if white != 255:
+                    rgb = (rgb[0] >> 2, rgb[1] >> 2, rgb[2] >> 2)
+            elif (r - 1) * (r - 1) <= d2 < (r + t + 1) * (r + t + 1):
+                rgb = (0, 0, 0)
     col, row = x >> 4, y >> 5
     ch = ord(grid[row][col]) if row < OSD_ROWS and col < OSD_COLS else 32
     if ch < 32 or ch > 127:

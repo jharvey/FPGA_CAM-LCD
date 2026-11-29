@@ -83,6 +83,7 @@ class Hub:
         self.drone_follow = False                # servos 1 and 2 aim at a drone (drone_aim)
         self.follow_id = None                    # the track they aim at
         self._aimed = False
+        self.rings = [(0, 0, 0, 0, 0), (0, 0, 0, 0, 1)]   # the overlay's rings as last sent (fcl_calc.drone_rings)
         self._track_key = None
         self.drone_noise = 0                     # fcl_calc.drone_noise of the last picture
         self.drone_thr = fcl_calc.DRONE_THRESHOLD  # the edge threshold now (the DRONES page sets it)
@@ -474,6 +475,11 @@ class Hub:
             self.tracker.reset()
             self.follow_id = None
             self._release()
+        rings = fcl_calc.drone_rings(self.drones, self.now_ms) if self.apps.ranging() else [(0, 0, 0, 0, 0), (0, 0, 0, 0, 1)]
+        for i in (0, 1):                                            # green: nearest drone, red: the next
+            if rings[i] != self.rings[i] and (rings[i][3] or self.rings[i][3]):
+                br.osd_ring(i, *rings[i])
+            self.rings[i] = rings[i]
         aim = None
         if self.drone_follow and self.follow_id is not None and self.apps.ranging():
             aim = self.tracker.aim(self.follow_id, self.now_ms)

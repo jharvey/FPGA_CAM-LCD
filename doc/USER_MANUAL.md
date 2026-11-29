@@ -126,6 +126,9 @@ The distance is averaged over the last 2 seconds, so it is steadier than one pic
 nearer or going away gets its speed under the distance: `IN 33` is 33 ft a second toward you (`OUT` away; metres a
 second after B2). A hovering drone shows no speed. A drone hidden for more than 0.6 s starts again as a new one.
 
+Rings: the nearest drone gets a green ring, the next one a smaller red ring. The ring of the drone coming
+nearer fastest blinks (twice a second), whichever of the two it is.
+
 Drone follow (menu `Drone follow`, or `drone follow on` over USB): on the DRONES page servo 2 turns to the nearest
 drone's bearing and servo 1 to its elevation, the same way `pan` and the level servo aim the mount. The drone they
 follow has a `*` before its distance and row 12 shows `FOLLOW <its number>`. When it is lost the servos stay until a

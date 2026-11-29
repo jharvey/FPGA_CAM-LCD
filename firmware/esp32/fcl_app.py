@@ -288,7 +288,8 @@ class Drones(App):
     The boxes are followed from picture to picture (fcl_calc.DroneTracker): only a box seen in 3 pictures in a row
     is shown, its distance is averaged over the last 2 s, and a drone coming nearer or going away gets its speed
     ('IN 12', feet or metres a second) under the distance.  B2 switches feet / metres.  With drone follow on (menu,
-    or USB `drone follow on`) the servos aim at the nearest drone, marked '*', as long as it is tracked.  Leaving the page puts threshold and view back.
+    or USB `drone follow on`) the servos aim at the nearest drone, marked '*', as long as it is tracked.  The
+    nearest drone gets a green ring, the next a red one; the ring of the one coming nearer fastest blinks.  Leaving the page puts threshold and view back.
 
     The threshold follows the light (doc/DRONE_RANGE.md): 8 sizes drones best in daylight (lower sees further but
     sizes worse), but in dim light sensor noise passes it as specks.  The page starts at 8 (STEPS steps down from

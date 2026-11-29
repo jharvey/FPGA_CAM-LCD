@@ -14,6 +14,8 @@ module fcl_osd_tb;
     reg  [9:0]  dot_x, dot_y;
     reg         dot_on, dot_inside;
     reg  [40:0] hud = 0;
+    reg  [59:0] rings = 0;
+    integer     r0i, r1i;
     integer     hfi, hai, hbi, hci, hti;
     reg  [6:0]  text [0:449];
     integer f, i, n, dxi, dyi, oni, insi;
@@ -21,7 +23,7 @@ module fcl_osd_tb;
     fcl_osd #(.BITS(8), .FONT_FILE("font16x32.hex")) dut (
         .clk(clk), .x(x), .y(y), .de(de), .rgb_in(24'h586478), .rgb_out(rgb_out), .de_out(de_out),
         .wclk(clk), .char_we(we), .char_addr(wa), .char_data(wd),
-        .dot_x(dot_x), .dot_y(dot_y), .dot_on(dot_on), .dot_inside(dot_inside), .hud(hud));
+        .dot_x(dot_x), .dot_y(dot_y), .dot_on(dot_on), .dot_inside(dot_inside), .hud(hud), .rings(rings));
 
     always @(posedge clk) if (de_out) begin
         $fwrite(f, "%0d %0d %0d\n", rgb_out[23:16], rgb_out[15:8], rgb_out[7:0]);
@@ -41,6 +43,9 @@ module fcl_osd_tb;
         if (!$value$plusargs("hc=%d", hci)) hci = 0;
         if (!$value$plusargs("ht=%d", hti)) hti = 0;
         hud = {hti[4:0], hci[10:0], hbi[10:0], hai[10:0], hfi[2:0]};
+        if (!$value$plusargs("r0=%d", r0i)) r0i = 0;        // a ring's 30 bits as a number
+        if (!$value$plusargs("r1=%d", r1i)) r1i = 0;
+        rings = {r1i[29:0], r0i[29:0]};
         n = 0;
         f = $fopen("tb_frame.ppm", "w");
         $fwrite(f, "P3\n480 480\n255\n");

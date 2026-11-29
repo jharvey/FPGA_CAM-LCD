@@ -326,10 +326,29 @@ r4.go(0.5)
 sv6 = r4.sim.state["servo"]
 check(sv6[1] == 0 and abs(sv6[0] - 1480) <= 15 and r4.row(12).startswith("DRONES"),
       "drone follow off: servo 2 off, servo 1 back to level hold (%d us)" % sv6[0])
+# rings: green around the nearest drone, red around the next (the 4 px one gets none); the one coming nearer
+# fastest blinks
+m4.blobs = [(330, 100, 333, 101), (200, 150, 215, 155), (100, 200, 108, 203)] + [None] * 5
+r4.go(1.0)
+g, rd = m4.rings
+check(g[3] and not g[4] and g[:2] == (208, 153) and g[2] >= 20 and rd[3] and rd[4] and rd[:2] == (104, 202) and rd[2] < g[2],
+      "rings: green %s around the nearest drone, red %s around the next, the far one none" % (g, rd))
+ons_g, ons_r = [], []
+for i in range(40):                                             # the red one comes nearer: 9 -> 14 px in 4 s (still smaller than the green one)
+    w = 9 + i // 7
+    m4.blobs = [(330, 100, 333, 101), (200, 150, 215, 155), (104 - w // 2, 200, 104 - w // 2 + w - 1, 203)] + [None] * 5
+    r4.go(0.1)
+    if i >= 20:
+        ons_g.append(m4.rings[0][3])
+        ons_r.append(m4.rings[1][3])
+check(all(ons_g) and 0 < sum(ons_r) < len(ons_r),
+      "rings: the drone coming nearer blinks (red on in %d of %d samples), the hovering one does not (%d of %d)"
+      % (sum(ons_r), len(ons_r), sum(ons_g), len(ons_g)))
 r4.cmd("mode 0")
 r4.go(3.0)
-check(not m4.edges and m4.threshold == 0 and m4.blob_cfg[0] == 0 and "M" not in r4.sim.state["osd"][5],
-      "leaving the DRONES page: threshold and camera view back, object finder off, distances gone")
+check(not m4.edges and m4.threshold == 0 and m4.blob_cfg[0] == 0 and "M" not in r4.sim.state["osd"][5]
+      and not m4.rings[0][3] and not m4.rings[1][3],
+      "leaving the DRONES page: threshold and camera view back, object finder off, distances and rings gone")
 
 # ---- the example of a page of your own (fcl_user_example.py), loaded as fcl_user.py would be on the unit
 r3 = Rig(user="fcl_user_example")

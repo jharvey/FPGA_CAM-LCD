@@ -182,6 +182,11 @@ expected. Only tracks seen in 3 pictures are shown; one unseen for 0.6 s ends. T
 through the last 2 s of distances, its slope the closing speed, given when at least 1 m/s and 3 times its standard
 error. The `$D` line carries the track number and speed. `firmware/sim/test_track.py` tests it.
 
+The overlay (`fpga/osd/fcl_osd.v`) has two rings, set by bridge command 0x2C (ring, on, red, x, y, radius): green
+3 px or red 2 px wide with a black edge, drawn over the graphics and under the text; `fcl_osd.py` has the same
+pixels and `fpga/osd/test_osd.py` compares them. `fcl_calc.drone_rings` puts the green one on the nearest tracked
+drone and the red one on the next; the hub switches the fastest approaching drone's ring on and off every 250 ms.
+
 `python fpga/full/drone_study.py` simulates a realistic camera (lens, blur, noise, haze, drone colour) through the
 same models and gives the reach in `doc/DRONE_RANGE.md`.
 

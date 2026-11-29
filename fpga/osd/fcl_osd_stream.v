@@ -26,7 +26,8 @@ module fcl_osd_stream #(
     input  wire [9:0]        dot_y,
     input  wire              dot_on,
     input  wire              dot_inside,
-    input  wire [40:0]       hud
+    input  wire [40:0]       hud,
+    input  wire [59:0]       rings
 );
     reg [9:0] xc = 0, yc = 0;
     reg       de_d = 0;
@@ -37,9 +38,9 @@ module fcl_osd_stream #(
         else if (de_d && !de) yc <= yc + 10'd1;          // a line has ended
     end
 
-    reg [62:0] s1 = 0, s2 = 0, dot = {41'd0, 1'b0, 1'b0, 10'd240, 10'd240};
+    reg [122:0] s1 = 0, s2 = 0, dot = {60'd0, 41'd0, 1'b0, 1'b0, 10'd240, 10'd240};
     always @(posedge pix_clk) begin
-        s1 <= {hud, dot_inside, dot_on, dot_y, dot_x};
+        s1 <= {rings, hud, dot_inside, dot_on, dot_y, dot_x};
         s2 <= s1;
         if (!vs && s1 == s2) dot <= s2;
     end
@@ -55,5 +56,6 @@ module fcl_osd_stream #(
     fcl_osd #(.BITS(BITS), .FONT_FILE(FONT_FILE)) osd (
         .clk(pix_clk), .x(xc), .y(yc), .de(de), .rgb_in(rgb), .rgb_out(rgb_o), .de_out(de_o),
         .wclk(wclk), .char_we(char_we), .char_addr(char_addr), .char_data(char_data),
-        .dot_x(dot[9:0]), .dot_y(dot[19:10]), .dot_on(dot[20]), .dot_inside(dot[21]), .hud(dot[62:22]));
+        .dot_x(dot[9:0]), .dot_y(dot[19:10]), .dot_on(dot[20]), .dot_inside(dot[21]), .hud(dot[62:22]),
+        .rings(dot[122:63]));
 endmodule
