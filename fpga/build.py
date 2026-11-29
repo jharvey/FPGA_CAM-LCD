@@ -215,7 +215,8 @@ def main():
             sys.exit('Cannot find %s (set OSS_CAD_SUITE to an oss-cad-suite folder)' % tool)
     run(['yosys', '-q', '-l', 'yosys.log', '-p', 'read_verilog main.v; synth_ecp5 -top main -json main.json'], a.out, env)
     run(['nextpnr-ecp5', '--85k', '--package', 'CABGA381', '--json', 'main.json', '--lpf', 'main.lpf',
-         '--textcfg', 'main.config', '--seed', str(a.seed), '--timing-allow-fail', '-q', '-l', 'nextpnr.log'], a.out, env)
+         '--textcfg', 'main.config', '--seed', str(a.seed), '--timing-allow-fail', '-q', '-l', 'nextpnr.log',
+         '--placer-heap-timingweight', '30', '--tmg-ripup'], a.out, env)     # as fpga/full/build_full.py: the memory clock
     run(['ecppack', '--compress', 'main.config', 'main.bit'], a.out, env)
     last = {}
     for line in open(os.path.join(a.out, 'nextpnr.log'), encoding='utf-8', errors='replace'):
