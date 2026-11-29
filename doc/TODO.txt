@@ -228,3 +228,14 @@ pinout for esp32s3-jtag (arduino sketch)
 #define PIN_TDI  1
 #define PIN_TDO  6
 #define PIN_SRST 41
+
+# Future features (firmware / FPGA)
+
+    [ ] Drone detection on a switch, to save battery: a button, toggle switch or
+        menu item turns drone tracking on and off. Off: the FPGA's object finder
+        (fcl_blob.v) is idle (no delay-line memory traffic, clock-gated if
+        possible) and the ESP32 stops reading boxes, tracking and driving the
+        follow servos. On: when there is power to spare, or it is needed.
+        Today the finder runs only while the DRONES page is shown; this would
+        make it a deliberate power choice, possibly shown with the battery level.
+        Measure the real current difference on the first board.
