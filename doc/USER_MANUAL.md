@@ -120,6 +120,12 @@ the FPGA frames each small object above the horizon in yellow and the unit write
 The page sets the edge threshold itself: 8, which sizes drones best in daylight, one step higher at a time while
 the sky shows noise specks (in dim light), and back to 8 when it is clean.
 
+Each drone is followed from picture to picture, also while you turn the unit. A box that shows for only one or two
+pictures (a speck, a bird crossing, the edge of a cloud) gets no distance; a drone does after 3 pictures (0.15 s).
+The distance is averaged over the last 2 seconds, so it is steadier than one picture's. A drone that is coming
+nearer or going away gets its speed under the distance: `IN 33` is 33 ft a second toward you (`OUT` away; metres a
+second after B2). A hovering drone shows no speed. A drone hidden for more than 0.6 s starts again as a new one.
+
 How far it reaches, for a dark 2 ft drone with the stock lens (doc/DRONE_RANGE.md, a realistic camera simulated):
 distances right to 15 % out to about 200 ft on a clear day, 320 ft under an overcast sky, 100 ft at dusk; the
 drone is still seen about twice as far. A longer lens reaches further (6 mm: about 320-400 ft in daylight).

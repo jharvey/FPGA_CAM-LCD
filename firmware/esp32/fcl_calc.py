@@ -161,14 +161,152 @@ def drone_label(metres, far, feet=True):
     return (">" if far else "") + str(v) + ("FT" if feet else "M")
 
 
+def drone_speed_label(rate, feet=True):
+    """closing speed (metres a second, + = coming nearer) -> 'IN 12', 'OUT 5' (feet or metres a second)"""
+    v = int(round(abs(rate) / (0.3048 if feet else 1.0)))
+    return ("IN %d" if rate > 0 else "OUT %d") % v
+
+
 def drone_marks(ranges, feet=True):
-    """-> [(row, col, text)]: each distance in the text cells just under its box (above it at the bottom)"""
+    """-> [(row, col, text)]: each distance in the text cells just under its box (above it at the bottom); a tracked
+    drone whose distance changes measurably gets its speed toward or away from the unit in the row below that"""
     out = []
-    for x0, y0, x1, y1, m, far in ranges:
+    for d in ranges:
+        x0, y0, x1, y1, m, far = d[:6]
         t = drone_label(m, far, feet)
         row = (y1 + 2) // 32 + 1
+        down = 1
         if row >= OSD_ROWS:
-            row = max(0, (y0 - 2) // 32 - 1)
+            row, down = max(0, (y0 - 2) // 32 - 1), -1
         col = max(0, min(OSD_COLS - len(t), (x0 + x1) // 32 - len(t) // 2))
         out.append((row, col, t))
+        if len(d) > 7 and d[7] is not None and 0 <= row + down < OSD_ROWS:
+            s = drone_speed_label(d[7], feet)
+            out.append((row + down, max(0, min(OSD_COLS - len(s), (x0 + x1) // 32 - len(s) // 2)), s))
     return out
+
+
+def box_direction(cx, cy, heading, pitch, roll, hfov=CAM_HFOV_DEG):
+    """screen pixel (0..479, y down) -> (bearing, elevation) in degrees: where that pixel looks in the world, with the
+    unit's heading, pitch and roll (the same camera as hud_values: lens up moves the horizon down, right side down
+    raises its right end)"""
+    f = LCD_HALF_PX * 2 / math.radians(hfov)
+    x, y, z = (cx - 240) / f, (240 - cy) / f, 1.0
+    h, p, r = math.radians(heading), math.radians(pitch), math.radians(roll)
+    x, y = math.cos(r) * x + math.sin(r) * y, -math.sin(r) * x + math.cos(r) * y
+    y, z = math.cos(p) * y + math.sin(p) * z, -math.sin(p) * y + math.cos(p) * z
+    x, z = math.cos(h) * x + math.sin(h) * z, -math.sin(h) * x + math.cos(h) * z
+    return math.degrees(math.atan2(x, z)) % 360.0, math.degrees(math.atan2(y, math.sqrt(x * x + z * z)))
+
+
+class DroneTrack:
+    def __init__(self, n, b, e, t):
+        self.id, self.b, self.e, self.vb, self.ve = n, b, e, 0.0, 0.0
+        self.t0 = self.t = t
+        self.hits = 1
+        self.samples = []               # (t ms, metres, far)
+        self.box = None
+        self.metres, self.far, self.rate = 0.0, True, None
+
+
+class DroneTracker:
+    """follows the drones from picture to picture (doc/DRONE_RANGE.md, tracking).  Each box is turned into a direction
+    in the world (box_direction), so that turning the unit does not break a track, and paired with the nearest track
+    where that track is expected (its last direction moved on by its angular speed).  A box seen in fewer than
+    CONFIRM pictures in a row is not shown: a speck of noise, a bird crossing or a cloud's edge for one picture is
+    left out.  A track not seen for LOST_MS ends.  The distance is a straight line fitted through the last WINDOW_MS
+    of widths, which averages the +-1 px of one picture away; its slope is the closing speed, given only where it
+    is at least MIN_RATE and three times its own uncertainty."""
+    GATE_DEG = 2.0                      # how far from where it is expected a track's box may be (plus the box's size)
+    CONFIRM = 3
+    LOST_MS = 600
+    WINDOW_MS = 2000
+    MIN_RATE_MS = 700                   # the speed needs widths over this long
+    MIN_RATE = 1.0                      # and is given from this many metres a second
+
+    def __init__(self):
+        self.tracks = []
+        self.next_id = 1
+
+    def reset(self):
+        self.tracks = []
+
+    def update(self, ranges, heading, pitch, roll, t_ms, hfov=CAM_HFOV_DEG):
+        """ranges: drone_ranges of a new picture.  -> [(x0, y0, x1, y1, metres, far, id, rate)] for the confirmed tracks
+        seen in it; rate in metres a second, + = coming nearer, None when not known"""
+        deg_px = hfov / (LCD_HALF_PX * 2)
+        dets = []
+        for d in ranges:
+            x0, y0, x1, y1, m, far = d[:6]
+            b, e = box_direction((x0 + x1) / 2.0, (y0 + y1) / 2.0, heading, pitch, roll, hfov)
+            dets.append((b, e, d, max(x1 - x0, y1 - y0) * deg_px / 2))
+        pairs = []
+        for i, tr in enumerate(self.tracks):
+            dt = (t_ms - tr.t) / 1000.0
+            pb, pe = tr.b + tr.vb * dt, tr.e + tr.ve * dt
+            ce = math.cos(math.radians(pe))
+            for j, (b, e, d, half) in enumerate(dets):
+                db = ((b - pb + 180.0) % 360.0 - 180.0) * ce
+                dist = math.sqrt(db * db + (e - pe) * (e - pe))
+                if dist <= self.GATE_DEG + half:
+                    pairs.append((dist, i, j))
+        pairs.sort()
+        used_t, used_d = set(), set()
+        for dist, i, j in pairs:
+            if i in used_t or j in used_d:
+                continue
+            used_t.add(i)
+            used_d.add(j)
+            tr = self.tracks[i]
+            b, e, d, half = dets[j]
+            dt = (t_ms - tr.t) / 1000.0
+            if dt > 0:
+                vb = ((b - tr.b + 180.0) % 360.0 - 180.0) / dt
+                ve = (e - tr.e) / dt
+                k = 0.5 if tr.hits > 1 else 1.0
+                tr.vb, tr.ve = tr.vb + k * (vb - tr.vb), tr.ve + k * (ve - tr.ve)
+            tr.b, tr.e, tr.t = b, e, t_ms
+            tr.hits += 1
+            self._measure(tr, d, t_ms)
+        for j, (b, e, d, half) in enumerate(dets):
+            if j not in used_d:
+                tr = DroneTrack(self.next_id, b, e, t_ms)
+                self.next_id += 1
+                self._measure(tr, d, t_ms)
+                self.tracks.append(tr)
+        self.tracks = [tr for tr in self.tracks if t_ms - tr.t <= self.LOST_MS]
+        out = []
+        for tr in self.tracks:
+            if tr.t == t_ms and tr.hits >= self.CONFIRM:
+                x0, y0, x1, y1 = tr.box
+                out.append((x0, y0, x1, y1, tr.metres, tr.far, tr.id, tr.rate))
+        return out
+
+    def _measure(self, tr, d, t_ms):
+        x0, y0, x1, y1, m, far = d[:6]
+        tr.box = (x0, y0, x1, y1)
+        tr.samples.append((t_ms, m, far))
+        tr.samples = [s for s in tr.samples if t_ms - s[0] <= self.WINDOW_MS]
+        sized = [s for s in tr.samples if not s[2]]
+        tr.far = 2 * len(sized) < len(tr.samples)
+        tr.rate = None
+        if tr.far:                                                          # a lower bound: the latest one
+            tr.metres = m if far else max(s[1] for s in tr.samples if s[2])
+            return
+        if len(sized) < 3:
+            tr.metres = sum(s[1] for s in sized) / len(sized)
+            return
+        n = len(sized)
+        tm = sum(s[0] for s in sized) / n
+        mm = sum(s[1] for s in sized) / n
+        stt = sum((s[0] - tm) ** 2 for s in sized)
+        if stt <= 0:
+            tr.metres = mm
+            return
+        slope = sum((s[0] - tm) * (s[1] - mm) for s in sized) / stt          # metres per ms
+        tr.metres = mm + slope * (t_ms - tm)
+        if n >= 4 and sized[-1][0] - sized[0][0] >= self.MIN_RATE_MS:
+            res = sum((s[1] - mm - slope * (s[0] - tm)) ** 2 for s in sized) / (n - 2)
+            se = math.sqrt(res / stt)
+            if abs(slope) > max(3 * se, self.MIN_RATE / 1000.0):
+                tr.rate = -slope * 1000.0

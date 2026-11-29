@@ -285,7 +285,9 @@ class Drones(App):
     against the sky give edges; the FPGA frames every small group of edge pixels above the horizon
     (fpga/osd/fcl_blob.v) and the hub reads the boxes 20 times a second.  A box's width gives the distance to a
     drone of the set width (USB command `drone <metres>`, 0.61 m = 2 ft): the distance is written under each box.
-    B2 switches feet / metres.  Leaving the page puts threshold and view back.
+    The boxes are followed from picture to picture (fcl_calc.DroneTracker): only a box seen in 3 pictures in a row
+    is shown, its distance is averaged over the last 2 s, and a drone coming nearer or going away gets its speed
+    ('IN 12', feet or metres a second) under the distance.  B2 switches feet / metres.  Leaving the page puts threshold and view back.
 
     The threshold follows the light (doc/DRONE_RANGE.md): 8 sizes drones best in daylight (lower sees further but
     sizes worse), but in dim light sensor noise passes it as specks.  The page starts at 8 (STEPS steps down from
@@ -351,7 +353,8 @@ class Drones(App):
         ds = unit.hub.drones
         put(12, "%s  %d SEEN" % (self.name, len(ds)))
         put(13, "%.2fM  EDGE %d  B2 = %s" % (unit.hub.drone_m, self.threshold(), "M" if self.feet else "FT"))
-        line = "$D,%d" % len(ds) + "".join(",%d,%d,%d,%d,%.1f,%d" % (x0, y0, x1, y1, m, far) for x0, y0, x1, y1, m, far in ds)
+        line = "$D,%d" % len(ds) + "".join(",%d,%d,%d,%d,%.1f,%d,%d,%s" % (x0, y0, x1, y1, m, far, n, "" if v is None else "%.1f" % v)
+                                           for x0, y0, x1, y1, m, far, n, v in ds)
         now = unit.time_ms()
         if line != self._line and now - self._line_t >= 200:
             self._line, self._line_t = line, now

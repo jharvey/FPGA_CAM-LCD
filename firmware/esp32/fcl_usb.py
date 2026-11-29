@@ -15,8 +15,9 @@
 #   $H,<flags>,<a>,<b>,<c>,<tape>   LCD graphics as the FPGA draws them: flags 1 reticle, 2 horizon, 4 compass
 #                          tape; the horizon is the line a*dx + b*dy + 128*c = 0 in pixels from the centre
 #   $P,<n>,<heading>,<pitch>,<distance m>,<x east m>,<y north m>,<z up m>     a point of the Survey page
-#   $D,<n>[,<x0>,<y0>,<x1>,<y1>,<metres>,<far>]...   drones the DRONES page sees: box in screen pixels, distance,
-#                          far = 1 when the box is too small to measure (the distance is then a lower bound)
+#   $D,<n>[,<x0>,<y0>,<x1>,<y1>,<metres>,<far>,<id>,<speed>]...   drones the DRONES page sees: box in screen pixels,
+#                          distance, far = 1 when the box is too small to measure (the distance is then a lower bound),
+#                          the track's number, speed toward the unit in m/s (+ = coming nearer; empty when not known)
 #   $C,<name>=<value>,...  calibration values (fcl_cfg.py)
 #   $R,ok|err,<text>       reply to a command
 #   $I,<text>              information (help text, scan results, version)

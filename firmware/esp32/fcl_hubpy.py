@@ -78,7 +78,9 @@ class Hub:
         self._vk, self._vk_on, self._vk_t = [], 0, 0     # video keys: waiting, held now, time of the last change
         self.pan_target, self.pan_us = None, -1
         self.drone_m = fcl_calc.DRONE_M          # drone ranging (page DRONES): the width looked for, metres
-        self.drones = []                         # fcl_calc.drone_ranges of the last picture
+        self.drones = []                         # the drones tracked and seen in the last picture (fcl_calc.DroneTracker)
+        self.tracker = fcl_calc.DroneTracker()
+        self._track_key = None
         self.drone_noise = 0                     # fcl_calc.drone_noise of the last picture
         self.drone_thr = fcl_calc.DRONE_THRESHOLD  # the edge threshold now (the DRONES page sets it)
         self._blob_cfg = (0, 0, 0, 0)
@@ -431,12 +433,17 @@ class Hub:
                 br.blob_cfg(*bc)
             r = br.blobs()
             if r is not None:
-                self.drones = fcl_calc.drone_ranges(r[0], rl, cfg["hfov"], self.drone_m, self.drone_thr)
+                rs = fcl_calc.drone_ranges(r[0], rl, cfg["hfov"], self.drone_m, self.drone_thr)
+                if (self.drone_m, self.drone_thr) != self._track_key:   # widths read another way: start again
+                    self._track_key = (self.drone_m, self.drone_thr)
+                    self.tracker.reset()
+                self.drones = self.tracker.update(rs, hd, pt, rl, self.now_ms, cfg["hfov"])
                 self.drone_noise = fcl_calc.drone_noise(r[0], r[1])
         elif self._blob_cfg[0]:
             self._blob_cfg = (0, 0, 0, 0)
             br.blob_cfg(0, 0, 0, 0)
             self.drones, self.drone_noise = [], 0
+            self.tracker.reset()
         if self.follow_on:                                          # servo 1 holds the camera level
             us = int(min(2000, max(1000, 1500 + cfg["tilt_us"] * pt)))
             if us != self.servo_us:

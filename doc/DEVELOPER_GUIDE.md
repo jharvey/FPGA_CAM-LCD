@@ -175,6 +175,13 @@ where `drone_pad` takes off the blur the threshold lets in. Under 3 pixels it is
 wider than 5 degrees are left out. The DRONES page (5) writes the distances under the boxes and sets the edge
 threshold from the noise it sees (`fcl_calc.drone_noise`).
 
+`fcl_calc.DroneTracker` follows the boxes from picture to picture. Each box centre becomes a direction in the world
+(`box_direction`, the inverse of the camera with the unit's heading, pitch and roll), so turning the unit does not
+break a track; a box is paired with the nearest track within 2 degrees (plus its size) of where that track is
+expected. Only tracks seen in 3 pictures are shown; one unseen for 0.6 s ends. The distance is a line fitted
+through the last 2 s of distances, its slope the closing speed, given when at least 1 m/s and 3 times its standard
+error. The `$D` line carries the track number and speed. `firmware/sim/test_track.py` tests it.
+
 `python fpga/full/drone_study.py` simulates a realistic camera (lens, blur, noise, haze, drone colour) through the
 same models and gives the reach in `doc/DRONE_RANGE.md`.
 
@@ -278,6 +285,7 @@ a diff of `x/main.v` against `fpga/prebuilt/camera/main.v` shows it as Verilog.
 
 | Test | Covers | Run |
 |---|---|---|
+| `test_track.py` | drone tracking: false boxes left out, track numbers kept while turning, distance averaged, closing speed | `python firmware/sim/test_track.py` |
 | `test_app.py` | pages, the tools incl. Survey, the menu, graphics, `$L` / `$H` / `$P` lines, logging, calibration values, pan hold, the example page | `python firmware/sim/test_app.py` |
 | `test_web.py` | the phone page over real sockets: page, state, commands, refusals, the PIN and its lock, files up (CRC, broken, refused names, 300 kB) and down, a silent client | `python firmware/sim/test_web.py` |
 | `test_tools.py` | `fcl.py`, `fcl_survey.py`, `fcl_update.py` against the simulator | `python firmware/sim/test_tools.py` |

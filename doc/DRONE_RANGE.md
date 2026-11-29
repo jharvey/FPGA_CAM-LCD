@@ -51,6 +51,14 @@ Beyond that the drone is still seen (as `>...FT`, or with a larger error) for ab
    after a second of 3 or more specks, and back down to 8 after clean sky (`fcl_app.Drones`).
 5. **Lower than 8 does not help.** At 4 the drone is seen further but sized worse, so 8 is the page's lowest.
 
+## Tracking
+
+The page follows each drone from picture to picture (`fcl_calc.DroneTracker`, tested by
+`firmware/sim/test_track.py`). With the +-1 px a width varies from picture to picture, averaging over 2 s brings
+the distance of a drone at 150 ft from +-10 % per picture to about +-4 %. A drone coming nearer at 10 m/s reads
+9-11 m/s after 1.5 s. A box seen in fewer than 3 pictures in a row (noise, a bird crossing) is not shown; a false
+box that stays put, such as the end of the runway's edge in the whole-FPGA video, is still shown.
+
 ## Not modelled
 
 The drone turned (a quadcopter seen corner-on is wider), motion blur and the rolling shutter, auto exposure,
