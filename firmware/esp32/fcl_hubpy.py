@@ -80,6 +80,9 @@ class Hub:
         self.drone_m = fcl_calc.DRONE_M          # drone ranging (page DRONES): the width looked for, metres
         self.drones = []                         # the drones tracked and seen in the last picture (fcl_calc.DroneTracker)
         self.tracker = fcl_calc.DroneTracker()
+        self.drone_follow = False                # servos 1 and 2 aim at a drone (drone_aim)
+        self.follow_id = None                    # the track they aim at
+        self._aimed = False
         self._track_key = None
         self.drone_noise = 0                     # fcl_calc.drone_noise of the last picture
         self.drone_thr = fcl_calc.DRONE_THRESHOLD  # the edge threshold now (the DRONES page sets it)
@@ -129,6 +132,8 @@ class Hub:
 
     # ---- commands (the interface fcl_usb.Bridge expects)
     def servo(self, ch, us):
+        if ch in (0, 1) and self.drone_follow:
+            self.drone_follow, self.follow_id, self._aimed = False, None, False
         if ch == 0:
             self.follow_on = False
             self.servo_us = us
@@ -154,6 +159,26 @@ class Hub:
     def threshold(self, step):
         """edge threshold one step up (+1) or down (-1)"""
         self._vk.append(OUT_KEY_INC if step > 0 else OUT_KEY_DEC)
+
+    def drone_aim(self, on):
+        """on the DRONES page, servo 2 turns to the nearest tracked drone's bearing and servo 1 to its elevation (as
+        pan and level hold: the mount on the servos points there); when the drone is lost they stay until it or
+        another one is seen"""
+        self.drone_follow = bool(on)
+        self.follow_id = None
+        if not on:
+            self._release()
+
+    def _release(self):
+        if self._aimed:
+            self._aimed = False
+            self.servo_us = -1                      # level and pan hold write again
+            if not self.follow_on:
+                self.servo_us = 0
+                self.br.servo(0, 0)
+            if self.pan_target is None:
+                self.pan_us = 0
+                self.br.servo(1, 0)
 
     def pan(self, heading):
         """servo 2 holds this compass heading (degrees); None = stop"""
@@ -439,17 +464,38 @@ class Hub:
                     self.tracker.reset()
                 self.drones = self.tracker.update(rs, hd, pt, rl, self.now_ms, cfg["hfov"])
                 self.drone_noise = fcl_calc.drone_noise(r[0], r[1])
+                if self.drone_follow and (self.follow_id is None or self.tracker.aim(self.follow_id, self.now_ms) is None):
+                    near = [d for d in self.drones if not d[5]] or self.drones      # the nearest one that can be sized
+                    self.follow_id = min(near, key=lambda d: d[4])[6] if near else None
         elif self._blob_cfg[0]:
             self._blob_cfg = (0, 0, 0, 0)
             br.blob_cfg(0, 0, 0, 0)
             self.drones, self.drone_noise = [], 0
             self.tracker.reset()
-        if self.follow_on:                                          # servo 1 holds the camera level
+            self.follow_id = None
+            self._release()
+        aim = None
+        if self.drone_follow and self.follow_id is not None and self.apps.ranging():
+            aim = self.tracker.aim(self.follow_id, self.now_ms)
+        if aim is not None:                                         # servos 2 and 1 aim at the drone
+            b, e = aim
+            us = int(min(2000, max(1000, 1500 + cfg["tilt_us"] * (pt - e))))
+            if us != self.servo_us:
+                self.servo_us = us
+                br.servo(0, us)
+            us = int(min(2000, max(1000, 1500 + cfg["pan_us"] * ((b - hd + 180.0) % 360.0 - 180.0))))
+            if us != self.pan_us:
+                self.pan_us = us
+                br.servo(1, us)
+            self._aimed = True
+        elif self.drone_follow and self._aimed:
+            pass                                                    # the drone is lost: the servos stay
+        elif self.follow_on:                                        # servo 1 holds the camera level
             us = int(min(2000, max(1000, 1500 + cfg["tilt_us"] * pt)))
             if us != self.servo_us:
                 self.servo_us = us
                 br.servo(0, us)
-        if self.pan_target is not None:                             # servo 2 holds a compass heading
+        if aim is None and not (self.drone_follow and self._aimed) and self.pan_target is not None:   # servo 2 holds a heading
             e = (self.pan_target - hd + 180.0) % 360.0 - 180.0
             us = int(min(2000, max(1000, 1500 + cfg["pan_us"] * e)))
             if us != self.pan_us:

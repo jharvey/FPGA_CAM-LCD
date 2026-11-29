@@ -287,7 +287,8 @@ class Drones(App):
     drone of the set width (USB command `drone <metres>`, 0.61 m = 2 ft): the distance is written under each box.
     The boxes are followed from picture to picture (fcl_calc.DroneTracker): only a box seen in 3 pictures in a row
     is shown, its distance is averaged over the last 2 s, and a drone coming nearer or going away gets its speed
-    ('IN 12', feet or metres a second) under the distance.  B2 switches feet / metres.  Leaving the page puts threshold and view back.
+    ('IN 12', feet or metres a second) under the distance.  B2 switches feet / metres.  With drone follow on (menu,
+    or USB `drone follow on`) the servos aim at the nearest drone, marked '*', as long as it is tracked.  Leaving the page puts threshold and view back.
 
     The threshold follows the light (doc/DRONE_RANGE.md): 8 sizes drones best in daylight (lower sees further but
     sizes worse), but in dim light sensor noise passes it as specks.  The page starts at 8 (STEPS steps down from
@@ -351,7 +352,11 @@ class Drones(App):
     def draw(self, unit, put):
         self._adapt(unit)
         ds = unit.hub.drones
-        put(12, "%s  %d SEEN" % (self.name, len(ds)))
+        if unit.hub.drone_follow:
+            n = unit.hub.follow_id
+            put(12, "FOLLOW %s  %d SEEN" % ("--" if n is None else n, len(ds)))
+        else:
+            put(12, "%s  %d SEEN" % (self.name, len(ds)))
         put(13, "%.2fM  EDGE %d  B2 = %s" % (unit.hub.drone_m, self.threshold(), "M" if self.feet else "FT"))
         line = "$D,%d" % len(ds) + "".join(",%d,%d,%d,%d,%.1f,%d,%d,%s" % (x0, y0, x1, y1, m, far, n, "" if v is None else "%.1f" % v)
                                            for x0, y0, x1, y1, m, far, n, v in ds)
@@ -361,7 +366,7 @@ class Drones(App):
             unit.line(line)
 
     def marks(self, unit):
-        return fcl_calc.drone_marks(unit.hub.drones, self.feet)
+        return fcl_calc.drone_marks(unit.hub.drones, self.feet, unit.hub.follow_id if unit.hub.drone_follow else None)
 
 
 class Apps:
@@ -394,6 +399,8 @@ class Apps:
             (lambda: "Graphics: " + {0: "page", 1: "reticle", 7: "all"}.get(hub.hud_mask, "custom"),
              lambda: hub.graphics({0: 1, 1: 7}.get(hub.hud_mask, 0))),
             (lambda: "Clear points: %d" % len(self.survey.pts), self.survey.clear),
+            (lambda: "Drone follow: " + ("on" if getattr(hub, "drone_follow", False) else "off"),
+             lambda: hub.drone_aim(not hub.drone_follow) if hasattr(hub, "drone_aim") else None),
             (lambda: "Exit", self._close),
         )
 

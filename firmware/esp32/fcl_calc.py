@@ -167,13 +167,14 @@ def drone_speed_label(rate, feet=True):
     return ("IN %d" if rate > 0 else "OUT %d") % v
 
 
-def drone_marks(ranges, feet=True):
+def drone_marks(ranges, feet=True, mark_id=None):
     """-> [(row, col, text)]: each distance in the text cells just under its box (above it at the bottom); a tracked
-    drone whose distance changes measurably gets its speed toward or away from the unit in the row below that"""
+    drone whose distance changes measurably gets its speed toward or away from the unit in the row below that; the
+    track mark_id (the one the servos follow) gets a '*' before its distance"""
     out = []
     for d in ranges:
         x0, y0, x1, y1, m, far = d[:6]
-        t = drone_label(m, far, feet)
+        t = ("*" if mark_id is not None and len(d) > 6 and d[6] == mark_id else "") + drone_label(m, far, feet)
         row = (y1 + 2) // 32 + 1
         down = 1
         if row >= OSD_ROWS:
@@ -281,6 +282,14 @@ class DroneTracker:
                 x0, y0, x1, y1 = tr.box
                 out.append((x0, y0, x1, y1, tr.metres, tr.far, tr.id, tr.rate))
         return out
+
+    def aim(self, n, t_ms):
+        """-> (bearing, elevation) where track n is expected at t_ms, or None when it has ended"""
+        for tr in self.tracks:
+            if tr.id == n and tr.hits >= self.CONFIRM:
+                dt = min(t_ms - tr.t, self.LOST_MS) / 1000.0
+                return (tr.b + tr.vb * dt) % 360.0, tr.e + tr.ve * dt
+        return None
 
     def _measure(self, tr, d, t_ms):
         x0, y0, x1, y1, m, far = d[:6]

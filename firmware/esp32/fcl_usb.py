@@ -43,6 +43,7 @@ HELP = (
     "follow on|off             servo 1 holds the camera level (pitch)",
     "mode <n>                  LCD page: 0 overview, 1 level, 2 height, 3 bearing, 4 survey, 5 drones (B1 steps)",
     "drone [metres]            DRONES page: width of the drones looked for (0.61 = 2 ft); shows how many are seen",
+    "drone follow on|off       DRONES page: servos 2 and 1 aim at the nearest tracked drone (as pan / level hold)",
     "points                    the Survey page's points ($P lines);  points clear",
     "key B1|B2|B1L             press a button from here (B1L = B1 held: menu)",
     "view camera|edges         LCD picture;  threshold up|down: edge threshold one step",
@@ -250,12 +251,17 @@ class Bridge:
         elif c == "drone":
             if not hasattr(hub, "drones"):
                 return self._err("drone not available with this hub")
-            if a:
+            if a and a[0] == "follow":
+                if len(a) < 2 or a[1] not in ("on", "off"):
+                    return self._err("drone follow on | off")
+                hub.drone_aim(a[1] == "on")
+            elif a:
                 w = float(a[0])
                 if not 0.05 <= w <= 10:
                     return self._err("drone width 0.05 .. 10 m")
                 hub.drone_m = w
-            self._ok("drone %.2f m, %d seen" % (hub.drone_m, len(hub.drones)))
+            self._ok("drone %.2f m, %d seen%s" % (hub.drone_m, len(hub.drones),
+                                                 ", follow %s" % ("on" if hub.drone_follow else "off") if hasattr(hub, "drone_follow") else ""))
         elif c == "zero":
             hub.zero_alt()
             self._ok("zero")

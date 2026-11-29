@@ -153,7 +153,7 @@ r.cmd("key B1", "key B2")
 r.go(0.3)
 check(r.sim.hubpy.hud_mask == 1 and m.hud[0] == 0 and any("Graphics: reticle" in x for x in r.sim.state["osd"]),
       "menu, Graphics: reticle chosen; no graphics drawn while the menu is open")
-r.cmd("key B1", "key B1", "key B2")
+r.cmd("key B1", "key B1", "key B1", "key B2")
 r.go(0.3)
 check(not r.t["flags"] & 128 and r.row(3) != "MENU" and r.sim.state["dot"][2] == 1, "menu, Exit: closed, overlay and dot back")
 check(m.hud[0] == 1 and ["1", "0", "0", "0", "0"] in r.seen["H"], "reticle on the overview after the menu closes; $H,1,0,0,0,0 sent")
@@ -303,6 +303,29 @@ r4.go(66.0)
 t_low = (256 - m4.threshold) // 4
 check(t_low == 10 and "EDGE 8" in r4.row(13),
       "DRONES page: a minute of clean sky lowers the threshold back to 8, not below (%d steps down)" % t_low)
+# drone follow: servos 2 and 1 aim at the nearest drone that can be sized (not the 4 px one), as pan and level hold do
+m4.blobs = [(330, 100, 333, 101), (200, 150, 215, 155)] + [None] * 6
+r4.cmd("drone follow on")
+r4.go(1.0)
+hb = r4.sim.hubpy
+bd, el = fcl_calc.box_direction(207.5, 152.5, 40, 2, 0, 40)
+want_pan, want_tilt = 1500 + 10 * (bd - 40), 1500 - 10 * (2 - el)
+sv4 = r4.sim.state["servo"]
+grid = r4.sim.state["osd"]
+check(abs(sv4[1] - want_pan) <= 15 and abs(sv4[0] - want_tilt) <= 15 and r4.row(12).startswith("FOLLOW ")
+      and "*" in grid[5] and "*" not in grid[4] and r4.seen["R"][-1][1].endswith("follow on"),
+      "drone follow on: servo 2 %d us (%d), servo 1 %d us (%d): aimed at the 16 px drone (bearing %.1f, elevation %.1f), "
+      "'%s', '*' on its distance" % (sv4[1], want_pan, sv4[0], want_tilt, bd, el, r4.row(12).strip()))
+m4.blobs = [None] * 8                                          # the drone is lost: the servos stay where they are
+r4.go(1.5)
+sv5 = list(r4.sim.state["servo"])
+check(abs(sv5[0] - sv4[0]) <= 3 and abs(sv5[1] - sv4[1]) <= 3 and r4.row(12).startswith("FOLLOW --"),
+      "drone lost: servos stay (%s), '%s'" % (sv5[:2], r4.row(12).strip()))
+r4.cmd("drone follow off")
+r4.go(0.5)
+sv6 = r4.sim.state["servo"]
+check(sv6[1] == 0 and abs(sv6[0] - 1480) <= 15 and r4.row(12).startswith("DRONES"),
+      "drone follow off: servo 2 off, servo 1 back to level hold (%d us)" % sv6[0])
 r4.cmd("mode 0")
 r4.go(3.0)
 check(not m4.edges and m4.threshold == 0 and m4.blob_cfg[0] == 0 and "M" not in r4.sim.state["osd"][5],

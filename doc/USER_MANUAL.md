@@ -126,6 +126,11 @@ The distance is averaged over the last 2 seconds, so it is steadier than one pic
 nearer or going away gets its speed under the distance: `IN 33` is 33 ft a second toward you (`OUT` away; metres a
 second after B2). A hovering drone shows no speed. A drone hidden for more than 0.6 s starts again as a new one.
 
+Drone follow (menu `Drone follow`, or `drone follow on` over USB): on the DRONES page servo 2 turns to the nearest
+drone's bearing and servo 1 to its elevation, the same way `pan` and the level servo aim the mount. The drone they
+follow has a `*` before its distance and row 12 shows `FOLLOW <its number>`. When it is lost the servos stay until a
+drone is seen again; `drone follow off` gives the servos back to pan and level hold.
+
 How far it reaches, for a dark 2 ft drone with the stock lens (doc/DRONE_RANGE.md, a realistic camera simulated):
 distances right to 15 % out to about 200 ft on a clear day, 320 ft under an overcast sky, 100 ft at dusk; the
 drone is still seen about twice as far. A longer lens reaches further (6 mm: about 320-400 ft in daylight).
@@ -203,6 +208,7 @@ screen and takes commands. The commands added by this manual's features:
 | `key B1` / `key B2` / `key B1L` | press a button from the PC |
 | `view camera` / `view edges`, `threshold up` / `down` | the picture on the screen |
 | `pan <degrees>` / `pan here` / `pan off` | servo 2 holds a compass heading |
+| `drone follow on` / `off` | DRONES page: servos 2 and 1 aim at the nearest tracked drone |
 | `follow on` / `off` | servo 1 holds the camera mount level |
 | `log on` / `log off` | record on the unit |
 | `cal`, `cal set <name> <value>`, `cal reset` | calibration values |
