@@ -151,7 +151,8 @@ def main():
                 f.write("===== python %s   (exit code %d)\n%s\n" % (t, code, out.replace("\r\n", "\n")))
                 logs.append((t, code, out.strip().splitlines()[-1] if out.strip() else ""))
                 print(t, "->", logs[-1][2])
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, stdout=subprocess.PIPE).stdout.decode().strip()
+    commit = os.environ.get("FCL_COMMIT") or subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT,     # FCL_COMMIT: a copy
+                                                             stdout=subprocess.PIPE).stdout.decode().strip()  # without .git
     dirty = subprocess.run(["git", "status", "--porcelain", "-uno", "--", "fpga", "firmware", ":(exclude)fpga/prebuilt"], cwd=ROOT, stdout=subprocess.PIPE).stdout.decode().strip()
     with open(os.path.join(OUT, "MANIFEST.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("# Stored build outputs\n\n")
