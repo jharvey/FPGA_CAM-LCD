@@ -45,7 +45,7 @@ LENS_F = 400 / math.tan(math.radians(22.5))      # pixels
 HFOV = math.degrees(480 / LENS_F)                # over the panel's 480 columns, as fcl_calc counts it (28.5)
 BLUR_LENS, BLUR_CFA, NOISE_PCT = 0.7, 0.5, 0.6
 STEPS = 10                                       # threshold presses, as fcl_app.Drones.STEPS: 48 -> 8
-T_VIEW_US, T_STEPS_US = 2000, 8000
+T_VIEW_US, T_STEPS_US = 5000, 11500             # not before 2.6 ms: the debouncers start out 'pressed' and settle then
 KEY_HOLD_US, KEY_EVERY_US = 3500, 6500           # the camera design ignores a key held under 2.6 ms (2^16 clocks of 25 MHz)
 PICTURE_US = 18135                               # one panel picture (FRAME period_us of the earlier runs)
 FIRST_END_US = 37892                             # the end of picture 1 (FRAME 1 at_us of the earlier runs)
@@ -298,10 +298,23 @@ def assemble(out_path=None):
             emit(im, 0.8)
             if n_found > still_n:                       # the still: the picture with the most drones measured
                 still, still_n = im, n_found
-    card(["What this shows", "The design's edge filter, at threshold 12, outlines a 2 ft drone to about 320 ft.",
-          "Measured: 80 ft as 74-84 ft, 160 ft as 161-167 ft; 320 ft (2-3 pixels) reads 400-460 ft.",
-          "At 640 ft the drone is 2 pixels wide and 1 high: the edge filter does not see it.",
-          "Made by fpga/full/sim_drones.py (2 passes of 4 parts of 185 ms)."], 7)
+    lines = ["What this shows (edge threshold %d)" % (48 - 4 * STEPS)]
+    for i, wd in enumerate(WORLD):
+        got = [x for x in rows_out if x[2] == i]
+        sized = [x[4] for x in got if x[4] is not None and not x[5]]
+        far = [x for x in got if x[4] is not None and x[5]]
+        what = "%d ft%s: " % (round(wd[2] / FT), " light grey" if wd[3] == LIGHT else "")
+        if sized:
+            what += "read %d-%d ft in %d of %d pictures" % (min(sized), max(sized), len(sized), len(got))
+            if far:
+                what += ", 'far' in %d" % len(far)
+        elif far:
+            what += "seen but too small to size ('far') in %d of %d pictures" % (len(far), len(got))
+        else:
+            what += "not found"
+        lines.append(what)
+    lines.append("Made by fpga/full/sim_drones.py (2 passes of 4 parts of 185 ms).")
+    card(lines, 8)
     ff.stdin.close()
     ff.wait()
     if still is not None:
