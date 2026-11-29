@@ -162,18 +162,25 @@ bit's name in `fcl_calc.py` / `fcl_app.py` and in the `hud` command.
 
 ## Drone ranging
 
-`fpga/osd/fcl_blob.v` watches the picture that goes to the overlay (in the edge view: the outlines) and keeps up to
-8 boxes of white pixels above a line `a*x + b*y + 128*c > 0` (the horizon, moved up a few pixels by
-`fcl_calc.blob_line`). A pixel joins a box within 3 pixels of it; boxes it touches merge. At the end of each picture
-the boxes are latched; bridge command 0x2B reads them (42 bytes), 0x2A sets the line and turns the finder and the
-yellow frames on. `fpga/osd/blob_model.py` is the same in Python and `fpga/osd/test_blob.py` compares the two.
+`fpga/osd/fcl_blob.v` watches the camera picture that goes to the overlay and finds the pixels that stand out
+from the sky around them: each pixel P is compared with four others, 64 columns left and right and 16 rows up and
+down, and counts when |dR| + |dG| + |dB| to every one of them, and to their mean, is above the threshold. An edge or
+a wire has a neighbour like itself, a smooth change of the sky has a mean like P, so only objects smaller than
+64 x 16 pixels pass, whole. The test runs 16 rows behind the picture: five delay lines (`fcl_delay.v`, 16 block
+RAMs and some LUT RAM) hold the pixels between. It keeps up to 8 boxes of such pixels above a line
+`a*x + b*y + 128*c > 0` (the horizon, moved up a few pixels by `fcl_calc.blob_line`). A pixel joins a box within 6
+pixels of it; boxes it touches merge (6, not 3: a drone's thin arms leave gaps, and a cloud's pieces would otherwise
+fill the 8 places). At the end of each picture the boxes are latched; bridge command 0x2B reads them (42 bytes),
+0x2A sets the line, the threshold (flags bits 7..2) and turns the finder and the yellow frames on. The finder used
+the edge view's white pixels before 2026-11-29; `fpga/full/drone_study.py --sobel` still compares with that.
+`fpga/osd/blob_model.py` is the same in Python and `fpga/osd/test_blob.py` compares the two.
 
 The ESP32 (`fcl_hubpy._telemetry`, only on a page with `ranging = True`) reads the boxes every telemetry frame;
 `fcl_calc.drone_ranges` turns a box's width (corrected for roll) into metres with the focal length from the
 calibrated lens angle (480 / 40 degrees = 687.5 px by default): `d = width_m * f / (px - drone_pad(threshold))`,
-where `drone_pad` takes off the blur the threshold lets in. Under 3 pixels it is reported as a lower bound; boxes
-wider than 5 degrees are left out. The DRONES page (5) writes the distances under the boxes and sets the edge
-threshold from the noise it sees (`fcl_calc.drone_noise`).
+where `drone_pad` corrects for the edge pixels the threshold lets in or leaves out. Under 3 pixels it is reported as a lower bound; boxes
+wider than 5 degrees are left out. The DRONES page (5) writes the distances under the boxes and sets the
+contrast threshold from the noise it sees (`fcl_calc.drone_noise`).
 
 `fcl_calc.DroneTracker` follows the boxes from picture to picture. Each box centre becomes a direction in the world
 (`box_direction`, the inverse of the camera with the unit's heading, pitch and roll), so turning the unit does not

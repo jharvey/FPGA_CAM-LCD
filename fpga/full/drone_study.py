@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """How far the unit can range a drone with a real camera: the simulation's pinhole picture made realistic (lens
 focal length, lens and colour-filter blur, sensor noise, haze, the drone's colour), then the same chain as the unit:
-the camera design's edge filter, fcl_blob.v (the Python model, identical pixel for pixel) and the ESP32's
-fcl_calc.drone_ranges.  Monte Carlo over the drone's position within a pixel and the noise.
+fcl_blob.v's colour contrast test and box finder (the Python model, identical pixel for pixel) and the ESP32's
+fcl_calc.drone_ranges.  Monte Carlo over the drone's position within a pixel and the noise.  With --sobel, the
+finder as it was before 2026-11-29 (the white pixels of the camera design's edge filter), for comparison
+(-> drone_study_sobel.json; results printed only).
 
     python fpga/full/drone_study.py            -> doc/DRONE_RANGE.md and doc/manual/drone_range_*.png (a few minutes)
     python fpga/full/drone_study.py --quick    fewer trials
@@ -43,7 +45,9 @@ CONDITIONS = [("ideal (the earlier simulation)", 0.0, 0.0, 0.0, None, (101, 147,
               ("overcast", 0.7, 0.5, 1.5, 8.0, (196, 200, 206)),
               ("dusk", 0.9, 0.5, 4.0, 8.0, (120, 120, 150))]
 DRONES = [("dark grey", (38, 38, 44)), ("light grey", (150, 150, 155))]
-THRESHOLDS = [4, 8, 12, 16, 20]
+SOBEL = "--sobel" in sys.argv          # the old detector: the camera design's edge filter, white pixels counted
+THRESHOLDS = [4, 8, 12, 16, 20] if SOBEL else [4, 8, 12, 16, 24]
+T_IDEAL = 12                             # the only threshold tried in the ideal picture
 DIST_FT = [40, 60, 80, 100, 130, 160, 200, 250, 320, 400, 500, 640]
 
 
@@ -96,9 +100,16 @@ def camera_picture(f_px, cond, drone_rgb, dist_m, rng, cx=320.0, cy=200.0, ss=8)
 
 
 def boxes(img565, threshold):
-    white = blob_model.edges(img565, threshold)[:, 80:560]
+    if SOBEL:
+        white = blob_model.edges(img565, threshold)[:, 80:560]
+    else:
+        white = blob_model.contrast(blob_model.panel(img565)[:, 80:560], threshold)
     slots, over = blob_model.gather(white.tolist(), (1, 0, 0, -1))
     return slots, over
+
+
+def pad(thr):
+    return fcl_calc.sobel_pad(thr) if SOBEL else fcl_calc.drone_pad(thr)
 
 
 def trial(args):
@@ -109,7 +120,7 @@ def trial(args):
     pic = camera_picture(f_px, CONDITIONS[ci], DRONES[di][1], None if dist_ft is None else dist_ft * FT, rng, cx, cy)
     slots, over = boxes(pic, thr)
     hfov = math.degrees(480 / f_px)
-    rs = fcl_calc.drone_ranges(slots, 0.0, hfov=hfov, threshold=thr)
+    rs = fcl_calc.drone_ranges(slots, 0.0, hfov=hfov, threshold=thr, pad=pad(thr))
     hit, wrong = None, 0
     for x0, y0, x1, y1, m, far in rs:
         if dist_ft is not None and abs((x0 + x1) / 2 + 80 - cx) < 12 and abs((y0 + y1) / 2 - cy) < 12:
@@ -127,7 +138,7 @@ def run(quick):
         for ci in range(len(CONDITIONS)):
             for di in range(len(DRONES)):
                 for thr in THRESHOLDS:
-                    if ci == 0 and thr != 12:
+                    if ci == 0 and thr != T_IDEAL:
                         continue
                     for d in DIST_FT:
                         for k in range(n_tr):
@@ -152,7 +163,7 @@ def stats(res):
         if hit:
             # the distance again from the box width, with the firmware's correction for this threshold (results
             # stored before the correction followed the threshold give the same answer as new ones)
-            px = hit[2] - fcl_calc.drone_pad(thr)
+            px = hit[2] - pad(thr)
             if px < fcl_calc.DRONE_MIN_PX:
                 t["far"] += 1
             else:
@@ -194,7 +205,7 @@ def main():
     res = run(quick)
     tab = stats(res)
     import json
-    out_json = os.path.join(HERE, "drone_study.json")
+    out_json = os.path.join(HERE, "drone_study_sobel.json" if SOBEL else "drone_study.json")
     os.makedirs(os.path.dirname(out_json), exist_ok=True)
     json.dump([[list(a), h, w, int(o)] for a, h, w, o in res], open(out_json, "w"))
     # report on the console; the write-up is done from the json
@@ -204,10 +215,23 @@ def main():
             for di, (dn, _) in enumerate(DRONES):
                 row = []
                 for thr in THRESHOLDS:
-                    if ci == 0 and thr != 12:
+                    if ci == 0 and thr != T_IDEAL:
                         continue
                     row.append("thr %d: sized to %3d ft, seen to %3d ft" % (thr, reach(tab, li, ci, di, thr), seen(tab, li, ci, di, thr)))
                 print("  %-32s %-10s %s" % (cond[0], dn, " | ".join(row)))
+    print("== measured box width minus the drone's width in pixels (median), lens 0, dark grey")
+    for ci, cond in enumerate(CONDITIONS):
+        row = []
+        for thr in THRESHOLDS:
+            errs = []
+            for d in DIST_FT:
+                t = tab.get((0, ci, 0, thr, d))
+                if t and t["px"]:
+                    true = 0.61 / (d * FT) * LENSES[0][1]
+                    errs.append("%d:%+.1f" % (d, sorted(t["px"])[len(t["px"]) // 2] - true))
+            if errs:
+                row.append("thr %d %s" % (thr, " ".join(errs[:8])))
+        print("  %-32s %s" % (cond[0], " | ".join(row)))
     print("== false drones per picture of plain sky (lens independent: noise only)")
     for ci, cond in enumerate(CONDITIONS):
         row = []
@@ -220,7 +244,7 @@ def main():
 
 def chart(out=None):
     """doc/manual/drone_range.png from the stored results: how far a dark 2 ft drone is sized to 15 %, against the
-    edge threshold, one line per lens, one panel per light"""
+    contrast threshold, one line per lens, one panel per light"""
     import json
     import matplotlib
     matplotlib.use("Agg")
@@ -242,8 +266,8 @@ def chart(out=None):
                         textcoords="offset points", ha="right", va="center", fontsize=8, color=ink)
         ax.set_title(CONDITIONS[ci][0], fontsize=11, color=ink, loc="left")
         ax.set_xticks(THRESHOLDS)
-        ax.set_xlim(0, 22)
-        ax.set_xlabel("edge threshold", fontsize=9, color=muted)
+        ax.set_xlim(0, 27)
+        ax.set_xlabel("contrast threshold", fontsize=9, color=muted)
         ax.grid(axis="y", color=grid, lw=0.8)
         ax.tick_params(colors=muted, labelsize=8, length=0)
         for sp in ax.spines.values():
@@ -251,7 +275,7 @@ def chart(out=None):
         ax.axvline(8, color=muted, lw=0.8, ls=":", zorder=1)
     axes[0].set_ylabel("sized to within 15 %, ft", fontsize=9, color=muted)
     axes[0].set_ylim(0, 700)
-    axes[0].text(8.4, 680, "page: 8, higher when noisy", fontsize=8, color=muted, va="top")
+    axes[0].text(8.4, 680, "page: 8, up to 20 when noisy", fontsize=8, color=muted, va="top")
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper right", ncol=3, frameon=False, fontsize=9, labelcolor=ink)
     fig.suptitle("Dark 2 ft drone: how far its distance comes out right", x=0.01, ha="left", fontsize=12, color=ink)

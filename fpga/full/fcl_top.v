@@ -96,7 +96,7 @@ module fcl_top #(
     wire [9:0] dot_x, dot_y;
     wire [40:0] hud;
     wire [59:0] rings;
-    wire [34:0] blob_cfg;
+    wire [40:0] blob_cfg;
     wire [296:0] blob_res;
     wire        blob_box;
     assign {srv_pwm6, srv_pwm5, srv_pwm4, srv_pwm3, srv_pwm2, srv_pwm1} = servo;

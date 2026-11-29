@@ -34,7 +34,7 @@ module fcl_bridge_tb;
     wire       dot_on, dot_inside;
     wire [40:0] hud;
     wire [59:0] rings;
-    wire [34:0] blob_cfg;
+    wire [40:0] blob_cfg;
     // the object finder's answer: slots 0, 2 and 7 hold boxes, overflow set (the same as TEST_BLOBS in test_bridge.py)
     wire [296:0] blob_res = {1'b1, 8'b1000_0101, 9'd300, 9'd420, 9'd290, 9'd400, 144'd0,
                              9'd122, 9'd250, 9'd118, 9'd231, 36'd0, 9'd45, 9'd60, 9'd40, 9'd10};
@@ -134,8 +134,8 @@ module fcl_bridge_tb;
     end endgenerate
     always @(led or tof_xshut or shutdown) if (!rst) $display("OUT %0d %0d %0d %0d", $rtoi($realtime / 1000.0), led, tof_xshut, shutdown);
     always @(aux) if (!rst) $display("AUX %0d", aux);
-    always @(blob_cfg) if (!rst) $display("BLOBCFG %0d %0d %0d %0d", blob_cfg[1:0], $signed(blob_cfg[12:2]),
-                                          $signed(blob_cfg[23:13]), $signed(blob_cfg[34:24]));
+    always @(blob_cfg) if (!rst) $display("BLOBCFG %0d %0d %0d %0d %0d", blob_cfg[1:0], $signed(blob_cfg[12:2]),
+                                          $signed(blob_cfg[23:13]), $signed(blob_cfg[34:24]), blob_cfg[40:35]);
     always @(hud) if (!rst) $display("HUD %0d %0d %0d %0d %0d", hud[2:0], $signed(hud[13:3]), $signed(hud[24:14]), $signed(hud[35:25]), hud[40:36]);
     always @(dot_x or dot_y or dot_on or dot_inside) if (!rst) $display("DOT %0d %0d %0d %0d", dot_x, dot_y, dot_on, dot_inside);
     always @(rings) if (!rst) $display("RINGS %0d %0d", rings[29:0], rings[59:30]);

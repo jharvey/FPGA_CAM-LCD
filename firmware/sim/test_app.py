@@ -275,33 +275,33 @@ r4.go(3.0)
 grid = r4.sim.state["osd"]
 ok, a, b, c, tape = fcl_calc.hud_values(40, 2, 0)
 d = [x for x in r4.seen.get("D", []) if x[0] == "2"]
-check(m4.edges and m4.threshold == (-40) & 255 and m4.blob_cfg[0] == 3 and abs(m4.blob_cfg[3] - fcl_calc.blob_line(c)) <= 4
-      and "EDGE 8" in r4.row(13),
-      "DRONES page: edge view, threshold 10 steps down (8), object finder on above the horizon (line c %d)" % m4.blob_cfg[3])
-check(r4.row(12) == "DRONES  2 SEEN" and grid[5][10:14] == "95FT" and ">460FT" in grid[6] and d,
-      "DRONES page: 2 of 3 boxes are drones (a cloud left out), '95FT' under the 16 px box (threshold 8: 1.5 px of "
-      "blur taken off), '>460FT' under the 3 px one, "
+check(not m4.edges and m4.threshold == 0 and m4.blob_cfg[0] == 3 | 8 << 2 and abs(m4.blob_cfg[3] - fcl_calc.blob_line(c)) <= 4
+      and "CONTRAST 8" in r4.row(13),
+      "DRONES page: camera view, object finder on above the horizon (line c %d) at contrast threshold 8" % m4.blob_cfg[3])
+check(r4.row(12) == "DRONES  2 SEEN" and grid[5][10:14] == "86FT" and ">460FT" in grid[6] and d,
+      "DRONES page: 2 of 3 boxes are drones (a cloud left out), '86FT' under the 16 px box (threshold 8: no "
+      "correction), '>460FT' under the 3 px one, "
       "$D line %s" % (",".join(d[-1][:8]) if d else None))
 r4.cmd("key B2")
 r4.go(0.5)
-check("29M" in r4.sim.state["osd"][5], "DRONES page: B2 switches to metres ('%s')" % r4.sim.state["osd"][5].strip())
+check("26M" in r4.sim.state["osd"][5], "DRONES page: B2 switches to metres ('%s')" % r4.sim.state["osd"][5].strip())
 r4.cmd("drone 1.22")
 r4.go(0.5)
-check("58M" in r4.sim.state["osd"][5] and r4.seen["R"][-1][1].startswith("drone 1.22 m"), "drone 1.22: twice the width, twice the distance")
+check("52M" in r4.sim.state["osd"][5] and r4.seen["R"][-1][1].startswith("drone 1.22 m"), "drone 1.22: twice the width, twice the distance")
 r4.cmd("drone 0.61")
 m4.blobs = [(20 + 30 * i, 60, 20 + 30 * i, 61) for i in range(5)] + [None] * 3   # sensor noise: 5 specks of 1 x 2 px
 r4.go(1.6)
-t_noisy = (256 - m4.threshold) // 4
-check(t_noisy < 10 and "EDGE %d" % (48 - 4 * t_noisy) in r4.row(13),
+t_noisy = (48 - (m4.blob_cfg[0] >> 2)) // 4
+check(t_noisy < 10 and "CONTRAST %d" % (48 - 4 * t_noisy) in r4.row(13),
       "DRONES page: noise (5 specks) raises the threshold: %d steps down, '%s'" % (t_noisy, r4.row(13).strip()))
 m4.blobs = [(200, 150, 215, 155)] + [None] * 7                 # clean sky again
 r4.go(7.0)
-t_clean = (256 - m4.threshold) // 4
+t_clean = (48 - (m4.blob_cfg[0] >> 2)) // 4
 check(t_clean == t_noisy, "DRONES page: clean sky, but the noisy level is not gone back to for a minute (%d steps)" % t_clean)
 m4.blobs = [None] * 8
 r4.go(66.0)
-t_low = (256 - m4.threshold) // 4
-check(t_low == 10 and "EDGE 8" in r4.row(13),
+t_low = (48 - (m4.blob_cfg[0] >> 2)) // 4
+check(t_low == 10 and "CONTRAST 8" in r4.row(13),
       "DRONES page: a minute of clean sky lowers the threshold back to 8, not below (%d steps down)" % t_low)
 # drone follow: servos 2 and 1 aim at the nearest drone that can be sized (not the 4 px one), as pan and level hold do
 m4.blobs = [(330, 100, 333, 101), (200, 150, 215, 155)] + [None] * 6
@@ -348,7 +348,7 @@ r4.cmd("mode 0")
 r4.go(3.0)
 check(not m4.edges and m4.threshold == 0 and m4.blob_cfg[0] == 0 and "M" not in r4.sim.state["osd"][5]
       and not m4.rings[0][3] and not m4.rings[1][3],
-      "leaving the DRONES page: threshold and camera view back, object finder off, distances and rings gone")
+      "leaving the DRONES page: camera view kept, object finder off, distances and rings gone")
 
 # ---- the example of a page of your own (fcl_user_example.py), loaded as fcl_user.py would be on the unit
 r3 = Rig(user="fcl_user_example")

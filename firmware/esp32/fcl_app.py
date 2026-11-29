@@ -281,26 +281,27 @@ class Survey(App):
 
 
 class Drones(App):
-    """Drone ranging.  The page switches to the edge view and lowers the edge threshold so that small dark objects
-    against the sky give edges; the FPGA frames every small group of edge pixels above the horizon
-    (fpga/osd/fcl_blob.v) and the hub reads the boxes 20 times a second.  A box's width gives the distance to a
+    """Drone ranging.  The page shows the camera picture; the FPGA finds the pixels above the horizon that stand
+    out from the sky around them in colour (fpga/osd/fcl_blob.v: each pixel against four neighbours 64 columns and
+    16 rows away), frames every small group of them and the hub reads the boxes 20 times a second.  A box's width gives the distance to a
     drone of the set width (USB command `drone <metres>`, 0.61 m = 2 ft): the distance is written under each box.
     The boxes are followed from picture to picture (fcl_calc.DroneTracker): only a box seen in 3 pictures in a row
     is shown, its distance is averaged over the last 2 s, and a drone coming nearer or going away gets its speed
     ('IN 12', feet or metres a second) under the distance.  B2 switches feet / metres.  With drone follow on (menu,
     or USB `drone follow on`) the servos aim at the nearest drone, marked '*', as long as it is tracked.  The
-    nearest drone gets a green ring, the next a red one; the ring of the one coming nearer fastest blinks.  Leaving the page puts threshold and view back.
+    nearest drone gets a green ring, the next a red one; the ring of the one coming nearer fastest blinks.  Leaving the
+    page puts the view back.
 
-    The threshold follows the light (doc/DRONE_RANGE.md): 8 sizes drones best in daylight (lower sees further but
-    sizes worse), but in dim light sensor noise passes it as specks.  The page starts at 8 (STEPS steps down from
-    the start-up 48), goes one step up after a second with NOISY specks or more, and one step down after CLEAN_MS of
-    clean sky, between 8 and 20; a level that was noisy is not gone back to for BAD_MS.  The distances take the
-    threshold's blur correction (fcl_calc.drone_pad)."""
+    The contrast threshold (how much a pixel must differ from the sky, 0..63, sent with the finder's set-up) follows
+    the light (doc/DRONE_RANGE.md): 8 sizes drones best in daylight (lower sees noise), but in dim light sensor noise
+    passes it as specks.  The page starts at 8, goes one step (4) up after a second with NOISY specks or more, and
+    one step down after CLEAN_MS of clean sky, between 8 and 20; a level that was noisy is not gone back to for
+    BAD_MS.  The distances take the threshold's edge correction (fcl_calc.drone_pad)."""
     name = "DRONES"
     hud = HORIZON
     ranging = True
-    STEPS = 10                   # 48 -> 8
-    LOW, HIGH = 10, 7            # the range in steps down: threshold 8 .. 20
+    STEPS = 10                   # the start: threshold 48 - 4 * steps = 8
+    LOW, HIGH = 10, 7            # the range in steps: threshold 8 .. 20
     NOISY, HOLD_MS, CLEAN_MS, BAD_MS = 3, 1000, 5000, 60000
 
     def __init__(self):
@@ -312,26 +313,22 @@ class Drones(App):
         self._bad = {}
 
     def _go(self, unit, n):
-        while self.steps < n:
-            unit.threshold(-1)
-            self.steps += 1
-        while self.steps > n:
-            unit.threshold(1)
-            self.steps -= 1
-        unit.hub.drone_thr = self.threshold()                   # the width correction follows the threshold
+        self.steps = n
+        unit.hub.drone_thr = self.threshold()                   # the finder's threshold, and the width correction
 
     def threshold(self):
         return 48 - 4 * self.steps
 
     def start(self, unit):
         self.edges_before = unit.hub.edges
-        unit.view(True)
+        unit.view(False)
         self._t = self._clean_t = unit.time_ms()
         self._bad = {}
         self._go(unit, self.STEPS)
 
     def stop(self, unit):
-        self._go(unit, 0)
+        self.steps = 0
+        unit.hub.drone_thr = fcl_calc.DRONE_THRESHOLD
         unit.view(bool(self.edges_before))
 
     def _adapt(self, unit):
@@ -358,7 +355,7 @@ class Drones(App):
             put(12, "FOLLOW %s  %d SEEN" % ("--" if n is None else n, len(ds)))
         else:
             put(12, "%s  %d SEEN" % (self.name, len(ds)))
-        put(13, "%.2fM  EDGE %d  B2 = %s" % (unit.hub.drone_m, self.threshold(), "M" if self.feet else "FT"))
+        put(13, "%.2fM  CONTRAST %d  B2 = %s" % (unit.hub.drone_m, self.threshold(), "M" if self.feet else "FT"))
         line = "$D,%d" % len(ds) + "".join(",%d,%d,%d,%d,%.1f,%d,%d,%s" % (x0, y0, x1, y1, m, far, n, "" if v is None else "%.1f" % v)
                                            for x0, y0, x1, y1, m, far, n, v in ds)
         now = unit.time_ms()

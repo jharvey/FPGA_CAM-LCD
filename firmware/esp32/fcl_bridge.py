@@ -174,9 +174,10 @@ class Bridge:
         return self.request(OSD_HUD, pack("<BhhhB", flags & 7, a, b, c, tape & 31)) is not None
 
     def blob_cfg(self, flags, a, b, c):
-        """object finder (fpga/osd/fcl_blob.v): flags bit 0 find, bit 1 frame them in yellow; objects are looked for
+        """object finder (fpga/osd/fcl_blob.v): flags bit 0 find, bit 1 frame them in yellow, bits 7..2 the
+        contrast threshold (0..63: how much a pixel must differ from the sky around it); objects are looked for
         where a*dx + b*dy + 128*c < 0 (the horizon line's numbers, c moved: fcl_calc.blob_line)"""
-        return self.request(BLOB_CFG, pack("<Bhhh", flags & 3, a, b, c)) is not None
+        return self.request(BLOB_CFG, pack("<Bhhh", flags & 255, a, b, c)) is not None
 
     def osd_ring(self, i, x, y, r, on, red):
         """ring i (0, 1) of the overlay: centre (x, y) in screen pixels, radius r (1..255); green 3 px wide, or red

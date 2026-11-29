@@ -38,7 +38,7 @@ class BridgeModel:
         self.osd = [" "] * 450
         self.dot = (240, 240, 0, 0)
         self.hud = (0, 0, 0, 0, 0)          # graphics: flags, a, b, c, tape (11-bit signed a, b, c as the FPGA keeps them)
-        self.blob_cfg = (0, 0, 0, 0)        # object finder: flags, a, b, c
+        self.blob_cfg = (0, 0, 0, 0)        # object finder: flags (bits 7..2 the threshold), a, b, c
         self.rings = ((0, 0, 0, 0, 0), (0, 0, 0, 0, 0))    # the overlay's two rings: x, y, r, on, red
         self.blobs, self.blob_over = [None] * blob_model.NBLOB, False      # its boxes of the last picture
         self.blob_source = None             # f(blob_cfg) -> (slots, over): the PC simulator's own pictures
@@ -122,7 +122,7 @@ class BridgeModel:
                 self._send(typ, b"\x00")
             elif typ == BLOB_CFG:
                 s11 = lambda lo, hi: ((lo | (hi & 7) << 8) ^ 0x400) - 0x400         # noqa: E731
-                self.blob_cfg = (p[0] & 3, s11(p[1], p[2]), s11(p[3], p[4]), s11(p[5], p[6]))
+                self.blob_cfg = (p[0], s11(p[1], p[2]), s11(p[3], p[4]), s11(p[5], p[6]))
                 self._send(typ, b"\x00")
             elif typ == BLOBS:
                 if self.blob_source:

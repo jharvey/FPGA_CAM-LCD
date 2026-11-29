@@ -86,7 +86,7 @@ class Hub:
         self.rings = [(0, 0, 0, 0, 0), (0, 0, 0, 0, 1)]   # the overlay's rings as last sent (fcl_calc.drone_rings)
         self._track_key = None
         self.drone_noise = 0                     # fcl_calc.drone_noise of the last picture
-        self.drone_thr = fcl_calc.DRONE_THRESHOLD  # the edge threshold now (the DRONES page sets it)
+        self.drone_thr = fcl_calc.DRONE_THRESHOLD  # the object finder's contrast threshold (the DRONES page sets it)
         self._blob_cfg = (0, 0, 0, 0)
         self.apps = fcl_app.Apps(self, plat)     # pages and menu (fcl_app.py)
         bridge.on_sample, bridge.on_adc, bridge.on_inputs = self._sample, self._adc, self._inputs
@@ -453,7 +453,7 @@ class Hub:
             br.osd_hud(*hud)
         if self.apps.ranging():                                     # drone ranging: the FPGA's object finder
             ok, a, b, c, tape = fcl_calc.hud_values(hd, pt, rl, cfg["hfov"])
-            bc = (3, a, b, fcl_calc.blob_line(c))
+            bc = (3 | (self.drone_thr & 63) << 2, a, b, fcl_calc.blob_line(c))
             if bc != self._blob_cfg:
                 self._blob_cfg = bc
                 br.blob_cfg(*bc)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Drone ranging in the whole FPGA design, simulated: four 2 ft drones in the sky at 80, 160, 320 and 640 ft go in at
-the camera's pins; the design's edge filter finds their outlines, fcl_blob.v boxes them, and the ESP32 (played by the
+the camera's pins; fcl_blob.v finds the pixels that stand out from the sky in colour and boxes them, and the ESP32 (played by the
 script, with the firmware's own fcl_calc.drone_ranges / drone_marks) reads the boxes over the bridge and writes the
 distance under each one, as the DRONES page does.
 
@@ -13,8 +13,8 @@ as the unit does it; its own answers must equal pass 1's (the object finder sits
 cannot change what it sees).  A test bench cannot answer the bridge while it runs, hence the two passes: together
 they show what the unit would show.
 
-The script also does what the DRONES page does on the unit: the edge threshold 9 steps down (48 -> 12), the edge
-view, the object finder on above the horizon (fcl_calc.blob_line), the horizon line drawn.
+The script also does what the DRONES page does on the unit: the camera view, the object finder on above the
+horizon (fcl_calc.blob_line) at contrast threshold 8, the horizon line drawn.
 Shared with fpga/full/sim_video.py: the scene (render), the start-up, the parts of 4 camera frames each.
 """
 import json
@@ -44,9 +44,7 @@ WORLD = [(37.5, 5.0, 80 * FT, DARK), (40.0, 3.0, 160 * FT, DARK), (42.5, 6.0, 32
 LENS_F = 400 / math.tan(math.radians(22.5))      # pixels
 HFOV = math.degrees(480 / LENS_F)                # over the panel's 480 columns, as fcl_calc counts it (28.5)
 BLUR_LENS, BLUR_CFA, NOISE_PCT = 0.7, 0.5, 0.6
-STEPS = 10                                       # threshold presses, as fcl_app.Drones.STEPS: 48 -> 8
-T_VIEW_US, T_STEPS_US = 5000, 11500             # not before 2.6 ms: the debouncers start out 'pressed' and settle then
-KEY_HOLD_US, KEY_EVERY_US = 3500, 6500           # the camera design ignores a key held under 2.6 ms (2^16 clocks of 25 MHz)
+THR = 8                                          # the finder's contrast threshold, as fcl_app.Drones starts
 PICTURE_US = 18135                               # one panel picture (FRAME period_us of the earlier runs)
 FIRST_END_US = 37892                             # the end of picture 1 (FRAME 1 at_us of the earlier runs)
 
@@ -89,7 +87,7 @@ def query_times():
 
 
 def page_rows(n_seen, ranges):
-    rows = {12: "DRONES  %d SEEN" % n_seen, 13: "%.2fM  EDGE %d  B2 = M" % (fcl_calc.DRONE_M, 48 - 4 * STEPS)}
+    rows = {12: "DRONES  %d SEEN" % n_seen, 13: "%.2fM  CONTRAST %d  B2 = M" % (fcl_calc.DRONE_M, THR)}
     grid = [" " * 30] * 15
     for r, s in rows.items():
         c = (30 - len(s)) // 2
@@ -106,24 +104,19 @@ def stimulus(run, answers=None):
     grid = page_rows(0, [])
     for r in (12, 13):
         ev.append((1500 + 500 * (r - 12), f(bm.OSD_TEXT, struct.pack("<H", r * 30) + grid[r].encode())))
-    for i in range(STEPS):                                          # the page: threshold down 9 steps, edge view
-        ev.append((T_STEPS_US + KEY_EVERY_US * i, f(bm.OUT, bytes((0x40, 0x40)))))
-        ev.append((T_STEPS_US + KEY_EVERY_US * i + KEY_HOLD_US, f(bm.OUT, bytes((0x40, 0x00)))))
-    ev.append((T_VIEW_US, f(bm.OUT, bytes((0x10, 0x10)))))
-    ev.append((T_VIEW_US + KEY_HOLD_US, f(bm.OUT, bytes((0x10, 0x00)))))
     for frame in range(K):                                          # per camera frame: horizon line, object finder
         at = 3000 if frame == 0 else int(frame * sv.FRAME_US + 26000)
         h, p, r = pose(sv.scene_of(run, frame))
         ok, a, b, c, tape = fcl_calc.hud_values(h, p, r, HFOV)
         ev.append((at, f(bm.OSD_HUD, struct.pack("<BhhhB", 2 if ok else 0, a, b, c, 0))))
-        ev.append((at + 500, f(bm.BLOB_CFG, struct.pack("<Bhhh", 3, a, b, fcl_calc.blob_line(c)))))
+        ev.append((at + 500, f(bm.BLOB_CFG, struct.pack("<Bhhh", 3 | THR << 2, a, b, fcl_calc.blob_line(c)))))
     shown = grid
     for k, t in enumerate(query_times()):
         ev.append((t, f(bm.BLOBS, b"")))
         if answers is not None and k < len(answers):
             slots, over = blob_model.unpack(bytes(answers[k]))
             h, p, r = pose_at(run, t)
-            ranges = fcl_calc.drone_ranges(slots, r, HFOV, threshold=48 - 4 * STEPS)
+            ranges = fcl_calc.drone_ranges(slots, r, HFOV, threshold=THR)
             new = page_rows(len(ranges), ranges)
             at = t + 1200
             for row in range(15):
@@ -221,7 +214,7 @@ def assemble(out_path=None):
     card(["Drone ranging, simulated with a realistic camera",
           "2 ft drones at 80, 160, 320 and 640 ft (dark grey) and 100 ft (light grey) go in at the camera's pins.",
           "Camera: the stock 3.5 mm lens (45 deg diagonal), lens and colour-filter blur, clear-day sensor noise.",
-          "The FPGA's edge filter finds their outlines; a new block (fcl_blob.v) boxes small objects above the horizon.",
+          "fcl_blob.v finds pixels above the horizon that differ in colour from the sky 64 px and 16 rows around and boxes them.",
           "The ESP32 reads the boxes and writes the distance a box's width gives under it.",
           "Every pixel on the right is what the whole FPGA design puts on the panel's pins (Icarus Verilog).",
           "Not a hardware recording: models without delays, shown about 20 times slower than real time."], 7)
@@ -249,11 +242,11 @@ def assemble(out_path=None):
             g = sv.scene_of(run, j)
             h, p, r = pose(g)
             slots, over = blob_model.unpack(bytes(answers[k]))
-            ranges = fcl_calc.drone_ranges(slots, pose_at(run, qt[k])[2], HFOV, threshold=48 - 4 * STEPS)
+            ranges = fcl_calc.drone_ranges(slots, pose_at(run, qt[k])[2], HFOV, threshold=THR)
             im = Image.new("RGB", (W, H), (18, 20, 26))
             d = ImageDraw.Draw(im)
             d.text((24, 14), "What the camera sees (stock lens, blur, noise; drones enlarged below)", font=fm, fill=(230, 230, 235))
-            d.text((760, 14), "What the FPGA sends to the panel (edge view)", font=fm, fill=(230, 230, 235))
+            d.text((760, 14), "What the FPGA sends to the panel (camera view)", font=fm, fill=(230, 230, 235))
             cam = picture(g)
             sc = Image.fromarray(cam).resize((560, 420), Image.LANCZOS)
             im.paste(sc, (24, 46))
@@ -298,7 +291,7 @@ def assemble(out_path=None):
             emit(im, 0.8)
             if n_found > still_n:                       # the still: the picture with the most drones measured
                 still, still_n = im, n_found
-    lines = ["What this shows (edge threshold %d)" % (48 - 4 * STEPS)]
+    lines = ["What this shows (contrast threshold %d)" % THR]
     for i, wd in enumerate(WORLD):
         got = [x for x in rows_out if x[2] == i]
         sized = [x[4] for x in got if x[4] is not None and not x[5]]

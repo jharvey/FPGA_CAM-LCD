@@ -1,22 +1,23 @@
-"""Python models for drone ranging: the camera design's edge filter (approximately: values exact, position within
-a pixel or two) and fcl_blob.v (exactly, pixel for pixel).  Used by fpga/osd/test_blob.py, fpga/full/sim_video.py,
-firmware/sim/bridge_model.py and the firmware's own tests.
+"""Python models for drone ranging: fcl_blob.v (exactly, pixel for pixel) and the camera design's edge filter it
+used before (approximately: values exact, position within a pixel or two; kept for drone_study.py --sobel).  Used
+by fpga/osd/test_blob.py, fpga/full/sim_video.py, firmware/sim/bridge_model.py and the firmware's own tests.
 
-fcl_blob.v looks at the picture on its way to the panel, before the overlay.  A pixel counts when detection is on,
-the pixel is white (63, 63, 63: an edge in the edge view), it lies more than MARGIN pixels inside the picture and it
-is on the sky side of a line given like the horizon's:  a*dx + b*dy + 128*c < 0  (dx, dy from the centre 240, 240).
-Counted pixels are gathered into at most NBLOB boxes, in the order they come (row by row, left to right).  A box is
-"near" a pixel when the pixel lies within GAP pixels of it: GAP columns left or right of it, and no more than GAP
-rows below its last row.  A pixel joins the first box near it; every other box near it is merged into that one and
-freed (so the parts of a cloud's outline that start apart become one box when they meet).  A pixel near no box
-opens a new box in the first free place, while there is one; otherwise the overflow flag is set.  At the end of the picture the boxes are kept for reading (the bridge's 0x2B) and for
-drawing, and gathering starts again empty.
+fcl_blob.v looks at the camera picture on its way to the panel, before the overlay.  A pixel counts when detection
+is on, it stands out from the sky around it (contrast(), below), it lies MARGIN or more pixels inside the picture
+and it is on the sky side of a line given like the horizon's:  a*dx + b*dy + 128*c < 0  (dx, dy from the centre
+240, 240).  Counted pixels are gathered into at most NBLOB boxes, in the order they come (row by row, left to
+right).  A box is "near" a pixel when the pixel lies within GAP pixels of it: GAP columns left or right of it, and
+no more than GAP rows below its last row.  A pixel joins the first box near it; every other box near it is merged
+into that one and freed (so the parts of a drone or a cloud that start apart become one box when they meet).  A
+pixel near no box opens a new box in the first free place, while there is one; otherwise the overflow flag is set.
+At the end of the picture the boxes are kept for reading (the bridge's 0x2B) and for drawing, and gathering starts
+again empty.
 """
-NBLOB, GAP, MARGIN = 8, 3, 4
+NBLOB, GAP, MARGIN = 8, 6, 6
 
 
 def gather(white, cfg):
-    """white: 480 x 480 rows of booleans (an edge pixel); cfg = (flags, a, b, c) as sent with 0x2A.
+    """white: 480 x 480 rows of booleans (a pixel that stands out); cfg = (flags, a, b, c) as sent with 0x2A.
     -> (slots, overflow) as the FPGA keeps them at the end of the picture: slots = NBLOB entries, each
     (x0, y0, x1, y1) or None for a free place"""
     flags, a, b, c = cfg
@@ -104,3 +105,48 @@ def edges(img565, threshold):
     ax = np.where(x < 0, -x - 1, x)
     ay = np.where(y < 0, -y - 1, y)
     return ((ax + ay) & 255) > threshold
+
+
+# ---------------------------------------------------------------- the colour local-contrast detector (numpy)
+KX, KY = 64, 16                  # the four neighbours a pixel is compared with: KX columns left and right, KY rows
+                                 # up and down (a drone up to 63 x 15 pixels is found whole)
+
+
+def panel(img565):
+    """RGB565 words -> the 6-bit-per-colour picture the panel gets (and fcl_blob.v sees): int array (..., 3)"""
+    import numpy as np
+    w = np.asarray(img565, dtype=np.int32)
+    r, g, b = w >> 11, (w >> 5) & 63, w & 31
+    return np.stack([r << 1 | r >> 4, g, b << 1 | b >> 4], axis=-1)
+
+
+def contrast(pic, threshold):
+    """pic: 480 x 480 x 3 picture (6 bits a colour) -> 480 x 480 booleans: the pixels that stand out from the sky
+    around them.  Each pixel P is compared with four others: L and R, KX columns left and right, U and D, KY rows up
+    and down (where one lies outside the picture the opposite one is used twice; the last KY rows are not looked at).
+    With d(A, B) = |dR| + |dG| + |dB| and M the mean of the four (each colour summed, then shifted right by 2), P
+    counts when d(P, S) > threshold for every one of the four (an edge or a line of something large has a neighbour
+    like itself) and d(P, M) > threshold (a smooth change of the sky, brighter on one side, has a mean like P)."""
+    import numpy as np
+    p = np.asarray(pic, dtype=np.int32)
+    h, w = p.shape[:2]
+
+    def shifted(dy, dx):                                    # out[y, x] = p[y + dy, x + dx], 0 outside
+        out = np.zeros_like(p)
+        ys, yd = (slice(dy, h), slice(0, h - dy)) if dy >= 0 else (slice(0, h + dy), slice(-dy, h))
+        xs, xd = (slice(dx, w), slice(0, w - dx)) if dx >= 0 else (slice(0, w + dx), slice(-dx, w))
+        out[yd, xd] = p[ys, xs]
+        return out
+    lft, rgt, up, dn = shifted(0, -KX), shifted(0, KX), shifted(-KY, 0), shifted(KY, 0)
+    xs = np.arange(w)[None, :, None]
+    ys = np.arange(h)[:, None, None]
+    lft, rgt = np.where(xs >= KX, lft, rgt), np.where(xs < w - KX, rgt, lft)
+    up = np.where(ys >= KY, up, dn)
+    mean = (lft + rgt + up + dn) >> 2
+
+    def d(a, b):
+        return np.abs(a - b).sum(axis=-1)
+    lo = np.minimum(np.minimum(d(p, lft), d(p, rgt)), np.minimum(d(p, up), d(p, dn)))
+    hit = (lo > threshold) & (d(p, mean) > threshold)
+    hit[h - KY:] = False
+    return hit

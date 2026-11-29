@@ -110,15 +110,17 @@ of the sides suffer less than their directions. Up to 60 points are kept until y
 
 ### Drones
 
-Distance to a small drone in the sky, from how wide it looks. The page turns the edge view on with a low threshold;
-the FPGA frames each small object above the horizon in yellow and the unit writes its distance under it.
+Distance to a small drone in the sky, from how wide it looks. The page shows the camera picture; the FPGA finds
+the pixels above the horizon that differ in colour from the sky around them, frames each small group in yellow and
+the unit writes its distance under it.
 
 | | |
 |---|---|
-| ![drones](manual/fpga_drones.png) | Hold the drone in view above the horizon. Each frame gets its distance in feet (B2: metres). `>460FT` means the drone is under 3 pixels wide: further than that, size unknown. Rows 12 and 13 show how many are seen, the width assumed (0.61 m, a 2 ft drone; `drone 0.35` over USB sets another) and the edge threshold in use (`EDGE 8`). Leaving the page puts the view and the threshold back. |
+| ![drones](manual/fpga_drones.png) | Hold the drone in view above the horizon. Each frame gets its distance in feet (B2: metres). `>460FT` means the drone is under 3 pixels wide: further than that, size unknown. Rows 12 and 13 show how many are seen, the width assumed (0.61 m, a 2 ft drone; `drone 0.35` over USB sets another) and the contrast threshold in use (`CONTRAST 8`). Leaving the page puts the view back. |
 
-The page sets the edge threshold itself: 8, which sizes drones best in daylight, one step higher at a time while
-the sky shows noise specks (in dim light), and back to 8 when it is clean.
+The page sets the contrast threshold itself (how much a pixel must differ from the sky): 8, which sizes drones
+best in daylight, one step (4) higher at a time while the sky shows noise specks (in dim light), and back to 8
+when it is clean. It does not touch the edge view's threshold.
 
 Each drone is followed from picture to picture, also while you turn the unit. A box that shows for only one or two
 pictures (a speck, a bird crossing, the edge of a cloud) gets no distance; a drone does after 3 pictures (0.15 s).
@@ -135,12 +137,12 @@ follow has a `*` before its distance and row 12 shows `FOLLOW <its number>`. Whe
 drone is seen again; `drone follow off` gives the servos back to pan and level hold.
 
 How far it reaches, for a dark 2 ft drone with the stock lens (doc/DRONE_RANGE.md, a realistic camera simulated):
-distances right to 15 % out to about 200 ft on a clear day, 320 ft under an overcast sky, 100 ft at dusk; the
-drone is still seen about twice as far. A longer lens reaches further (6 mm: about 320-400 ft in daylight).
+distances right to 15 % out to about 250-320 ft in daylight, 130 ft at dusk; the drone is still seen about twice
+as far. A light grey drone is sized to about 130 ft. A longer lens reaches further (6 mm: about 500 ft in daylight).
 Calibrate the lens angle first: with a wrong angle every distance is wrong by the same factor.
 
-What it cannot do: a light grey drone against a blue sky is about as bright as the sky and the edge filter does not
-see it (against an overcast sky it does). A drone of another size reads wrong in proportion: a 1 ft drone at 80 ft
+A light grey drone is found by its colour against a blue sky, but sized only to about half the distance of a
+dark one. A drone of another size reads wrong in proportion: a 1 ft drone at 80 ft
 reads 40 ft. A bird or anything else small above the horizon gets a distance too.
 
 ## Menu

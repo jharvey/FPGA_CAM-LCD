@@ -21,8 +21,9 @@
 //   0x29 OSD_HUD   flags (bit 0 reticle, 1 horizon, 2 compass tape),
 //                  a(2), b(2), c(2) signed (the horizon line, see fpga/osd/fcl_osd.v),
 //                  tape (0-31)                                     -> status
-//   0x2A BLOB_CFG  flags (bit 0 find objects, bit 1 frame them), a(2), b(2), c(2) signed: objects are looked for
-//                  where a*dx + b*dy + 128*c < 0 (fpga/osd/fcl_blob.v)  -> status
+//   0x2A BLOB_CFG  flags (bit 0 find objects, bit 1 frame them, bits 7..2 the contrast threshold 0..63), a(2),
+//                  b(2), c(2) signed: objects are looked for where a*dx + b*dy + 128*c < 0 (fpga/osd/fcl_blob.v)
+//                  -> status
 //   0x2B BLOBS     -   -> valid mask, overflow, 8 x 5 bytes {y1, x1, y0, x0} (9 bits each, little-endian): the boxes
 //                  of the last picture (fpga/osd/blob_model.py: pack)
 //   0x2C OSD_RING  flags (bit 0 which ring, bit 1 on, bit 2 red), x(2), y(2), radius (1-255): a ring of the
@@ -73,7 +74,7 @@ module fcl_bridge #(
     output reg  [40:0] hud,              // {tape[4:0], c[10:0], b[10:0], a[10:0], flags[2:0]}
     output reg  [59:0] rings,            // 2 x {r[7:0], y[9:0], x[9:0], red, on}
     // object finder (fcl_blob.v), pixel-clock side: taken over by fcl_blob / read here when two samples agree
-    output reg  [34:0] blob_cfg,         // {c[10:0], b[10:0], a[10:0], draw, on}
+    output reg  [40:0] blob_cfg,         // {threshold[5:0], c[10:0], b[10:0], a[10:0], draw, on}
     input  wire [296:0] blob_res         // {over, valid[7:0], 8 x {y1, x1, y0, x0}}
 );
     localparam integer UDIV = (CLK_HZ + BAUD / 2) / BAUD;         // clocks per UART bit
@@ -448,7 +449,7 @@ module fcl_bridge #(
                     8'h26: begin o_i <= 2; e <= E_OSD; end
                     8'h27: begin dot_x <= {hd[1][1:0], hd[0]}; dot_y <= {hd[3][1:0], hd[2]}; dot_on <= hd[4][0]; dot_inside <= hd[4][1]; end
                     8'h29: hud <= {hd[7][4:0], hd[6][2:0], hd[5], hd[4][2:0], hd[3], hd[2][2:0], hd[1], hd[0][2:0]};
-                    8'h2A: blob_cfg <= {hd[6][2:0], hd[5], hd[4][2:0], hd[3], hd[2][2:0], hd[1], hd[0][1:0]};
+                    8'h2A: blob_cfg <= {hd[0][7:2], hd[6][2:0], hd[5], hd[4][2:0], hd[3], hd[2][2:0], hd[1], hd[0][1:0]};
                     8'h2B: begin pre_n <= 0; e <= E_BLOB0; end
                     8'h2C: begin
                         if (hd[0][0]) rings[59:30] <= {hd[5], hd[4][1:0], hd[3], hd[2][1:0], hd[1], hd[0][2:1]};

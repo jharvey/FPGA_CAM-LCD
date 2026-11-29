@@ -115,7 +115,7 @@ def main():
     shutil.copy(os.path.join(FPGA, "osd", "font16x32.hex"), build)
     pins = write_sources(build)
     src = [os.path.join(HERE, "fcl_top.v"), os.path.join(FPGA, "bridge", "fcl_bridge.v"), os.path.join(FPGA, "osd", "fcl_osd.v"),
-           os.path.join(FPGA, "osd", "fcl_osd_stream.v"), os.path.join(FPGA, "osd", "fcl_blob.v")]
+           os.path.join(FPGA, "osd", "fcl_osd_stream.v"), os.path.join(FPGA, "osd", "fcl_blob.v"), os.path.join(FPGA, "osd", "fcl_delay.v")]
     files = " ".join(["main.v", "fcl_cam.v"] + [s.replace("\\", "/") for s in src])
     run(build, [tool("yosys"), "-p", "read_verilog %s; synth_ecp5 -top fcl_top -json fcl_full.json" % files], "yosys.log")
     out = run(build, [tool("nextpnr-ecp5"), "--85k", "--package", "CABGA381", "--speed", "6", "--json", "fcl_full.json",

@@ -57,7 +57,7 @@ def script():
         f(bm.OSD_TEXT, struct.pack("<H", 45) + b"HELLO 123"),
         f(bm.OSD_DOT, struct.pack("<HHB", 250, 380, 3)),
         f(bm.OSD_HUD, struct.pack("<BhhhB", 5, -106, 499, -240, 19)),   # graphics: reticle and tape on, a line
-        f(bm.BLOB_CFG, struct.pack("<Bhhh", 3, 89, 504, -310)),       # object finder: on, framed, above a line
+        f(bm.BLOB_CFG, struct.pack("<Bhhh", 3 | 22 << 2, 89, 504, -310)),   # object finder: on, framed, threshold 22, above a line
         f(bm.BLOBS, b""),                                              # the boxes (fixed in the test bench)
         f(bm.OSD_RING, struct.pack("<BHHB", 2, 300, 120, 22)),           # ring 0: green, on
         f(bm.OSD_RING, struct.pack("<BHHB", 7, 479, 5, 9)),              # ring 1: red, on
@@ -198,9 +198,9 @@ def main():
     check(rings and tuple(int(v) for v in rings[-1]) == want and m.rings == ((300, 120, 22, 1, 0), (479, 5, 9, 1, 1)),
           "overlay rings set: green at (300, 120) r 22, red at (479, 5) r 9, as in the model")
 
-    cfgs = re.findall(r"BLOBCFG (\d+) (-?\d+) (-?\d+) (-?\d+)", log)
-    check(cfgs and cfgs[-1] == ("3", "89", "504", "-310") and m.blob_cfg == (3, 89, 504, -310),
-          "object finder set: on and framed, line (89, 504, -310), as in the model")
+    cfgs = re.findall(r"BLOBCFG (\d+) (-?\d+) (-?\d+) (-?\d+) (\d+)", log)
+    check(cfgs and cfgs[-1] == ("3", "89", "504", "-310", "22") and m.blob_cfg == (3 | 22 << 2, 89, 504, -310),
+          "object finder set: on and framed, line (89, 504, -310), threshold 22, as in the model")
     ans = [p for t, p in hw_frames if t == bm.BLOBS]
     check(ans and ans[0] == pack(TEST_BLOBS, True) and len(ans[0]) == 42,
           "object finder's boxes read: %s" % (blob_model.found(blob_model.unpack(ans[0])[0]) if ans else None,))

@@ -283,7 +283,7 @@ def prepare(build, again=False):
 def compile_tb(build):
     src = [os.path.join(HERE, "fcl_top_tb.v"), os.path.join(HERE, "sim_models.v"), "main_sim.v", "fcl_cam.v",
            os.path.join(HERE, "fcl_top.v"), os.path.join(FPGA, "bridge", "fcl_bridge.v"), os.path.join(FPGA, "osd", "fcl_osd.v"),
-           os.path.join(FPGA, "osd", "fcl_osd_stream.v"), os.path.join(FPGA, "osd", "fcl_blob.v")]
+           os.path.join(FPGA, "osd", "fcl_osd_stream.v"), os.path.join(FPGA, "osd", "fcl_blob.v"), os.path.join(FPGA, "osd", "fcl_delay.v")]
     subprocess.check_call([tool("iverilog"), "-g2005", "-o", "tb_full.vvp"] + src, cwd=build, env=env())
 
 
