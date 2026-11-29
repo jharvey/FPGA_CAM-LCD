@@ -93,7 +93,7 @@ PASS  menu: overlay all, level servo off, compass calibration started, '> WiFi 1
 PASS  menu, Graphics: reticle chosen; no graphics drawn while the menu is open
 PASS  menu, Exit: closed, overlay and dot back
 PASS  reticle on the overview after the menu closes; $H,1,0,0,0,0 sent
-PASS  log: 36 telemetry lines in about 3 s, every line readable; 'log off 61 lines'
+PASS  log: 36 telemetry lines in about 3 s, every line readable; 'log off 67 lines'
 PASS  cell 1 reading 3 % high: 4156 mV, after cal set cell1: 4033 mV (truth 4033)
 PASS  temperature and distance offsets: 30.0 -> 26.0 C, 2035 -> 2000 mm
 PASS  sensor board mounted 3 deg off: pitch 3.0 -> 0.0
@@ -110,11 +110,19 @@ PASS  Survey: 4 corners within 85 mm, area 7.20 m2 (7.20), around 10.80 m (10.80
 PASS  Survey: $P line per point; LCD 'SURVEY  4 PT' / 'AREA 7.2m2  AROUND 10.8m'
 PASS  Survey: no point when the ranger sees nothing; 'points' lists them again
 PASS  points clear
-PASS  DRONES page: edge view, threshold 9 steps down, object finder on above the horizon (line c -65)
-PASS  DRONES page: 2 of 3 boxes are drones (a cloud left out), '89FT' under the 16 px box, '>460FT' under the 3 px one, $D line 2,200,150,215,155,27.1,0,100
-PASS  DRONES page: B2 switches to metres ('27M')
+PASS  DRONES page: edge view, threshold 10 steps down (8), object finder on above the horizon (line c -65)
+PASS  DRONES page: 2 of 3 boxes are drones (a cloud left out), '95FT' under the 16 px box (threshold 8: 1.5 px of blur taken off), '>460FT' under the 3 px one, $D line 2,200,150,215,155,28.9,0,1
+PASS  DRONES page: B2 switches to metres ('29M')
 PASS  drone 1.22: twice the width, twice the distance
-PASS  leaving the DRONES page: threshold and camera view back, object finder off, distances gone
+PASS  DRONES page: noise (5 specks) raises the threshold: 8 steps down, '0.61M  EDGE 16  B2 = FT'
+PASS  DRONES page: clean sky, but the noisy level is not gone back to for a minute (8 steps)
+PASS  DRONES page: a minute of clean sky lowers the threshold back to 8, not below (10 steps down)
+PASS  drone follow on: servo 2 1472 us (1472), servo 1 1572 us (1572): aimed at the 16 px drone (bearing 37.3, elevation 9.2), 'FOLLOW 22  2 SEEN', '*' on its distance
+PASS  drone lost: servos stay ([1572, 1473]), 'FOLLOW --  0 SEEN'
+PASS  drone follow off: servo 2 off, servo 1 back to level hold (1479 us)
+PASS  rings: green (208, 153, 20, 1, 0) around the nearest drone, red (104, 202, 13, 1, 1) around the next, the far one none
+PASS  rings: the drone coming nearer blinks (red on in 8 of 20 samples), the hovering one does not (20 of 20)
+PASS  leaving the DRONES page: threshold and camera view back, object finder off, distances and rings gone
 PASS  example page CLIMB: 'B2 = START' -> '+2.0m  0:05', '+20.0 m/min'; reported 'climb +2.0 m in 6 s'
 ALL CHECKS PASSED
 
@@ -133,7 +141,7 @@ PASS  wrong PIN: upload refused; right PIN: 'cal set hfov 50' taken
 PASS  PUT /f/fcl_user.py with the PIN: stored, CRC 354392d1
 PASS  an upload with the wrong CRC is thrown away and the old file stays
 PASS  only .py and .bit with a plain name: .txt, .. and a folder are refused
-PASS  a 300 kB bitstream arrives whole (207 calls of poll, the unit ran 0.0 s meanwhile)
+PASS  a 300 kB bitstream arrives whole (208 calls of poll, the unit ran 0.0 s meanwhile)
 PASS  GET /files: names, sizes and CRCs; the PIN file is not listed
 PASS  fpga and reboot with the PIN: '$R,ok,fpga fcl_full.bit: written to the configuration memory'; without it refused
 PASS  five wrong PINs: locked for a minute, even for the right one
@@ -159,7 +167,7 @@ PASS  a meter reading 2.0 V on a 4 V cell and a wall 1.5 m further than measured
 ALL CHECKS PASSED
 
 ===== python firmware/sim/test_tools.py   (exit code 0)
-PASS  fcl.connect('sim', realtime=False): 4 s of the unit in 0.6 s; heading 100.0 pitch 2.0 roll -3.0 distance 1.50 m
+PASS  fcl.connect('sim', realtime=False): 4 s of the unit in 0.2 s; heading 100.0 pitch 2.0 roll -3.0 distance 1.50 m
 PASS  command(): returns the reply; a refused command raises fcl.Error ('servo 1-6, 500-2500 us or off')
 PASS  page('level'): LCD row 4 'LEVEL', graphics (3, -27, 511, -97, 0)
 PASS  telemetry(count=20): 20 frames over 1900 ms
@@ -184,15 +192,32 @@ PASS  lesson1_readings.py    cells: 4.04 V (84 %), 3.97 V (76 %), 3.66 V (17 %)
 PASS  lesson2_slope.py       A wheelchair ramp may be at most about 8 % (1 in 12): that is only 4.8 degrees.
 PASS  lesson3_height.py      worked out here: 2.05 m     the unit says: height 2.05 m at 2.50 m     the door really is 2.05 m
 PASS  lesson4_compass.py     worst error: 10.3 with the bend, 0.7 after the second calibration  OK
-PASS  lesson5_room.py        plan written to M:\FPGA_CAM-LCD-merged\doc\lessons\examples\lesson5_plan.svg
+PASS  lesson5_room.py        plan written to /home/debian13/fpga-cases/fcl-build/doc/lessons/examples/lesson5_plan.svg
 PASS  lesson6_page.py        after B2: 'B2 = SOUND ON', 0 beeps in 2 s
 ALL CHECKS PASSED
 
 ===== python firmware/sim/test_mpy.py   (exit code 0)
-SKIPPED: no micropython program (set MICROPYTHON=/path/to/micropython); nothing was tested
+MicroPython: 3.4.0; MicroPython v1.24.1 on 2026-11-27
+PASS  MicroPython compiles and imports 11 files of firmware/esp32
+PASS  the session runs to its end under both (732 and 732 lines)
+PASS  the two outputs agree: 732 lines, 732 identical to the character
+PASS  under MicroPython: 378 telemetry lines, frames 15396 crc errors 0
+PASS  fcl_usbdev.run() starts, runs and returns on 'repl'
+PASS  the main loop finds all five sensors through the bridge driver
+PASS  telemetry in real time: 83 lines in 8.2 s (10 per second)
+PASS  key B1: event, and LEVEL on the LCD model
+PASS  servo 3 1700 reaches the bridge model
+PASS  tone: samples written to the I2S stand-in
+PASS  wifi: saved and reported connected
+PASS  log on / off: fcl001.log with 15 telemetry lines
+PASS  cal set and wifi write cal.json and wifiman.conf
+PASS  web, while the unit runs: a 440 kB bitstream uploaded whole in 0.4 s, the log downloaded
+      heap 180032 in use after the run, of 2072832 bytes (FCL_HEAP=default; the ESP32-S3 N8R2 has about 2 MB)
+PASS  no Python error in the stream
+ALL CHECKS PASSED
 
 ===== python fpga/bridge/test_bridge.py   (exit code 0)
-PASS  Verilog sent 47 frames, 0 with a bad CRC
+PASS  Verilog sent 49 frames, 0 with a bad CRC
 PASS  frames of type 0x20: 1 (model 1), contents equal
 PASS  frames of type 0x21: 11 (model 11), contents equal
 PASS  frames of type 0x22: 4 (model 4), contents equal
@@ -204,6 +229,7 @@ PASS  frames of type 0x27: 1 (model 1), contents equal
 PASS  frames of type 0x29: 1 (model 1), contents equal
 PASS  frames of type 0x2A: 1 (model 1), contents equal
 PASS  frames of type 0x2B: 1 (model 1), contents equal
+PASS  frames of type 0x2C: 2 (model 2), contents equal
 PASS  scheduled read slot 0: 7 frames (model 7), contents equal
 PASS  scheduled read slot 1: 5 frames (model 5), contents equal
 PASS  scheduled read slot 2: 2 frames (model 2), contents equal
@@ -222,9 +248,10 @@ PASS  aux outputs (video keys in the full design): bits 1 and 3 set, as in the m
 PASS  overlay text written at cells 45..53: 'HELLO 123'
 PASS  overlay dot set to (250, 380), on, inside
 PASS  overlay graphics set: flags 5, line (-106, 499, -240), tape 19, as in the model
+PASS  overlay rings set: green at (300, 120) r 22, red at (479, 5) r 9, as in the model
 PASS  object finder set: on and framed, line (89, 504, -310), as in the model
 PASS  object finder's boxes read: [(10, 40, 60, 45), (231, 118, 250, 122), (400, 290, 420, 300)]
-PASS  logic size (Yosys, ECP5): about 3148 LUT4 (3.8 % of the 85F's 83640), 1413 flip-flops, 1 block RAM
+PASS  logic size (Yosys, ECP5): about 3013 LUT4 (3.6 % of the 85F's 83640), 1473 flip-flops, 1 block RAM
 ALL CHECKS PASSED
 
 ===== python fpga/osd/test_osd.py   (exit code 0)
@@ -237,11 +264,15 @@ PASS  graphics: reticle, horizon, compass tape         230400 pixels, 32779 draw
 PASS  graphics: steep horizon, text over it            230400 pixels, 31977 drawn by the overlay, 0 differ
 PASS  graphics: reticle under the dot                  230400 pixels, 29436 drawn by the overlay, 0 differ
 PASS  graphics: upright line, horizon low              230400 pixels, 31275 drawn by the overlay, 0 differ
+PASS  rings: green and red, over the horizon, under the text 230400 pixels, 30752 drawn by the overlay, 0 differ
+PASS  rings: one off, one at the edge, tiny and large  230400 pixels, 33117 drawn by the overlay, 0 differ
+PASS  rings: both off                                  230400 pixels, 28672 drawn by the overlay, 0 differ
 PASS  video stream: all items, dot in view             230400 pixels, 28955 drawn by the overlay, 0 differ
 PASS  video stream: level, dot on the rim, low cell    230400 pixels, 28689 drawn by the overlay, 0 differ
 PASS  video stream: dot over the text, empty slot      230400 pixels, 28160 drawn by the overlay, 0 differ
 PASS  video stream: graphics: reticle, horizon, compass tape 230400 pixels, 32779 drawn by the overlay, 0 differ
 PASS  video stream: graphics: steep horizon, text over it 230400 pixels, 31977 drawn by the overlay, 0 differ
+PASS  video stream: rings: green and red, over the horizon, under the text 230400 pixels, 30752 drawn by the overlay, 0 differ
 ALL FRAMES IDENTICAL
 
 ===== python fpga/check_pins.py   (exit code 0)

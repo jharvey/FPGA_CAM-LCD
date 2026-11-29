@@ -1,8 +1,9 @@
+sed: can't read /home/debian13/fpga-cases/oss-cad-suite/etc/fonts/fonts.conf.template: No such file or directory
 Info: constraining clock net 'clk_25mhz' to 25.00 MHz
 
 Info: Logic utilisation before packing:
-Info:     Total LUT4s:      2809/83640     3%
-Info:         logic LUTs:   2121/83640     2%
+Info:     Total LUT4s:      3032/83640     3%
+Info:         logic LUTs:   2344/83640     2%
 Info:         carry LUTs:    538/83640     0%
 Info:           RAM LUTs:    100/10455     0%
 Info:          RAMW LUTs:     50/20910     0%
@@ -44,11 +45,11 @@ Info: Packing carries...
 Info: Packing LUTs...
 Info: Packing LUT5-7s...
 Info: Packing FFs...
-Info:     397 FFs paired with LUTs.
+Info:     385 FFs paired with LUTs.
 Info: Generating derived timing constraints...
 Info: Promoting globals...
 Info:     promoting clock net clk_25mhz$TRELLIS_IO_IN to global network
-Info: Checksum: 0xab1eb1c7
+Info: Checksum: 0x412218be
 
 Info: Device utilisation:
 Info: 	          TRELLIS_IO:    27/  365     7%
@@ -77,335 +78,283 @@ Info: 	     TRELLIS_ECLKBUF:     0/    8     0%
 Info: 	        ECLKBRIDGECS:     0/    2     0%
 Info: 	                DCSC:     0/    2     0%
 Info: 	          TRELLIS_FF:   969/83640     1%
-Info: 	        TRELLIS_COMB:  2989/83640     3%
+Info: 	        TRELLIS_COMB:  3212/83640     3%
 Info: 	        TRELLIS_RAMW:    25/10455     0%
 
 Info: Placed 27 cells based on constraints.
-Info: Creating initial analytic placement for 2121 cells, random placement wirelen = 250125.
-Info:     at initial placer iter 0, wirelen = 5747
-Info:     at initial placer iter 1, wirelen = 3823
-Info:     at initial placer iter 2, wirelen = 3467
-Info:     at initial placer iter 3, wirelen = 3211
-Info: Running main analytical placer, max placement attempts per cell = 2012018.
-Info:     at iteration #1, type ALL: wirelen solved = 3177, spread = 18784, legal = 20013; time = 0.14s
-Info:     at iteration #2, type ALL: wirelen solved = 4482, spread = 13783, legal = 15113; time = 0.12s
-Info:     at iteration #3, type ALL: wirelen solved = 5057, spread = 12372, legal = 14010; time = 0.12s
-Info:     at iteration #4, type ALL: wirelen solved = 5740, spread = 12036, legal = 13886; time = 0.12s
-Info:     at iteration #5, type ALL: wirelen solved = 6184, spread = 12048, legal = 13296; time = 0.10s
-Info:     at iteration #6, type ALL: wirelen solved = 6343, spread = 11955, legal = 13341; time = 0.12s
-Info:     at iteration #7, type ALL: wirelen solved = 6779, spread = 10604, legal = 12147; time = 0.10s
-Info:     at iteration #8, type ALL: wirelen solved = 6796, spread = 10888, legal = 12258; time = 0.10s
-Info:     at iteration #9, type ALL: wirelen solved = 7174, spread = 10767, legal = 12072; time = 0.11s
-Info:     at iteration #10, type ALL: wirelen solved = 7304, spread = 10832, legal = 12156; time = 0.10s
-Info:     at iteration #11, type ALL: wirelen solved = 7698, spread = 10681, legal = 12036; time = 0.11s
-Info:     at iteration #12, type ALL: wirelen solved = 7775, spread = 11538, legal = 12752; time = 0.10s
-Info:     at iteration #13, type ALL: wirelen solved = 8139, spread = 12673, legal = 13400; time = 0.08s
-Info:     at iteration #14, type ALL: wirelen solved = 9029, spread = 11722, legal = 12425; time = 0.08s
-Info:     at iteration #15, type ALL: wirelen solved = 8865, spread = 12706, legal = 13456; time = 0.08s
-Info:     at iteration #16, type ALL: wirelen solved = 9358, spread = 12201, legal = 13063; time = 0.09s
-Info: HeAP Placer Time: 2.69s
-Info:   of which solving equations: 1.44s
-Info:   of which spreading cells: 0.28s
-Info:   of which strict legalisation: 0.17s
+Info: Creating initial analytic placement for 2178 cells, random placement wirelen = 256970.
+Info:     at initial placer iter 0, wirelen = 6042
+Info:     at initial placer iter 1, wirelen = 3580
+Info:     at initial placer iter 2, wirelen = 3214
+Info:     at initial placer iter 3, wirelen = 3191
+Info: Running main analytical placer, max placement attempts per cell = 2241903.
+Info:     at iteration #1, type ALL: wirelen solved = 3116, spread = 20118, legal = 21701; time = 0.12s
+Info:     at iteration #2, type ALL: wirelen solved = 4916, spread = 14128, legal = 15816; time = 0.10s
+Info:     at iteration #3, type ALL: wirelen solved = 5155, spread = 13575, legal = 15425; time = 0.13s
+Info:     at iteration #4, type ALL: wirelen solved = 5985, spread = 12478, legal = 14548; time = 0.11s
+Info:     at iteration #5, type ALL: wirelen solved = 6292, spread = 13040, legal = 15061; time = 0.12s
+Info:     at iteration #6, type ALL: wirelen solved = 6802, spread = 12120, legal = 14259; time = 0.10s
+Info:     at iteration #7, type ALL: wirelen solved = 6827, spread = 12653, legal = 14492; time = 0.10s
+Info:     at iteration #8, type ALL: wirelen solved = 7657, spread = 12431, legal = 13615; time = 0.16s
+Info:     at iteration #9, type ALL: wirelen solved = 7979, spread = 12120, legal = 13660; time = 0.12s
+Info:     at iteration #10, type ALL: wirelen solved = 8261, spread = 12980, legal = 14065; time = 0.10s
+Info:     at iteration #11, type ALL: wirelen solved = 8707, spread = 12750, legal = 13852; time = 0.11s
+Info:     at iteration #12, type ALL: wirelen solved = 8946, spread = 13272, legal = 14335; time = 0.10s
+Info:     at iteration #13, type ALL: wirelen solved = 9264, spread = 13497, legal = 14305; time = 0.12s
+Info: HeAP Placer Time: 2.33s
+Info:   of which solving equations: 1.35s
+Info:   of which spreading cells: 0.20s
+Info:   of which strict legalisation: 0.16s
 
 Info: Running simulated annealing placer for refinement.
-Info:   at iteration #1: temp = 0.000000, timing cost = 415, wirelen = 12036
-Info:   at iteration #5: temp = 0.000000, timing cost = 264, wirelen = 11083
-Info:   at iteration #10: temp = 0.000000, timing cost = 289, wirelen = 10635
-Info:   at iteration #14: temp = 0.000000, timing cost = 255, wirelen = 10504 
-Info: SA placement time 4.09s
+Info:   at iteration #1: temp = 0.000000, timing cost = 547, wirelen = 13615
+Info:   at iteration #5: temp = 0.000000, timing cost = 528, wirelen = 12083
+Info:   at iteration #10: temp = 0.000000, timing cost = 303, wirelen = 11684
+Info:   at iteration #12: temp = 0.000000, timing cost = 554, wirelen = 11609 
+Info: SA placement time 4.12s
 
-Info: Max frequency for clock '$glbnet$clk_25mhz$TRELLIS_IO_IN': 91.13 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock '$glbnet$clk_25mhz$TRELLIS_IO_IN': 92.89 MHz (PASS at 25.00 MHz)
 
-Info: Max delay <async>                                 -> posedge $glbnet$clk_25mhz$TRELLIS_IO_IN: 16.20 ns
-Info: Max delay posedge $glbnet$clk_25mhz$TRELLIS_IO_IN -> <async>                                : 17.44 ns
+Info: Max delay <async>                                 -> posedge $glbnet$clk_25mhz$TRELLIS_IO_IN: 14.64 ns
+Info: Max delay posedge $glbnet$clk_25mhz$TRELLIS_IO_IN -> <async>                                : 16.72 ns
 
 Info: Slack histogram:
 Info:  legend: * represents 4 endpoint(s)
 Info:          + represents [1,4) endpoint(s)
-Info: [ 29027,  29538) |*+
-Info: [ 29538,  30049) |***+
-Info: [ 30049,  30560) |******+
-Info: [ 30560,  31071) |**************+
-Info: [ 31071,  31582) |****************************+
-Info: [ 31582,  32093) |**********************+
-Info: [ 32093,  32604) |************************+
-Info: [ 32604,  33115) |*********************************************+
-Info: [ 33115,  33626) |**************************************************+
-Info: [ 33626,  34137) |************************************+
-Info: [ 34137,  34648) |*********************************** 
-Info: [ 34648,  35159) |***********************************+
-Info: [ 35159,  35670) |********************************+
-Info: [ 35670,  36181) |***************************+
-Info: [ 36181,  36692) |************************************************** 
-Info: [ 36692,  37203) |************************************************************ 
-Info: [ 37203,  37714) |*****************+
-Info: [ 37714,  38225) |*************+
-Info: [ 38225,  38736) |**************************+
-Info: [ 38736,  39247) |*********************+
-Info: Checksum: 0x6d145820
+Info: [ 29235,  29736) |**+
+Info: [ 29736,  30237) |*********+
+Info: [ 30237,  30738) |******************+
+Info: [ 30738,  31239) |**********************+
+Info: [ 31239,  31740) |*****************************+
+Info: [ 31740,  32241) |***************************************+
+Info: [ 32241,  32742) |***********************************+
+Info: [ 32742,  33243) |*******************************+
+Info: [ 33243,  33744) |********************************+
+Info: [ 33744,  34245) |***********************************+
+Info: [ 34245,  34746) |***********************************************+
+Info: [ 34746,  35247) |**************************************************+
+Info: [ 35247,  35748) |************************************************************ 
+Info: [ 35748,  36249) |*************************************+
+Info: [ 36249,  36750) |*************************+
+Info: [ 36750,  37251) |*****************************+
+Info: [ 37251,  37752) |*******************+
+Info: [ 37752,  38253) |*****************************+
+Info: [ 38253,  38754) |*********************************+
+Info: [ 38754,  39255) |*******************+
+Info: Checksum: 0xfe9ec780
 Info: Routing globals...
 Info:     routing clock net $glbnet$clk_25mhz$TRELLIS_IO_IN using global 0
 
 Info: Routing..
 Info: Setting up routing queue.
-Info: Routing 10677 arcs.
+Info: Routing 11605 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      170        829 |  170   829 |      9988|       0.34       0.34|
-Info:       2000 |      299       1700 |  129   871 |      9401|       0.14       0.49|
-Info:       3000 |      498       2501 |  199   801 |      8678|       0.16       0.64|
-Info:       4000 |      727       3272 |  229   771 |      7936|       0.16       0.81|
-Info:       5000 |     1021       3978 |  294   706 |      7290|       0.16       0.97|
-Info:       6000 |     1257       4714 |  236   736 |      6597|       0.20       1.17|
-Info:       7000 |     1525       5416 |  268   702 |      5937|       0.21       1.38|
-Info:       8000 |     1752       6128 |  227   712 |      5230|       0.17       1.55|
-Info:       9000 |     2008       6792 |  256   664 |      4579|       0.17       1.72|
-Info:      10000 |     2256       7473 |  248   681 |      3901|       0.17       1.89|
-Info:      11000 |     2514       8102 |  258   629 |      3223|       0.19       2.08|
-Info:      12000 |     2774       8748 |  260   646 |      2558|       0.18       2.26|
-Info:      13000 |     2985       9389 |  211   641 |      1823|       0.18       2.44|
-Info:      14000 |     3196      10119 |  211   730 |      1110|       0.15       2.59|
-Info:      15000 |     3366      10842 |  170   723 |       325|       0.16       2.75|
-Info:      15343 |     3378      11107 |   12   265 |         0|       0.06       2.81|
+Info:       1000 |      185        814 |  185   814 |     10849|       0.30       0.30|
+Info:       2000 |      386       1613 |  201   799 |     10137|       0.13       0.43|
+Info:       3000 |      614       2385 |  228   772 |      9411|       0.15       0.58|
+Info:       4000 |      826       3173 |  212   788 |      8670|       0.15       0.73|
+Info:       5000 |     1125       3874 |  299   701 |      8015|       0.14       0.86|
+Info:       6000 |     1390       4609 |  265   735 |      7365|       0.16       1.03|
+Info:       7000 |     1677       5319 |  287   710 |      6737|       0.17       1.19|
+Info:       8000 |     1980       5967 |  303   648 |      6093|       0.16       1.35|
+Info:       9000 |     2264       6588 |  284   621 |      5399|       0.20       1.55|
+Info:      10000 |     2480       7253 |  216   665 |      4634|       0.15       1.70|
+Info:      11000 |     2710       7888 |  230   635 |      3891|       0.15       1.85|
+Info:      12000 |     2940       8574 |  230   686 |      3137|       0.16       2.01|
+Info:      13000 |     3163       9255 |  223   681 |      2387|       0.14       2.15|
+Info:      14000 |     3339       9956 |  176   701 |      1609|       0.13       2.27|
+Info:      15000 |     3572      10657 |  233   701 |       902|       0.14       2.41|
+Info:      15968 |     3625      11369 |   53   712 |         0|       0.10       2.52|
 Info: Routing complete.
-Info: Router1 time 2.81s
-Info: Checksum: 0xb0d29c1e
+Info: Router1 time 2.52s
+Info: Checksum: 0x28fcec05
 
 Info: Critical path report for clock '$glbnet$clk_25mhz$TRELLIS_IO_IN' (posedge -> posedge):
 Info: curr total
-Info:  0.5  0.5  Source bridge.s_pend_TRELLIS_FF_Q_1.Q
-Info:  0.9  1.4    Net bridge.s_pend[2] (75,21) -> (76,21)
-Info:                Sink bridge.first_slot_LUT4_Z_1.C
+Info:  0.5  0.5  Source bridge.s_pend_TRELLIS_FF_Q_2.Q
+Info:  0.9  1.4    Net bridge.s_pend[1] (81,27) -> (80,27)
+Info:                Sink bridge.first_slot_LUT4_Z_1.B
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
 Info:  0.2  1.6  Source bridge.first_slot_LUT4_Z_1.F
-Info:  1.7  3.4    Net bridge.first_slot[0] (76,21) -> (86,19)
+Info:  1.3  3.0    Net bridge.first_slot[0] (80,27) -> (82,29)
 Info:                Sink bridge.first_slot_CCU2C_B0$CCU2_COMB0.B
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:365.16-365.26
-Info:  0.4  3.8  Source bridge.first_slot_CCU2C_B0$CCU2_COMB0.FCO
-Info:  0.0  3.8    Net bridge.first_slot_CCU2C_B0$CCU2_FCI_INT (86,19) -> (86,19)
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge_top.v:45.52-51.141
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge.v:368.16-368.26
+Info:  0.4  3.4  Source bridge.first_slot_CCU2C_B0$CCU2_COMB0.FCO
+Info:  0.0  3.4    Net bridge.first_slot_CCU2C_B0$CCU2_FCI_INT (82,29) -> (82,29)
 Info:                Sink bridge.first_slot_CCU2C_B0$CCU2_COMB1.FCI
-Info:  0.0  3.8  Source bridge.first_slot_CCU2C_B0$CCU2_COMB1.FCO
-Info:  0.0  3.8    Net bridge.first_slot_CCU2C_B0_COUT[2] (86,19) -> (86,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_2$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  3.9  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_2$CCU2_COMB0.FCO
-Info:  0.0  3.9    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_2$CCU2_FCI_INT (86,19) -> (86,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_2$CCU2_COMB1.FCI
-Info:  0.0  3.9  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_2$CCU2_COMB1.FCO
-Info:  0.0  3.9    Net bridge.first_slot_CCU2C_B0_COUT[4] (86,19) -> (86,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_COUT_CCU2C_COUT$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  3.9  Source bridge.first_slot_CCU2C_B0_COUT_CCU2C_COUT$CCU2_COMB0.FCO
-Info:  0.0  3.9    Net bridge.first_slot_CCU2C_B0_COUT_CCU2C_COUT$CCU2_FCI_INT (86,19) -> (86,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_COUT_CCU2C_COUT$CCU2_COMB1.FCI
-Info:  0.0  3.9  Source bridge.first_slot_CCU2C_B0_COUT_CCU2C_COUT$CCU2_COMB1.FCO
-Info:  0.0  3.9    Net bridge.first_slot_CCU2C_B0_COUT[6] (86,19) -> (87,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_1$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  4.0  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_1$CCU2_COMB0.FCO
-Info:  0.0  4.0    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_1$CCU2_FCI_INT (87,19) -> (87,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_1$CCU2_COMB1.FCI
-Info:  0.0  4.0  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_1$CCU2_COMB1.FCO
-Info:  0.0  4.0    Net bridge.first_slot_CCU2C_B0_COUT[8] (87,19) -> (87,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  4.1  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0  4.1    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0$CCU2_FCI_INT (87,19) -> (87,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.0  4.1  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0$CCU2_COMB1.FCO
-Info:  0.0  4.1    Net bridge.first_slot_CCU2C_B0_COUT[10] (87,19) -> (87,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_10$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  4.2  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_10$CCU2_COMB0.FCO
-Info:  0.0  4.2    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_10$CCU2_FCI_INT (87,19) -> (87,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_10$CCU2_COMB1.FCI
-Info:  0.0  4.2  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_10$CCU2_COMB1.FCO
-Info:  0.0  4.2    Net bridge.first_slot_CCU2C_B0_COUT[12] (87,19) -> (87,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_9$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  4.2  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_9$CCU2_COMB0.FCO
-Info:  0.0  4.2    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_9$CCU2_FCI_INT (87,19) -> (87,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_9$CCU2_COMB1.FCI
-Info:  0.0  4.2  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_9$CCU2_COMB1.FCO
-Info:  0.0  4.2    Net bridge.first_slot_CCU2C_B0_COUT[14] (87,19) -> (88,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S1_1$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  4.3  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S1_1$CCU2_COMB0.FCO
-Info:  0.0  4.3    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S1_1$CCU2_FCI_INT (88,19) -> (88,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S1_1$CCU2_COMB1.FCI
-Info:  0.0  4.3  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S1_1$CCU2_COMB1.FCO
-Info:  0.0  4.3    Net bridge.first_slot_CCU2C_B0_COUT[16] (88,19) -> (88,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_8$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  4.4  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_8$CCU2_COMB0.FCO
-Info:  0.0  4.4    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_8$CCU2_FCI_INT (88,19) -> (88,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_8$CCU2_COMB1.FCI
-Info:  0.0  4.4  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_8$CCU2_COMB1.FCO
-Info:  0.0  4.4    Net bridge.first_slot_CCU2C_B0_COUT[18] (88,19) -> (88,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_7$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  4.4  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_7$CCU2_COMB0.FCO
-Info:  0.0  4.4    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_7$CCU2_FCI_INT (88,19) -> (88,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_7$CCU2_COMB1.FCI
-Info:  0.0  4.4  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_7$CCU2_COMB1.FCO
-Info:  0.0  4.4    Net bridge.first_slot_CCU2C_B0_COUT[20] (88,19) -> (88,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_6$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  4.5  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_6$CCU2_COMB0.FCO
-Info:  0.0  4.5    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_6$CCU2_FCI_INT (88,19) -> (88,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_6$CCU2_COMB1.FCI
-Info:  0.0  4.5  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_6$CCU2_COMB1.FCO
-Info:  0.0  4.5    Net bridge.first_slot_CCU2C_B0_COUT[22] (88,19) -> (89,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_5$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  4.6  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_5$CCU2_COMB0.FCO
-Info:  0.0  4.6    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_5$CCU2_FCI_INT (89,19) -> (89,19)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_5$CCU2_COMB1.FCI
-Info:  0.0  4.6  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_5$CCU2_COMB1.FCO
-Info:  0.0  4.6    Net bridge.first_slot_CCU2C_B0_COUT[24] (89,19) -> (89,19)
+Info:  0.0  3.4  Source bridge.first_slot_CCU2C_B0$CCU2_COMB1.FCO
+Info:  0.0  3.4    Net bridge.first_slot_CCU2C_B0_COUT[2] (82,29) -> (82,29)
 Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_4$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  4.7  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_4$CCU2_COMB0.FCO
-Info:  0.0  4.7    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_4$CCU2_FCI_INT (89,19) -> (89,19)
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge_top.v:45.52-51.141
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge.v:0.0-0.0
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1  3.5  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_4$CCU2_COMB0.FCO
+Info:  0.0  3.5    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_4$CCU2_FCI_INT (82,29) -> (82,29)
 Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_4$CCU2_COMB1.FCI
-Info:  0.4  5.1  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_4$CCU2_COMB1.F
-Info:  1.1  6.2    Net bridge.first_slot_CCU2C_B0_S1[25] (89,19) -> (88,18)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S1_S0_LUT4_Z.B
+Info:  0.0  3.5  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_4$CCU2_COMB1.FCO
+Info:  0.0  3.5    Net bridge.first_slot_CCU2C_B0_COUT[4] (82,29) -> (82,29)
+Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_2$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:34.26-34.27
-Info:  0.2  6.4  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S1_S0_LUT4_Z.F
-Info:  0.6  7.0    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S1_S0[1] (88,18) -> (88,18)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S1_S0_LUT4_B.B
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge_top.v:45.52-51.141
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge.v:0.0-0.0
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1  3.6  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0  3.6    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_2$CCU2_FCI_INT (82,29) -> (82,29)
+Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_2$CCU2_COMB1.FCI
+Info:  0.0  3.6  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0  3.6    Net bridge.first_slot_CCU2C_B0_COUT[6] (82,29) -> (83,29)
+Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_1$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  7.3  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S1_S0_LUT4_B.F
-Info:  0.0  7.3    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S1_S0_LUT4_B_Z (88,18) -> (88,18)
-Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S1_S0_LUT4_B_1.F1
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge_top.v:45.52-51.141
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge.v:0.0-0.0
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1  3.6  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0  3.6    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_1$CCU2_FCI_INT (83,29) -> (83,29)
+Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_1$CCU2_COMB1.FCI
+Info:  0.0  3.6  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0  3.6    Net bridge.first_slot_CCU2C_B0_COUT[8] (83,29) -> (83,29)
+Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:133.22-133.24
-Info:  0.2  7.4  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S1_S0_LUT4_B_1.OFX
-Info:  0.7  8.1    Net bridge.first_slot_CCU2C_B0_S0_LUT4_Z_2_A[3] (88,18) -> (87,20)
-Info:                Sink bridge.first_slot_CCU2C_B0_S0_LUT4_Z_2.D
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge_top.v:45.52-51.141
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge.v:0.0-0.0
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1  3.7  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0  3.7    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0$CCU2_FCI_INT (83,29) -> (83,29)
+Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.0  3.7  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0  3.7    Net bridge.first_slot_CCU2C_B0_COUT[10] (83,29) -> (83,29)
+Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_13$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  8.4  Source bridge.first_slot_CCU2C_B0_S0_LUT4_Z_2.F
-Info:  0.5  8.8    Net bridge.first_slot_CCU2C_B0_S0[2] (87,20) -> (87,21)
-Info:                Sink bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.C
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge_top.v:45.52-51.141
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge.v:0.0-0.0
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1  3.8  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_13$CCU2_COMB0.FCO
+Info:  0.0  3.8    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_13$CCU2_FCI_INT (83,29) -> (83,29)
+Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_13$CCU2_COMB1.FCI
+Info:  0.0  3.8  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_13$CCU2_COMB1.FCO
+Info:  0.0  3.8    Net bridge.first_slot_CCU2C_B0_COUT[12] (83,29) -> (83,29)
+Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_12$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  9.1  Source bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.F
-Info:  0.0  9.1    Net bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_1_D1_PFUMX_Z_ALUT (87,21) -> (87,21)
-Info:                Sink bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_1_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge_top.v:45.52-51.141
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge.v:0.0-0.0
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1  3.9  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_12$CCU2_COMB0.FCO
+Info:  0.0  3.9    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_12$CCU2_FCI_INT (83,29) -> (83,29)
+Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_12$CCU2_COMB1.FCI
+Info:  0.0  3.9  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_12$CCU2_COMB1.FCO
+Info:  0.0  3.9    Net bridge.first_slot_CCU2C_B0_COUT[14] (83,29) -> (84,29)
+Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_11$CCU2_COMB0.FCI
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:141.30-141.32
-Info:  0.2  9.2  Source bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_1_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
-Info:  0.0  9.2    Net bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_1_D1 (87,21) -> (87,21)
-Info:                Sink bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge_top.v:45.52-51.141
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge.v:0.0-0.0
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1  3.9  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_11$CCU2_COMB0.FCO
+Info:  0.0  3.9    Net bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_11$CCU2_FCI_INT (84,29) -> (84,29)
+Info:                Sink bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_11$CCU2_COMB1.FCI
+Info:  0.4  4.3  Source bridge.first_slot_CCU2C_B0_S1_CCU2C_S0_11$CCU2_COMB1.F
+Info:  1.1  5.4    Net bridge.first_slot_CCU2C_B0_S1[15] (84,29) -> (84,28)
+Info:                Sink bridge.s_clear_TRELLIS_FF_Q_DI_LUT4_Z_A_L6MUX21_Z_1_SD_LUT4_Z_3.D
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:141.38-141.40
-Info:  0.2  9.5  Source bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:  0.4  9.9    Net bridge.s_clear_TRELLIS_FF_Q_DI[1] (87,21) -> (87,21)
-Info:                Sink bridge.s_clear_TRELLIS_FF_Q_2.M
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge_top.v:45.52-51.141
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge.v:0.0-0.0
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:34.26-34.27
+Info:  0.2  5.7  Source bridge.s_clear_TRELLIS_FF_Q_DI_LUT4_Z_A_L6MUX21_Z_1_SD_LUT4_Z_3.F
+Info:  0.8  6.5    Net bridge.s_clear_TRELLIS_FF_Q_DI_LUT4_Z_A_L6MUX21_Z_1_SD[0] (84,28) -> (84,28)
+Info:                Sink bridge.s_clear_TRELLIS_FF_Q_DI_LUT4_Z_A_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.A
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:45.52-51.131
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge.v:0.0-0.0
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/techmap.v:137.23-137.24
-Info:  0.0  9.9  Setup bridge.s_clear_TRELLIS_FF_Q_2.M
-Info: 4.0 ns logic, 5.9 ns routing
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  6.7  Source bridge.s_clear_TRELLIS_FF_Q_DI_LUT4_Z_A_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:  0.0  6.7    Net bridge.s_clear_TRELLIS_FF_Q_DI_LUT4_Z_A_L6MUX21_Z_1_D1_PFUMX_Z_ALUT (84,28) -> (84,28)
+Info:                Sink bridge.s_clear_TRELLIS_FF_Q_DI_LUT4_Z_A_L6MUX21_Z_1_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:141.30-141.32
+Info:  0.2  6.9  Source bridge.s_clear_TRELLIS_FF_Q_DI_LUT4_Z_A_L6MUX21_Z_1_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.0  6.9    Net bridge.s_clear_TRELLIS_FF_Q_DI_LUT4_Z_A_L6MUX21_Z_1_D1 (84,28) -> (84,28)
+Info:                Sink bridge.s_clear_TRELLIS_FF_Q_DI_LUT4_Z_A_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:141.38-141.40
+Info:  0.2  7.1  Source bridge.s_clear_TRELLIS_FF_Q_DI_LUT4_Z_A_L6MUX21_Z_1_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  1.1  8.2    Net bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z_D[0] (84,28) -> (81,28)
+Info:                Sink bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.A
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  8.5  Source bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:  0.0  8.5    Net bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT (81,28) -> (81,28)
+Info:                Sink bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:141.30-141.32
+Info:  0.2  8.6  Source bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.0  8.6    Net bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_D1 (81,28) -> (81,28)
+Info:                Sink bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:141.38-141.40
+Info:  0.2  8.9  Source bridge.s_clear_TRELLIS_FF_Q_DI_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:  0.5  9.3    Net bridge.s_clear_TRELLIS_FF_Q_DI[3] (81,28) -> (81,28)
+Info:                Sink bridge.s_clear_TRELLIS_FF_Q.M
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge_top.v:45.52-51.141
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge.v:0.0-0.0
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/techmap.v:137.23-137.24
+Info:  0.0  9.3  Setup bridge.s_clear_TRELLIS_FF_Q.M
+Info: 3.6 ns logic, 5.7 ns routing
 
 Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk_25mhz$TRELLIS_IO_IN':
 Info: curr total
 Info:  0.0  0.0  Source esp_rx$tr_io.O
-Info:  6.9  6.9    Net esp_rx$TRELLIS_IO_IN (0,89) -> (49,16)
+Info:  6.0  6.0    Net esp_rx$TRELLIS_IO_IN (0,89) -> (50,30)
 Info:                Sink bridge.rx_sync_TRELLIS_FF_Q_2.M
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:6.17-6.23
-Info:  0.0  6.9  Setup bridge.rx_sync_TRELLIS_FF_Q_2.M
-Info: 0.0 ns logic, 6.9 ns routing
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge_top.v:6.17-6.23
+Info:  0.0  6.0  Setup bridge.rx_sync_TRELLIS_FF_Q_2.M
+Info: 0.0 ns logic, 6.0 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$clk_25mhz$TRELLIS_IO_IN' -> '<async>':
 Info: curr total
-Info:  0.5  0.5  Source bridge.tx_busy_TRELLIS_FF_Q.Q
-Info:  1.2  1.7    Net bridge.tx_busy (63,30) -> (60,31)
-Info:                Sink esp_tx_LUT4_Z.D
+Info:  0.5  0.5  Source bridge.tx_sr_TRELLIS_FF_Q.Q
+Info:  1.1  1.6    Net bridge.tx_sr[0] (59,33) -> (54,33)
+Info:                Sink esp_tx_LUT4_Z.C
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  1.9  Source esp_tx_LUT4_Z.F
-Info:  6.9  8.9    Net esp_tx$TRELLIS_IO_OUT (60,31) -> (0,86)
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge_top.v:45.52-51.141
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge.v:181.16-181.21
+Info:  0.2  1.8  Source esp_tx_LUT4_Z.F
+Info:  6.5  8.4    Net esp_tx$TRELLIS_IO_OUT (54,33) -> (0,86)
 Info:                Sink esp_tx$tr_io.I
 Info:                Defined in:
-Info:                  M:/FPGA_CAM-LCD-merged/fpga/bridge/fcl_bridge_top.v:7.17-7.23
-Info: 0.8 ns logic, 8.1 ns routing
+Info:                  /home/debian13/fpga-cases/fcl-build/fpga/bridge/fcl_bridge_top.v:7.17-7.23
+Info: 0.8 ns logic, 7.6 ns routing
 
-Info: Max frequency for clock '$glbnet$clk_25mhz$TRELLIS_IO_IN': 101.49 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock '$glbnet$clk_25mhz$TRELLIS_IO_IN': 107.19 MHz (PASS at 25.00 MHz)
 
-Info: Max delay <async>                                 -> posedge $glbnet$clk_25mhz$TRELLIS_IO_IN: 6.88 ns
-Info: Max delay posedge $glbnet$clk_25mhz$TRELLIS_IO_IN -> <async>                                : 8.86 ns
+Info: Max delay <async>                                 -> posedge $glbnet$clk_25mhz$TRELLIS_IO_IN: 6.02 ns
+Info: Max delay posedge $glbnet$clk_25mhz$TRELLIS_IO_IN -> <async>                                : 8.38 ns
 
 Info: Slack histogram:
-Info:  legend: * represents 5 endpoint(s)
-Info:          + represents [1,5) endpoint(s)
-Info: [ 30147,  30593) |+
-Info: [ 30593,  31039) | 
-Info: [ 31039,  31485) |+
-Info: [ 31485,  31931) |******+
-Info: [ 31931,  32377) |****+
-Info: [ 32377,  32823) |*************+
-Info: [ 32823,  33269) |********************+
-Info: [ 33269,  33715) |******************************+
-Info: [ 33715,  34161) |*********************************+
-Info: [ 34161,  34607) |*****************************+
-Info: [ 34607,  35053) |******************************************+
-Info: [ 35053,  35499) |******************************+
-Info: [ 35499,  35945) |******************** 
-Info: [ 35945,  36391) |*******************************+
-Info: [ 36391,  36837) |************************************+
-Info: [ 36837,  37283) |****************************+
-Info: [ 37283,  37729) |**************************************************+
-Info: [ 37729,  38175) |************************************************************ 
-Info: [ 38175,  38621) |********************************+
-Info: [ 38621,  39067) |*****************+
+Info:  legend: * represents 4 endpoint(s)
+Info:          + represents [1,4) endpoint(s)
+Info: [ 30671,  31091) |+
+Info: [ 31091,  31511) |+
+Info: [ 31511,  31931) |****+
+Info: [ 31931,  32351) |*******+
+Info: [ 32351,  32771) |******+
+Info: [ 32771,  33191) |*****************+
+Info: [ 33191,  33611) |***************************************+
+Info: [ 33611,  34031) |****************************************+
+Info: [ 34031,  34451) |******************************+
+Info: [ 34451,  34871) |**************************************************+
+Info: [ 34871,  35291) |******************************************************+
+Info: [ 35291,  35711) |********************************+
+Info: [ 35711,  36131) |**********************************+
+Info: [ 36131,  36551) |***********************************************+
+Info: [ 36551,  36971) |******************************************+
+Info: [ 36971,  37391) |*********************************************************+
+Info: [ 37391,  37811) |*******************************************************+
+Info: [ 37811,  38231) |************************************************************ 
+Info: [ 38231,  38651) |**************************************+
+Info: [ 38651,  39071) |***********************+
 
 Info: Program finished normally.

@@ -1435,7 +1435,7 @@ module v0644e6_v65c4d4 (
  			end
  			else full <= w_grey == {~r_grey_sync[FIFO_DEPTH_WIDTH:FIFO_DEPTH_WIDTH-1],r_grey_sync[FIFO_DEPTH_WIDTH-2:0]}; 
  			
- 			for(i=0;i<=FIFO_DEPTH_WIDTH;i=i+1) r_ptr_sync[i]=^(r_grey_sync>>i); //grey code to binary converter 
+ 			for(i=0;i<=FIFO_DEPTH_WIDTH;i=i+1) r_ptr_sync[i]<=^(r_grey_sync>>i); //grey code to binary converter, registered (one cycle later: the memory clock's slowest path) 
  			data_count_w <= (w_ptr_q>=r_ptr_sync)? (w_ptr_q-r_ptr_sync):(FIFO_DEPTH-r_ptr_sync+w_ptr_q); //compares write pointer and sync read pointer to generate data_count
  		end							
  	 end
@@ -1696,7 +1696,7 @@ module ve6a150_v65c4d4 (
  			end
  			else full <= w_grey == {~r_grey_sync[FIFO_DEPTH_WIDTH:FIFO_DEPTH_WIDTH-1],r_grey_sync[FIFO_DEPTH_WIDTH-2:0]}; 
  			
- 			for(i=0;i<=FIFO_DEPTH_WIDTH;i=i+1) r_ptr_sync[i]=^(r_grey_sync>>i); //grey code to binary converter 
+ 			for(i=0;i<=FIFO_DEPTH_WIDTH;i=i+1) r_ptr_sync[i]<=^(r_grey_sync>>i); //grey code to binary converter, registered (one cycle later: the memory clock's slowest path) 
  			data_count_w <= (w_ptr_q>=r_ptr_sync)? (w_ptr_q-r_ptr_sync):(FIFO_DEPTH-r_ptr_sync+w_ptr_q); //compares write pointer and sync read pointer to generate data_count
  		end							
  	 end
@@ -2237,7 +2237,7 @@ module vd907ee_v65c4d4 (
  			end
  			else full <= w_grey == {~r_grey_sync[FIFO_DEPTH_WIDTH:FIFO_DEPTH_WIDTH-1],r_grey_sync[FIFO_DEPTH_WIDTH-2:0]}; 
  			
- 			for(i=0;i<=FIFO_DEPTH_WIDTH;i=i+1) r_ptr_sync[i]=^(r_grey_sync>>i); //grey code to binary converter 
+ 			for(i=0;i<=FIFO_DEPTH_WIDTH;i=i+1) r_ptr_sync[i]<=^(r_grey_sync>>i); //grey code to binary converter, registered (one cycle later: the memory clock's slowest path) 
  			data_count_w <= (w_ptr_q>=r_ptr_sync)? (w_ptr_q-r_ptr_sync):(FIFO_DEPTH-r_ptr_sync+w_ptr_q); //compares write pointer and sync read pointer to generate data_count
  		end							
  	 end
@@ -3702,7 +3702,7 @@ module v1932d4_v65c4d4 (
  			end
  			else full <= w_grey == {~r_grey_sync[FIFO_DEPTH_WIDTH:FIFO_DEPTH_WIDTH-1],r_grey_sync[FIFO_DEPTH_WIDTH-2:0]}; 
  			
- 			for(i=0;i<=FIFO_DEPTH_WIDTH;i=i+1) r_ptr_sync[i]=^(r_grey_sync>>i); //grey code to binary converter 
+ 			for(i=0;i<=FIFO_DEPTH_WIDTH;i=i+1) r_ptr_sync[i]<=^(r_grey_sync>>i); //grey code to binary converter, registered (one cycle later: the memory clock's slowest path) 
  			data_count_w <= (w_ptr_q>=r_ptr_sync)? (w_ptr_q-r_ptr_sync):(FIFO_DEPTH-r_ptr_sync+w_ptr_q); //compares write pointer and sync read pointer to generate data_count
  		end							
  	 end

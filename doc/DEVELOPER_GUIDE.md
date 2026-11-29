@@ -352,8 +352,12 @@ the ESP32 itself: Xtensa machine code instead of x86, its memory, and its real p
 - **Memory clock and the drone finder.** Adding `fcl_blob.v` first cost the 100 MHz memory clock its margin
   (87 to 99 MHz over 5 seeds); the slow paths were the camera design's own, spread out by the extra logic. Since
   2026-11-28 the finder is smaller (equality tests for the frames, a merge tree) and `build_full.py` runs nextpnr
-  with `--placer-heap-timingweight 30 --tmg-ripup`: 4 of 4 seeds pass, 104 to 109 MHz. A margin of 5 % is still
-  small; the SDRAM's pin timing is not checked by any tool here.
+  with `--placer-heap-timingweight 30 --tmg-ripup`: 4 of 4 seeds pass, 104 to 109 MHz. The drone rings
+  (2026-11-29) and a newer Yosys took it under again (87 to 99 MHz over 5 seeds): the slowest path was the camera
+  design's FIFO, its synchronised grey read pointer turned to binary (a 6-level XOR chain) and subtracted in one
+  cycle. That conversion is now registered (`r_ptr_sync[i] <= ...` in the .ice; one more cycle on a pointer
+  already 2 cycles old, so the count can only read fuller): full 107.8 MHz, full87 106.5, camera 115.9 (`build.py`
+  now uses the same nextpnr options). The SDRAM's pin timing is still not checked by any tool here.
 - **Tearing.** The camera design keeps one picture in the SDRAM, so the panel can read it while the camera writes
   the next: in the horizon simulation 2 of 22 pictures show the top of one camera frame and the bottom of the next.
   It shows when the view moves. A second picture buffer (the SDRAM has room) would remove it.

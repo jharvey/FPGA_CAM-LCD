@@ -2,13 +2,13 @@ Info: constraining clock net 'v40f83b' to 25.00 MHz
 Info: constraining clock net 'v2b4127' to 24.00 MHz
 
 Info: Logic utilisation before packing:
-Info:     Total LUT4s:      3409/83640     4%
-Info:         logic LUTs:   2525/83640     3%
-Info:         carry LUTs:    884/83640     1%
+Info:     Total LUT4s:      3151/83640     3%
+Info:         logic LUTs:   2257/83640     2%
+Info:         carry LUTs:    894/83640     1%
 Info:           RAM LUTs:      0/10455     0%
 Info:          RAMW LUTs:      0/20910     0%
 
-Info:      Total DFFs:       903/83640     1%
+Info:      Total DFFs:       915/83640     1%
 
 Info: Packing IOs..
 Info: pin 'vff1368$tr_io' constrained to Bel 'X0/Y14/PIOB'.
@@ -131,7 +131,7 @@ Info: Packing carries...
 Info: Packing LUTs...
 Info: Packing LUT5-7s...
 Info: Packing FFs...
-Info:     587 FFs paired with LUTs.
+Info:     651 FFs paired with LUTs.
 Info: Generating derived timing constraints...
 Info:     Input frequency of PLL 'v9df384.pll_pix' is constrained to 25.0 MHz
 Info:     Derived frequency constraint of 17.9 MHz for net v79e9a8$TRELLIS_IO_OUT
@@ -141,7 +141,7 @@ Info: Promoting globals...
 Info:     promoting clock net w25 to global network
 Info:     promoting clock net v40f83b$TRELLIS_IO_IN to global network
 Info:     promoting clock net v79e9a8$TRELLIS_IO_OUT to global network
-Info: Checksum: 0xb675a795
+Info: Checksum: 0xf399425b
 
 Info: Device utilisation:
 Info: 	          TRELLIS_IO:    97/  365    26%
@@ -169,80 +169,78 @@ Info: 	             DQSBUFM:     0/   14     0%
 Info: 	     TRELLIS_ECLKBUF:     0/    8     0%
 Info: 	        ECLKBRIDGECS:     0/    2     0%
 Info: 	                DCSC:     0/    2     0%
-Info: 	          TRELLIS_FF:   903/83640     1%
-Info: 	        TRELLIS_COMB:  3721/83640     4%
+Info: 	          TRELLIS_FF:   915/83640     1%
+Info: 	        TRELLIS_COMB:  3465/83640     4%
 Info: 	        TRELLIS_RAMW:     0/10455     0%
 
 Info: Placed 100 cells based on constraints.
-Info: Creating initial analytic placement for 2428 cells, random placement wirelen = 304437.
-Info:     at initial placer iter 0, wirelen = 9363
-Info:     at initial placer iter 1, wirelen = 7793
-Info:     at initial placer iter 2, wirelen = 7412
-Info:     at initial placer iter 3, wirelen = 7272
-Info: Running main analytical placer, max placement attempts per cell = 2808450.
-Info:     at iteration #1, type ALL: wirelen solved = 7254, spread = 26186, legal = 28825; time = 0.30s
-Info:     at iteration #2, type ALL: wirelen solved = 8214, spread = 23227, legal = 26810; time = 0.24s
-Info:     at iteration #3, type ALL: wirelen solved = 8874, spread = 20831, legal = 23891; time = 0.21s
-Info:     at iteration #4, type ALL: wirelen solved = 9656, spread = 19585, legal = 22378; time = 0.22s
-Info:     at iteration #5, type ALL: wirelen solved = 10178, spread = 23716, legal = 26077; time = 0.19s
-Info:     at iteration #6, type ALL: wirelen solved = 10500, spread = 22862, legal = 25510; time = 0.18s
-Info:     at iteration #7, type ALL: wirelen solved = 10745, spread = 22829, legal = 24987; time = 0.16s
-Info:     at iteration #8, type ALL: wirelen solved = 11088, spread = 22782, legal = 25144; time = 0.20s
-Info:     at iteration #9, type ALL: wirelen solved = 11443, spread = 22502, legal = 25799; time = 0.18s
-Info: HeAP Placer Time: 3.11s
-Info:   of which solving equations: 1.42s
-Info:   of which spreading cells: 0.23s
-Info:   of which strict legalisation: 0.50s
+Info: Creating initial analytic placement for 2340 cells, random placement wirelen = 294432.
+Info:     at initial placer iter 0, wirelen = 8723
+Info:     at initial placer iter 1, wirelen = 7437
+Info:     at initial placer iter 2, wirelen = 7189
+Info:     at initial placer iter 3, wirelen = 7033
+Info: Running main analytical placer, max placement attempts per cell = 2526752.
+Info:     at iteration #1, type ALL: wirelen solved = 7001, spread = 23504, legal = 27476; time = 0.18s
+Info:     at iteration #2, type ALL: wirelen solved = 8546, spread = 23476, legal = 26671; time = 0.14s
+Info:     at iteration #3, type ALL: wirelen solved = 8880, spread = 19716, legal = 23057; time = 0.12s
+Info:     at iteration #4, type ALL: wirelen solved = 9235, spread = 18544, legal = 21691; time = 0.11s
+Info:     at iteration #5, type ALL: wirelen solved = 9829, spread = 20657, legal = 22579; time = 0.13s
+Info:     at iteration #6, type ALL: wirelen solved = 10250, spread = 18505, legal = 21963; time = 0.12s
+Info:     at iteration #7, type ALL: wirelen solved = 10439, spread = 18490, legal = 22202; time = 0.12s
+Info:     at iteration #8, type ALL: wirelen solved = 10957, spread = 22980, legal = 26178; time = 0.13s
+Info:     at iteration #9, type ALL: wirelen solved = 11262, spread = 23210, legal = 27624; time = 0.13s
+Info: HeAP Placer Time: 2.08s
+Info:   of which solving equations: 1.10s
+Info:   of which spreading cells: 0.14s
+Info:   of which strict legalisation: 0.24s
 
 Info: Running simulated annealing placer for refinement.
-Info:   at iteration #1: temp = 0.000000, timing cost = 705, wirelen = 22378
-Info:   at iteration #5: temp = 0.000000, timing cost = 544, wirelen = 18384
-Info:   at iteration #10: temp = 0.000000, timing cost = 547, wirelen = 18012
-Info:   at iteration #15: temp = 0.000000, timing cost = 502, wirelen = 17657
-Info:   at iteration #20: temp = 0.000000, timing cost = 492, wirelen = 17507
-Info:   at iteration #20: temp = 0.000000, timing cost = 475, wirelen = 17511 
-Info: SA placement time 11.23s
+Info:   at iteration #1: temp = 0.000000, timing cost = 763, wirelen = 21691
+Info:   at iteration #5: temp = 0.000000, timing cost = 662, wirelen = 18153
+Info:   at iteration #10: temp = 0.000000, timing cost = 519, wirelen = 17806
+Info:   at iteration #14: temp = 0.000000, timing cost = 510, wirelen = 17559 
+Info: SA placement time 5.43s
 
-Info: Max frequency for clock                    '$glbnet$w25': 55.33 MHz (FAIL at 100.00 MHz)
-Info: Max frequency for clock  '$glbnet$v40f83b$TRELLIS_IO_IN': 56.77 MHz (PASS at 25.00 MHz)
-Info: Max frequency for clock '$glbnet$v79e9a8$TRELLIS_IO_OUT': 45.95 MHz (PASS at 17.86 MHz)
+Info: Max frequency for clock                    '$glbnet$w25': 91.49 MHz (FAIL at 100.00 MHz)
+Info: Max frequency for clock  '$glbnet$v40f83b$TRELLIS_IO_IN': 55.86 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock '$glbnet$v79e9a8$TRELLIS_IO_OUT': 49.27 MHz (PASS at 17.86 MHz)
 
 Info: Max delay <async>                                -> <async>                               : 1.32 ns
-Info: Max delay <async>                                -> posedge $glbnet$v40f83b$TRELLIS_IO_IN : 20.70 ns
-Info: Max delay <async>                                -> posedge $glbnet$v79e9a8$TRELLIS_IO_OUT: 14.94 ns
-Info: Max delay <async>                                -> posedge $glbnet$w25                   : 22.02 ns
-Info: Max delay posedge $glbnet$v40f83b$TRELLIS_IO_IN  -> <async>                               : 22.14 ns
-Info: Max delay posedge $glbnet$v40f83b$TRELLIS_IO_IN  -> posedge $glbnet$w25                   : 7.03 ns
-Info: Max delay posedge $glbnet$v79e9a8$TRELLIS_IO_OUT -> <async>                               : 34.65 ns
-Info: Max delay posedge $glbnet$v79e9a8$TRELLIS_IO_OUT -> posedge $glbnet$w25                   : 3.64 ns
-Info: Max delay posedge $glbnet$w25                    -> <async>                               : 10.73 ns
-Info: Max delay posedge $glbnet$w25                    -> posedge $glbnet$v40f83b$TRELLIS_IO_IN : 5.48 ns
-Info: Max delay posedge $glbnet$w25                    -> posedge $glbnet$v79e9a8$TRELLIS_IO_OUT: 2.32 ns
+Info: Max delay <async>                                -> posedge $glbnet$v40f83b$TRELLIS_IO_IN : 20.58 ns
+Info: Max delay <async>                                -> posedge $glbnet$v79e9a8$TRELLIS_IO_OUT: 17.10 ns
+Info: Max delay <async>                                -> posedge $glbnet$w25                   : 22.26 ns
+Info: Max delay posedge $glbnet$v40f83b$TRELLIS_IO_IN  -> <async>                               : 22.00 ns
+Info: Max delay posedge $glbnet$v40f83b$TRELLIS_IO_IN  -> posedge $glbnet$w25                   : 6.11 ns
+Info: Max delay posedge $glbnet$v79e9a8$TRELLIS_IO_OUT -> <async>                               : 33.33 ns
+Info: Max delay posedge $glbnet$v79e9a8$TRELLIS_IO_OUT -> posedge $glbnet$w25                   : 4.24 ns
+Info: Max delay posedge $glbnet$w25                    -> <async>                               : 17.44 ns
+Info: Max delay posedge $glbnet$w25                    -> posedge $glbnet$v40f83b$TRELLIS_IO_IN : 6.19 ns
+Info: Max delay posedge $glbnet$w25                    -> posedge $glbnet$v79e9a8$TRELLIS_IO_OUT: 2.56 ns
 
 Info: Slack histogram:
 Info:  legend: * represents 6 endpoint(s)
 Info:          + represents [1,6) endpoint(s)
-Info: [ -8074,  -4938) |*+
-Info: [ -4938,  -1802) |*+
-Info: [ -1802,   1334) |********************+
-Info: [  1334,   4470) |***********************************+
-Info: [  4470,   7606) |************************************************************ 
-Info: [  7606,  10742) |**********+
-Info: [ 10742,  13878) | 
-Info: [ 13878,  17014) | 
-Info: [ 17014,  20150) | 
-Info: [ 20150,  23286) |*+
-Info: [ 23286,  26422) |+
-Info: [ 26422,  29558) |*********+
-Info: [ 29558,  32694) |***************************+
-Info: [ 32694,  35830) |**************+
-Info: [ 35830,  38966) |**********************************+
-Info: [ 38966,  42102) |**+
-Info: [ 42102,  45238) |****+
-Info: [ 45238,  48374) |***********+
-Info: [ 48374,  51510) |*********+
-Info: [ 51510,  54646) |****+
-Info: Checksum: 0x7a867be1
+Info: [  -930,   1873) |*************+
+Info: [  1873,   4676) |****************************************************+
+Info: [  4676,   7479) |************************************************************ 
+Info: [  7479,  10282) |****************+
+Info: [ 10282,  13085) | 
+Info: [ 13085,  15888) | 
+Info: [ 15888,  18691) | 
+Info: [ 18691,  21494) | 
+Info: [ 21494,  24297) |*+
+Info: [ 24297,  27100) |*+
+Info: [ 27100,  29903) |***************+
+Info: [ 29903,  32706) |***********************+
+Info: [ 32706,  35509) |**********+
+Info: [ 35509,  38312) |**************************+
+Info: [ 38312,  41115) |********************+
+Info: [ 41115,  43918) | 
+Info: [ 43918,  46721) |**************+
+Info: [ 46721,  49524) |*********+
+Info: [ 49524,  52327) |****+
+Info: [ 52327,  55130) |***+
+Info: Checksum: 0x0c70f32e
 Info: Routing globals...
 Info:     routing clock net $glbnet$v79e9a8$TRELLIS_IO_OUT using global 0
 Info:     routing clock net $glbnet$v40f83b$TRELLIS_IO_IN using global 1
@@ -250,328 +248,269 @@ Info:     routing clock net $glbnet$w25 using global 2
 
 Info: Routing..
 Info: Setting up routing queue.
-Info: Routing 11878 arcs.
+Info: Routing 10864 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      375        624 |  375   624 |     11389|       0.65       0.65|
-Info:       2000 |      656       1343 |  281   719 |     10713|       0.38       1.03|
-Info:       3000 |      937       2062 |  281   719 |     10024|       0.35       1.37|
-Info:       4000 |     1332       2667 |  395   605 |      9454|       0.29       1.67|
-Info:       5000 |     1647       3327 |  315   660 |      8815|       0.33       2.00|
-Info:       6000 |     1919       3971 |  272   644 |      8094|       0.27       2.27|
-Info:       7000 |     2158       4689 |  239   718 |      7351|       0.24       2.51|
-Info:       8000 |     2342       5488 |  184   799 |      6551|       0.27       2.78|
-Info:       9000 |     2523       6231 |  181   743 |      5753|       0.24       3.02|
-Info:      10000 |     2708       6929 |  185   698 |      4947|       0.24       3.25|
-Info:      11000 |     2874       7647 |  166   718 |      4120|       0.21       3.47|
-Info:      12000 |     3052       8376 |  178   729 |      3305|       0.24       3.71|
-Info:      13000 |     3238       9089 |  186   713 |      2497|       0.24       3.95|
-Info:      14000 |     3295       9911 |   57   822 |      1556|       0.34       4.29|
-Info:      15000 |     3343      10748 |   48   837 |       610|       0.37       4.66|
-Info:      15642 |     3376      11275 |   33   527 |         0|       0.27       4.93|
+Info:       1000 |      483        516 |  483   516 |     10440|       0.42       0.42|
+Info:       2000 |      783       1216 |  300   700 |      9782|       0.25       0.67|
+Info:       3000 |     1054       1945 |  271   729 |      9088|       0.19       0.87|
+Info:       4000 |     1456       2543 |  402   598 |      8545|       0.19       1.06|
+Info:       5000 |     1803       3196 |  347   653 |      7933|       0.19       1.25|
+Info:       6000 |     2130       3820 |  327   624 |      7311|       0.17       1.42|
+Info:       7000 |     2399       4504 |  269   684 |      6590|       0.16       1.59|
+Info:       8000 |     2668       5198 |  269   694 |      5901|       0.15       1.74|
+Info:       9000 |     2903       5883 |  235   685 |      5176|       0.17       1.91|
+Info:      10000 |     3152       6563 |  249   680 |      4444|       0.13       2.04|
+Info:      11000 |     3334       7257 |  182   694 |      3635|       0.13       2.17|
+Info:      12000 |     3544       7956 |  210   699 |      2853|       0.18       2.35|
+Info:      13000 |     3651       8761 |  107   805 |      1970|       0.17       2.52|
+Info:      14000 |     3694       9610 |   43   849 |      1019|       0.23       2.75|
+Info:      15000 |     3792      10401 |   98   791 |       144|       0.25       3.00|
+Info:     0 arcs ripped up due to negative slack WNS=0.00ns TNS=0.00ns.
+Info:          0 |     3800      10535 |    8   134 |         0|       0.11       3.10|
 Info: Routing complete.
-Info: Router1 time 4.93s
-Info: Checksum: 0x13ec0d0f
+Info: Router1 time 3.10s
+Info: Checksum: 0xc37cbec0
 
 Info: Critical path report for clock '$glbnet$w25' (posedge -> posedge):
 Info: curr total
-Info:  0.5  0.5  Source v50aef8.vb01cee.v65c4d4.r_grey_sync_TRELLIS_FF_Q_7.Q
-Info:  1.4  2.0    Net v50aef8.vb01cee.v65c4d4.full_TRELLIS_FF_Q_DI_LUT4_Z_A_PFUMX_Z_C0[3] (96,15) -> (97,12)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_1_A_LUT4_Z_1.B
-Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  2.2  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_1_A_LUT4_Z_1.F
-Info:  0.6  2.8    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_1_A[2] (97,12) -> (97,12)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_1_A_LUT4_B.C
-Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  3.1  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_1_A_LUT4_B.F
-Info:  0.9  4.0    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_B_CCU2C_S0_A1[3] (97,12) -> (97,15)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_B_LUT4_D_Z_LUT4_Z_2.D
+Info:  0.5  0.5  Source v50aef8.vbdbe11.vf775c2.state_q_TRELLIS_FF_Q.Q
+Info:  1.0  1.5    Net v50aef8.vbdbe11.vf775c2.cmd_d_PFUMX_Z_C0[2] (112,38) -> (113,38)
+Info:                Sink v50aef8.vd61c04.state_q_LUT4_D_2_B_LUT4_Z.A
 Info:                Defined in:
 Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2241.22-2241.41
-Info:                  main.v:1926.10-1936.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:59.22-59.24
-Info:  0.2  4.3  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_B_LUT4_D_Z_LUT4_Z_2.F
-Info:  1.3  5.6    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_LUT4_Z_B_LUT4_D_Z[3] (97,15) -> (96,14)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB1.B
+Info:                  main.v:2436.18-2457.3
+Info:                  main.v:2530.12-2530.19
+Info:                  main.v:1937.10-1958.3
+Info:  0.2  1.7  Source v50aef8.vd61c04.state_q_LUT4_D_2_B_LUT4_Z.F
+Info:  1.5  3.2    Net v50aef8.vd61c04.state_q_LUT4_D_2_B[0] (113,38) -> (117,35)
+Info:                Sink v50aef8.vbdbe11.vf775c2.rw_en_q_LUT4_C.B
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  3.5  Source v50aef8.vbdbe11.vf775c2.rw_en_q_LUT4_C.F
+Info:  1.0  4.5    Net v50aef8.vd61c04.state_q_LUT4_D_2_Z[4] (117,35) -> (117,27)
+Info:                Sink v50aef8.vd61c04.orig_q_LUT4_D.M
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.3  4.8  Source v50aef8.vd61c04.orig_q_LUT4_D.OFX
+Info:  1.0  5.7    Net v50aef8.vd61c04.orig_d (117,27) -> (117,23)
+Info:                Sink vc07f95.v41db97.v65c4d4.empty_LUT4_B.D
 Info:                Defined in:
 Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2241.22-2241.41
-Info:                  main.v:1926.10-1936.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:32.22-32.23
-Info:  0.4  6.1  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB1.FCO
-Info:  0.0  6.1    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_COUT[4] (96,14) -> (96,14)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:                  main.v:2011.16-2011.22
+Info:                  main.v:1959.18-1976.3
+Info:  0.2  6.0  Source vc07f95.v41db97.v65c4d4.empty_LUT4_B.F
+Info:  1.0  7.0    Net vc07f95.v41db97.v65c4d4.empty_LUT4_B_Z[2] (117,23) -> (118,26)
+Info:                Sink vc07f95.v41db97.v65c4d4.r_ptr_LUT4_Z_4.D
 Info:                Defined in:
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2241.22-2241.41
-Info:                  main.v:1926.10-1936.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  6.1  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCO
-Info:  0.0  6.1    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_FCI_INT (96,14) -> (96,14)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCI
-Info:  0.0  6.1  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCO
-Info:  0.0  6.1    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_COUT[6] (96,14) -> (97,14)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  7.2  Source vc07f95.v41db97.v65c4d4.r_ptr_LUT4_Z_4.F
+Info:  1.2  8.4    Net vc07f95.v41db97.w9[4] (118,26) -> (118,22)
+Info:                Sink vc07f95.v41db97.vac59aa.v21516f.ram.0.0.ADB9
 Info:                Defined in:
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2241.22-2241.41
-Info:                  main.v:1926.10-1936.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  6.2  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCO
-Info:  0.0  6.2    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_FCI_INT (97,14) -> (97,14)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCI
-Info:  0.0  6.2  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
-Info:  0.0  6.2    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_COUT[8] (97,14) -> (97,14)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2241.22-2241.41
-Info:                  main.v:1926.10-1936.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  6.3  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0  6.3    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT (97,14) -> (97,14)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.0  6.3  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
-Info:  0.0  6.3    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT_S0_CCU2C_S0_COUT[10] (97,14) -> (97,14)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2241.22-2241.41
-Info:                  main.v:1926.10-1936.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  6.3  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT$CCU2_COMB0.FCO
-Info:  0.0  6.3    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT$CCU2_FCI_INT (97,14) -> (97,14)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT$CCU2_COMB1.FCI
-Info:  0.0  6.3  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD_CCU2C_COUT$CCU2_COMB1.FCO
-Info:  0.0  6.3    Net $nextpnr_CCU2C_36$CIN (97,14) -> (97,14)
-Info:                Sink $nextpnr_CCU2C_36$CCU2_COMB0.FCI
-Info:  0.4  6.8  Source $nextpnr_CCU2C_36$CCU2_COMB0.F
-Info:  1.0  7.8    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_SD[6] (97,14) -> (97,11)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.M
-Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.3  8.0  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:  1.5  9.5    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_DI_LUT4_Z_D[2] (97,11) -> (98,16)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_5_DI_LUT4_Z.D
-Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  9.7  Source v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_5_DI_LUT4_Z.F
-Info:  0.1  9.9    Net v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_5_DI (98,16) -> (98,16)
-Info:                Sink v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_5.DI
-Info:                Defined in:
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2167.18-2180.3
-Info:                  main.v:2228.4-2243.7
-Info:                  main.v:1926.10-1936.3
-Info:  0.0  9.9  Setup v50aef8.vb01cee.v65c4d4.data_count_w_TRELLIS_FF_Q_5.DI
-Info: 2.9 ns logic, 7.0 ns routing
+Info:                  main.v:225.10-245.3
+Info:                  main.v:1334.13-1334.15
+Info:                  main.v:585.10-594.3
+Info:  0.2  8.6  Setup vc07f95.v41db97.vac59aa.v21516f.ram.0.0.ADB9
+Info: 1.9 ns logic, 6.7 ns routing
 
 Info: Critical path report for clock '$glbnet$v40f83b$TRELLIS_IO_IN' (posedge -> posedge):
 Info: curr total
-Info:  5.8  5.8  Source v32ef04.v7e62b7.v21516f.ram.0.0.DOB1
-Info:  1.2  7.0    Net v32ef04.v7e62b7.v21516f.ram.0.0_DOB1[1] (116,22) -> (116,26)
-Info:                Sink v32ef04.v285763.dout_2_LUT4_Z_6.C
+Info:  5.8  5.8  Source v32ef04.v4903d1.v21516f.ram.0.0.DOB0
+Info:  2.2  8.0    Net v32ef04.v4903d1.v21516f.ram.0.0_DOB0[0] (102,22) -> (113,26)
+Info:                Sink v32ef04.v285763.dout_1_LUT4_Z_7.B
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/brams_map.v:46.13-46.16
-Info:  0.2  7.2  Source v32ef04.v285763.dout_2_LUT4_Z_6.F
-Info:  1.6  8.9    Net v32ef04.w68[7] (116,26) -> (118,28)
-Info:                Sink v32ef04.v285763.dout_2_CCU2C_A0_3$CCU2_COMB1.A
-Info:                Defined in:
-Info:                  main.v:271.10-286.3
-Info:                  main.v:2887.13-2887.16
-Info:  0.4  9.3  Source v32ef04.v285763.dout_2_CCU2C_A0_3$CCU2_COMB1.FCO
-Info:  0.0  9.3    Net v32ef04.v285763.dout_2_CCU2C_A0_3_COUT[2] (118,28) -> (118,28)
-Info:                Sink v32ef04.v285763.dout_2_CCU2C_A0_2$CCU2_COMB0.FCI
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/brams_map.v:46.13-46.16
+Info:  0.2  8.3  Source v32ef04.v285763.dout_1_LUT4_Z_7.F
+Info:  0.9  9.1    Net v32ef04.w69[8] (113,26) -> (112,26)
+Info:                Sink v32ef04.v285763.dout_1_CCU2C_A0_3$CCU2_COMB0.A
 Info:                Defined in:
 Info:                  main.v:271.10-286.3
-Info:                  main.v:3462.11-3462.24
+Info:                  main.v:2888.13-2888.16
+Info:  0.4  9.6  Source v32ef04.v285763.dout_1_CCU2C_A0_3$CCU2_COMB0.FCO
+Info:  0.0  9.6    Net v32ef04.v285763.dout_1_CCU2C_A0_3$CCU2_FCI_INT (112,26) -> (112,26)
+Info:                Sink v32ef04.v285763.dout_1_CCU2C_A0_3$CCU2_COMB1.FCI
+Info:  0.0  9.6  Source v32ef04.v285763.dout_1_CCU2C_A0_3$CCU2_COMB1.FCO
+Info:  0.0  9.6    Net v32ef04.v285763.dout_1_CCU2C_A0_3_COUT[2] (112,26) -> (112,26)
+Info:                Sink v32ef04.v285763.dout_1_CCU2C_A0_2$CCU2_COMB0.FCI
+Info:                Defined in:
+Info:                  main.v:271.10-286.3
+Info:                  main.v:3458.11-3458.24
 Info:                  main.v:3213.18-3239.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  9.4  Source v32ef04.v285763.dout_2_CCU2C_A0_2$CCU2_COMB0.FCO
-Info:  0.0  9.4    Net v32ef04.v285763.dout_2_CCU2C_A0_2$CCU2_FCI_INT (118,28) -> (118,28)
-Info:                Sink v32ef04.v285763.dout_2_CCU2C_A0_2$CCU2_COMB1.FCI
-Info:  0.0  9.4  Source v32ef04.v285763.dout_2_CCU2C_A0_2$CCU2_COMB1.FCO
-Info:  0.0  9.4    Net v32ef04.v285763.dout_2_CCU2C_A0_3_COUT[4] (118,28) -> (118,28)
-Info:                Sink v32ef04.v285763.dout_2_CCU2C_A0_1$CCU2_COMB0.FCI
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1  9.7  Source v32ef04.v285763.dout_1_CCU2C_A0_2$CCU2_COMB0.FCO
+Info:  0.0  9.7    Net v32ef04.v285763.dout_1_CCU2C_A0_2$CCU2_FCI_INT (112,26) -> (112,26)
+Info:                Sink v32ef04.v285763.dout_1_CCU2C_A0_2$CCU2_COMB1.FCI
+Info:  0.0  9.7  Source v32ef04.v285763.dout_1_CCU2C_A0_2$CCU2_COMB1.FCO
+Info:  0.0  9.7    Net v32ef04.v285763.dout_1_CCU2C_A0_3_COUT[4] (112,26) -> (112,26)
+Info:                Sink v32ef04.v285763.dout_1_CCU2C_A0_1$CCU2_COMB0.FCI
 Info:                Defined in:
 Info:                  main.v:271.10-286.3
-Info:                  main.v:3462.11-3462.24
+Info:                  main.v:3458.11-3458.24
 Info:                  main.v:3213.18-3239.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  9.5  Source v32ef04.v285763.dout_2_CCU2C_A0_1$CCU2_COMB0.FCO
-Info:  0.0  9.5    Net v32ef04.v285763.dout_2_CCU2C_A0_1$CCU2_FCI_INT (118,28) -> (118,28)
-Info:                Sink v32ef04.v285763.dout_2_CCU2C_A0_1$CCU2_COMB1.FCI
-Info:  0.0  9.5  Source v32ef04.v285763.dout_2_CCU2C_A0_1$CCU2_COMB1.FCO
-Info:  0.0  9.5    Net v32ef04.v285763.dout_2_CCU2C_A0_3_COUT[6] (118,28) -> (119,28)
-Info:                Sink v32ef04.v285763.dout_2_CCU2C_A0$CCU2_COMB0.FCI
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1  9.7  Source v32ef04.v285763.dout_1_CCU2C_A0_1$CCU2_COMB0.FCO
+Info:  0.0  9.7    Net v32ef04.v285763.dout_1_CCU2C_A0_1$CCU2_FCI_INT (112,26) -> (112,26)
+Info:                Sink v32ef04.v285763.dout_1_CCU2C_A0_1$CCU2_COMB1.FCI
+Info:  0.0  9.7  Source v32ef04.v285763.dout_1_CCU2C_A0_1$CCU2_COMB1.FCO
+Info:  0.0  9.7    Net v32ef04.v285763.dout_1_CCU2C_A0_3_COUT[6] (112,26) -> (113,26)
+Info:                Sink v32ef04.v285763.dout_1_CCU2C_A0$CCU2_COMB0.FCI
 Info:                Defined in:
 Info:                  main.v:271.10-286.3
-Info:                  main.v:3462.11-3462.24
+Info:                  main.v:3458.11-3458.24
 Info:                  main.v:3213.18-3239.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1  9.5  Source v32ef04.v285763.dout_2_CCU2C_A0$CCU2_COMB0.FCO
-Info:  0.0  9.5    Net v32ef04.v285763.dout_2_CCU2C_A0$CCU2_FCI_INT (119,28) -> (119,28)
-Info:                Sink v32ef04.v285763.dout_2_CCU2C_A0$CCU2_COMB1.FCI
-Info:  0.4  9.9  Source v32ef04.v285763.dout_2_CCU2C_A0$CCU2_COMB1.F
-Info:  0.8 10.7    Net v32ef04.v285763.dout_2_CCU2C_A0_S0[7] (119,28) -> (119,25)
-Info:                Sink v32ef04.v10bcc8.v21516f.we_LUT4_C_6.B
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1  9.8  Source v32ef04.v285763.dout_1_CCU2C_A0$CCU2_COMB0.FCO
+Info:  0.0  9.8    Net v32ef04.v285763.dout_1_CCU2C_A0$CCU2_FCI_INT (113,26) -> (113,26)
+Info:                Sink v32ef04.v285763.dout_1_CCU2C_A0$CCU2_COMB1.FCI
+Info:  0.4 10.2  Source v32ef04.v285763.dout_1_CCU2C_A0$CCU2_COMB1.F
+Info:  0.6 10.8    Net v32ef04.v10bcc8.v21516f.we_LUT4_C_D[7] (113,26) -> (114,26)
+Info:                Sink v32ef04.v10bcc8.v21516f.we_LUT4_C.D
 Info:                Defined in:
 Info:                  main.v:271.10-286.3
-Info:                  main.v:3462.11-3462.24
+Info:                  main.v:3458.11-3458.24
 Info:                  main.v:3213.18-3239.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:34.26-34.27
-Info:  0.2 11.0  Source v32ef04.v10bcc8.v21516f.we_LUT4_C_6.F
-Info:  1.0 12.0    Net v32ef04.v285763.dout_3_CCU2C_A0_1_S0[3] (119,25) -> (117,28)
-Info:                Sink v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_B0_PFUMX_Z_5_BLUT_LUT4_Z.M
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:34.26-34.27
+Info:  0.2 11.1  Source v32ef04.v10bcc8.v21516f.we_LUT4_C.F
+Info:  0.9 11.9    Net v32ef04.v10bcc8.v21516f.we_LUT4_C_Z[2] (114,26) -> (115,26)
+Info:                Sink v32ef04.v10bcc8.v21516f.we_LUT4_C_Z_LUT4_D.D
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.3 12.2  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_B0_PFUMX_Z_5_BLUT_LUT4_Z.OFX
-Info:  1.4 13.6    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_B0[1] (117,28) -> (118,24)
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 12.2  Source v32ef04.v10bcc8.v21516f.we_LUT4_C_Z_LUT4_D.F
+Info:  0.9 13.1    Net v32ef04.v10bcc8.v21516f.we_LUT4_A_1_C[3] (115,26) -> (115,27)
+Info:                Sink v32ef04.v10bcc8.v21516f.we_LUT4_A_5.D
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 13.3  Source v32ef04.v10bcc8.v21516f.we_LUT4_A_5.F
+Info:  1.1 14.4    Net v32ef04.v10bcc8.v21516f.we_LUT4_A_Z[1] (115,27) -> (116,26)
 Info:                Sink v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3$CCU2_COMB1.B
 Info:                Defined in:
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3473.19-3473.22
 Info:                  main.v:3213.18-3239.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:32.22-32.23
-Info:  0.4 14.1  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3$CCU2_COMB1.FCO
-Info:  0.0 14.1    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3_COUT[2] (118,24) -> (118,24)
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:32.22-32.23
+Info:  0.4 14.9  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3$CCU2_COMB1.FCO
+Info:  0.0 14.9    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3_COUT[2] (116,26) -> (116,26)
 Info:                Sink v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_COMB0.FCI
 Info:                Defined in:
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3473.19-3473.22
 Info:                  main.v:3213.18-3239.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1 14.1  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_COMB0.FCO
-Info:  0.0 14.1    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_FCI_INT (118,24) -> (118,24)
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1 14.9  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_COMB0.FCO
+Info:  0.0 14.9    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_FCI_INT (116,26) -> (116,26)
 Info:                Sink v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_COMB1.FCI
-Info:  0.0 14.1  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_COMB1.FCO
-Info:  0.0 14.1    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3_COUT[4] (118,24) -> (118,24)
+Info:  0.0 14.9  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0 14.9    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3_COUT[4] (116,26) -> (116,26)
 Info:                Sink v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB0.FCI
 Info:                Defined in:
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3473.19-3473.22
 Info:                  main.v:3213.18-3239.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1 14.2  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB0.FCO
-Info:  0.0 14.2    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_FCI_INT (118,24) -> (118,24)
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1 15.0  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0 15.0    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_FCI_INT (116,26) -> (116,26)
 Info:                Sink v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB1.FCI
-Info:  0.0 14.2  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB1.FCO
-Info:  0.0 14.2    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3_COUT[6] (118,24) -> (119,24)
+Info:  0.0 15.0  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0 15.0    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0_3_COUT[6] (116,26) -> (117,26)
 Info:                Sink v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB0.FCI
 Info:                Defined in:
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3473.19-3473.22
 Info:                  main.v:3213.18-3239.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:38.23-38.25
-Info:  0.1 14.3  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0 14.3    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_FCI_INT (119,24) -> (119,24)
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.1 15.1  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0 15.1    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_FCI_INT (117,26) -> (117,26)
 Info:                Sink v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.4 14.7  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB1.F
-Info:  0.8 15.5    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D[7] (119,24) -> (120,24)
+Info:  0.4 15.5  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D_CCU2C_S0$CCU2_COMB1.F
+Info:  0.6 16.1    Net v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_8_D[7] (117,26) -> (117,26)
 Info:                Sink v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_1.D
 Info:                Defined in:
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3473.19-3473.22
 Info:                  main.v:3213.18-3239.3
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:34.26-34.27
-Info:  0.2 15.8  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_1.F
-Info:  1.2 17.0    Net v32ef04.w51[1] (120,24) -> (120,22)
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:34.26-34.27
+Info:  0.2 16.3  Source v32ef04.veb1519.v95f545.v21516f.din_LUT4_Z_1.F
+Info:  1.2 17.5    Net v32ef04.w51[1] (117,26) -> (116,22)
 Info:                Sink v32ef04.veb1519.v95f545.v21516f.ram.0.0.DIA7
 Info:                Defined in:
 Info:                  main.v:271.10-286.3
 Info:                  main.v:2870.13-2870.16
-Info:  0.2 17.2  Setup v32ef04.veb1519.v95f545.v21516f.ram.0.0.DIA7
-Info: 9.1 ns logic, 8.0 ns routing
+Info:  0.2 17.7  Setup v32ef04.veb1519.v95f545.v21516f.ram.0.0.DIA7
+Info: 9.4 ns logic, 8.3 ns routing
 
 Info: Critical path report for clock '$glbnet$v79e9a8$TRELLIS_IO_OUT' (posedge -> posedge):
 Info: curr total
-Info:  0.5  0.5  Source v5ec133.y_TRELLIS_FF_Q_8.Q
-Info:  1.1  1.7    Net v5ec133.y[1] (3,9) -> (3,7)
-Info:                Sink va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB1.B
+Info:  0.5  0.5  Source v5ec133.test_frame_count_TRELLIS_FF_Q_6.Q
+Info:  1.1  1.7    Net v5ec133.test_frame_count[1] (12,12) -> (11,11)
+Info:                Sink v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.B
 Info:                Defined in:
 Info:                  main.v:287.15-323.3
-Info:                  main.v:3947.12-3947.13
-Info:  0.4  2.1  Source va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_3$CCU2_COMB1.FCO
-Info:  0.0  2.1    Net va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_COUT[2] (3,7) -> (3,7)
-Info:                Sink va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCI
+Info:                  main.v:3949.12-3949.28
+Info:  0.4  2.1  Source v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCO
+Info:  0.0  2.1    Net v48748a_LUT4_Z_B_LUT4_Z_D[1] (11,11) -> (11,11)
+Info:                Sink v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCI
 Info:                Defined in:
 Info:                  main.v:287.15-323.3
-Info:                  main.v:4017.28-4017.43
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  2.2  Source va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCO
-Info:  0.0  2.2    Net va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_FCI_INT (3,7) -> (3,7)
-Info:                Sink va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCI
-Info:  0.0  2.2  Source va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCO
-Info:  0.0  2.2    Net va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_COUT[4] (3,7) -> (3,7)
-Info:                Sink va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCI
+Info:                  main.v:3994.15-3994.45
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.2  Source v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCO
+Info:  0.0  2.2    Net v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_FCI_INT (11,11) -> (11,11)
+Info:                Sink v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCI
+Info:  0.0  2.2  Source v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
+Info:  0.0  2.2    Net v48748a_LUT4_Z_B_LUT4_Z_D[3] (11,11) -> (11,11)
+Info:                Sink v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
 Info:                Defined in:
 Info:                  main.v:287.15-323.3
-Info:                  main.v:4017.28-4017.43
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  2.3  Source va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCO
-Info:  0.0  2.3    Net va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_FCI_INT (3,7) -> (3,7)
-Info:                Sink va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCI
-Info:  0.0  2.3  Source va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
-Info:  0.0  2.3    Net va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_COUT[6] (3,7) -> (4,7)
-Info:                Sink va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
+Info:                  main.v:3994.15-3994.45
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.2  Source v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
+Info:  0.0  2.2    Net v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT (11,11) -> (11,11)
+Info:                Sink v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
+Info:  0.0  2.2  Source v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
+Info:  0.0  2.2    Net v48748a_LUT4_Z_B_LUT4_Z_D[5] (11,11) -> (12,11)
+Info:                Sink v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCI
 Info:                Defined in:
 Info:                  main.v:287.15-323.3
-Info:                  main.v:4017.28-4017.43
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  2.3  Source va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0  2.3    Net va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT (4,7) -> (4,7)
-Info:                Sink va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.0  2.3  Source va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
-Info:  0.0  2.3    Net va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT_S0_CCU2C_S0_COUT[8] (4,7) -> (4,7)
-Info:                Sink va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                  main.v:3994.15-3994.45
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:63.22-63.23
+Info:  0.1  2.3  Source v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT$CCU2_COMB0.FCO
+Info:  0.0  2.3    Net v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT$CCU2_FCI_INT (12,11) -> (12,11)
+Info:                Sink v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCI
+Info:  0.0  2.3  Source v48748a_LUT4_Z_B_LUT4_Z_D_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0  2.3    Net $nextpnr_CCU2C_29$CIN (12,11) -> (12,11)
+Info:                Sink $nextpnr_CCU2C_29$CCU2_COMB0.FCI
+Info:  0.4  2.8  Source $nextpnr_CCU2C_29$CCU2_COMB0.F
+Info:  0.5  3.2    Net v48748a_LUT4_Z_B_LUT4_Z_B[2] (12,11) -> (13,11)
+Info:                Sink v48748a_LUT4_Z_B_LUT4_Z.D
 Info:                Defined in:
 Info:                  main.v:287.15-323.3
-Info:                  main.v:4017.28-4017.43
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  2.4  Source va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT$CCU2_COMB0.FCO
-Info:  0.0  2.4    Net va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT$CCU2_FCI_INT (4,7) -> (4,7)
-Info:                Sink va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT$CCU2_COMB1.FCI
-Info:  0.0  2.4  Source va9a6e1_LUT4_Z_A_LUT4_Z_C_CCU2C_COUT$CCU2_COMB1.FCO
-Info:  0.0  2.4    Net $nextpnr_CCU2C_88$CIN (4,7) -> (4,7)
-Info:                Sink $nextpnr_CCU2C_88$CCU2_COMB0.FCI
-Info:  0.4  2.8  Source $nextpnr_CCU2C_88$CCU2_COMB0.F
-Info:  0.9  3.8    Net va9a6e1_LUT4_Z_A_LUT4_Z_C[5] (4,7) -> (6,8)
-Info:                Sink va9a6e1_LUT4_Z_A_LUT4_Z_1_B_LUT4_C_Z_LUT4_Z_1_B_PFUMX_C0_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:                  main.v:3994.15-3994.45
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.2  3.5  Source v48748a_LUT4_Z_B_LUT4_Z.F
+Info:  2.9  6.4    Net v03151a_LUT4_Z_A[1] (13,11) -> (58,11)
+Info:                Sink va9a6e1_LUT4_Z_A_LUT4_Z_B_LUT4_C_Z_LUT4_A_Z_LUT4_Z_1.C
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.3  4.0  Source va9a6e1_LUT4_Z_A_LUT4_Z_1_B_LUT4_C_Z_LUT4_Z_1_B_PFUMX_C0_Z_L6MUX21_Z_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:  0.0  4.0    Net va9a6e1_LUT4_Z_A_LUT4_Z_1_B_LUT4_C_Z_LUT4_Z_1_B_PFUMX_C0_Z_L6MUX21_Z_D1 (6,8) -> (6,8)
-Info:                Sink va9a6e1_LUT4_Z_A_LUT4_Z_1_B_LUT4_C_Z_LUT4_Z_1_B_PFUMX_C0_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  6.6  Source va9a6e1_LUT4_Z_A_LUT4_Z_B_LUT4_C_Z_LUT4_A_Z_LUT4_Z_1.F
+Info:  3.0  9.7    Net va9a6e1_LUT4_Z_A_LUT4_Z_B_LUT4_C_Z_LUT4_A_Z[1] (58,11) -> (95,20)
+Info:                Sink va9a6e1_LUT4_Z_A_LUT4_Z_B_LUT4_C_Z_LUT4_A_Z_LUT4_A.B
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:157.70-157.72
-Info:  0.2  4.3  Source va9a6e1_LUT4_Z_A_LUT4_Z_1_B_LUT4_C_Z_LUT4_Z_1_B_PFUMX_C0_Z_L6MUX21_Z_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
-Info:  5.0  9.2    Net va9a6e1_LUT4_Z_A_LUT4_Z_1_B_LUT4_C_Z_LUT4_Z_1_B_PFUMX_C0_Z[0] (6,8) -> (86,20)
-Info:                Sink v50aef8.vb01cee.v65c4d4.r_ptr_LUT4_Z_D_LUT4_Z.C
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  9.9  Source va9a6e1_LUT4_Z_A_LUT4_Z_B_LUT4_C_Z_LUT4_A_Z_LUT4_A.F
+Info:  0.9 10.8    Net v50aef8.vb01cee.v65c4d4.empty_TRELLIS_FF_Q_DI_LUT4_Z_A[3] (95,20) -> (96,19)
+Info:                Sink v50aef8.vb01cee.v65c4d4.r_ptr_LUT4_Z_1.D
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  9.5  Source v50aef8.vb01cee.v65c4d4.r_ptr_LUT4_Z_D_LUT4_Z.F
-Info:  1.1 10.6    Net v50aef8.vb01cee.v65c4d4.r_ptr_LUT4_Z_D[2] (86,20) -> (84,21)
-Info:                Sink v50aef8.vb01cee.v65c4d4.r_ptr_LUT4_Z_9.D
-Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 10.8  Source v50aef8.vb01cee.v65c4d4.r_ptr_LUT4_Z_9.F
-Info:  1.1 12.0    Net v50aef8.vb01cee.w9[9] (84,21) -> (87,22)
-Info:                Sink v50aef8.vb01cee.vebffa0.v21516f.ram.0.0.ADB4
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 11.1  Source v50aef8.vb01cee.v65c4d4.r_ptr_LUT4_Z_1.F
+Info:  1.1 12.2    Net v50aef8.vb01cee.w9[1] (96,19) -> (96,22)
+Info:                Sink v50aef8.vb01cee.vebffa0.v21516f.ram.0.1.ADB12
 Info:                Defined in:
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2136.14-2136.16
 Info:                  main.v:1926.10-1936.3
-Info:  0.2 12.2  Setup v50aef8.vb01cee.vebffa0.v21516f.ram.0.0.ADB4
-Info: 2.9 ns logic, 9.3 ns routing
+Info:  0.2 12.4  Setup v50aef8.vb01cee.vebffa0.v21516f.ram.0.1.ADB12
+Info: 2.8 ns logic, 9.6 ns routing
 
 Info: Critical path report for cross-domain path '<async>' -> '<async>':
 Info: curr total
@@ -588,305 +527,254 @@ Info: 0.0 ns logic, 0.2 ns routing
 Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$v40f83b$TRELLIS_IO_IN':
 Info: curr total
 Info:  0.0  0.0  Source v58a987$tr_io.O
-Info:  8.7  8.7    Net v58a987$TRELLIS_IO_IN (6,0) -> (113,36)
-Info:                Sink v32ef04.veb1519.v65c4d4.w_ptr_q_TRELLIS_FF_Q_6_LSR_LUT4_Z.D
+Info:  7.9  7.9    Net v58a987$TRELLIS_IO_IN (6,0) -> (120,31)
+Info:                Sink v32ef04.veb1519.v65c4d4.w_ptr_q_TRELLIS_FF_Q_LSR_LUT4_Z.D
 Info:                Defined in:
 Info:                  main.v:106.7-106.10
-Info:  0.2  8.9  Source v32ef04.veb1519.v65c4d4.w_ptr_q_TRELLIS_FF_Q_6_LSR_LUT4_Z.F
-Info:  0.6  9.5    Net v32ef04.veb1519.v65c4d4.w_ptr_q_TRELLIS_FF_Q_6_LSR (113,36) -> (113,35)
-Info:                Sink v32ef04.veb1519.v65c4d4.w_ptr_q_TRELLIS_FF_Q_6.LSR
-Info:  0.4 10.0  Setup v32ef04.veb1519.v65c4d4.w_ptr_q_TRELLIS_FF_Q_6.LSR
-Info: 0.7 ns logic, 9.3 ns routing
+Info:  0.2  8.2  Source v32ef04.veb1519.v65c4d4.w_ptr_q_TRELLIS_FF_Q_LSR_LUT4_Z.F
+Info:  0.8  9.0    Net v32ef04.veb1519.v65c4d4.w_ptr_q_TRELLIS_FF_Q_LSR (120,31) -> (119,32)
+Info:                Sink v32ef04.veb1519.v65c4d4.w_ptr_q_TRELLIS_FF_Q.LSR
+Info:  0.4  9.4  Setup v32ef04.veb1519.v65c4d4.w_ptr_q_TRELLIS_FF_Q.LSR
+Info: 0.7 ns logic, 8.8 ns routing
 
 Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$v79e9a8$TRELLIS_IO_OUT':
 Info: curr total
 Info:  0.0  0.0  Source v58a987$tr_io.O
-Info:  6.1  6.1    Net v58a987$TRELLIS_IO_IN (6,0) -> (88,19)
-Info:                Sink v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_5_LSR_LUT4_Z.D
+Info:  6.6  6.6    Net v58a987$TRELLIS_IO_IN (6,0) -> (103,17)
+Info:                Sink v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_LSR_LUT4_Z.D
 Info:                Defined in:
 Info:                  main.v:106.7-106.10
-Info:  0.2  6.3  Source v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_5_LSR_LUT4_Z.F
-Info:  0.8  7.1    Net v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_5_LSR (88,19) -> (88,20)
-Info:                Sink v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_5.LSR
-Info:  0.4  7.5  Setup v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_5.LSR
-Info: 0.7 ns logic, 6.9 ns routing
+Info:  0.2  6.9  Source v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_LSR_LUT4_Z.F
+Info:  0.8  7.6    Net v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_LSR (103,17) -> (103,18)
+Info:                Sink v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q.LSR
+Info:  0.4  8.1  Setup v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q.LSR
+Info: 0.7 ns logic, 7.4 ns routing
 
 Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$w25':
 Info: curr total
 Info:  0.0  0.0  Source v58a987$tr_io.O
-Info:  9.4  9.4    Net v58a987$TRELLIS_IO_IN (6,0) -> (124,41)
-Info:                Sink v50aef8.vbdbe11.vf775c2.s_addr_q_TRELLIS_FF_Q_5_LSR_LUT4_Z.D
+Info:  8.9  8.9    Net v58a987$TRELLIS_IO_IN (6,0) -> (120,47)
+Info:                Sink v50aef8.vbdbe11.vf775c2.refresh_ctr_q_TRELLIS_FF_Q_5_LSR_LUT4_Z.D
 Info:                Defined in:
 Info:                  main.v:106.7-106.10
-Info:  0.2  9.6  Source v50aef8.vbdbe11.vf775c2.s_addr_q_TRELLIS_FF_Q_5_LSR_LUT4_Z.F
-Info:  0.3  9.9    Net v50aef8.vbdbe11.vf775c2.s_addr_q_TRELLIS_FF_Q_5_LSR (124,41) -> (124,41)
-Info:                Sink v50aef8.vbdbe11.vf775c2.s_addr_q_TRELLIS_FF_Q_5.LSR
-Info:  0.4 10.4  Setup v50aef8.vbdbe11.vf775c2.s_addr_q_TRELLIS_FF_Q_5.LSR
-Info: 0.7 ns logic, 9.7 ns routing
+Info:  0.2  9.2  Source v50aef8.vbdbe11.vf775c2.refresh_ctr_q_TRELLIS_FF_Q_5_LSR_LUT4_Z.F
+Info:  0.6  9.7    Net v50aef8.vbdbe11.vf775c2.refresh_ctr_q_TRELLIS_FF_Q_5_LSR (120,47) -> (120,47)
+Info:                Sink v50aef8.vbdbe11.vf775c2.refresh_ctr_q_TRELLIS_FF_Q_5.LSR
+Info:  0.4 10.2  Setup v50aef8.vbdbe11.vf775c2.refresh_ctr_q_TRELLIS_FF_Q_5.LSR
+Info: 0.7 ns logic, 9.5 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$v40f83b$TRELLIS_IO_IN' -> '<async>':
 Info: curr total
-Info:  0.5  0.5  Source v32ef04.v2d8c02.threshold_TRELLIS_FF_Q_4.Q
-Info:  1.7  2.2    Net w46[3] (10,15) -> (11,13)
-Info:                Sink v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.A
+Info:  0.5  0.5  Source v32ef04.v2d8c02.sobel_TRELLIS_FF_Q.Q
+Info:  6.3  6.8    Net w36 (105,39) -> (22,13)
+Info:                Sink vacb7ea_LUT4_Z_C_LUT4_Z.C
 Info:                Defined in:
-Info:                  main.v:108.13-108.16
-Info:  0.4  2.7  Source v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0  2.7    Net v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT (11,13) -> (11,13)
-Info:                Sink v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.0  2.7  Source v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
-Info:  0.0  2.7    Net v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_COUT[6] (11,13) -> (12,13)
-Info:                Sink v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                  main.v:107.7-107.10
+Info:  0.2  7.1  Source vacb7ea_LUT4_Z_C_LUT4_Z.F
+Info:  1.5  8.5    Net vacb7ea_LUT4_Z_C[1] (22,13) -> (21,8)
+Info:                Sink vacb7ea_LUT4_Z.C
 Info:                Defined in:
-Info:                  main.v:287.15-323.3
-Info:                  main.v:4065.20-4065.40
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1  2.7  Source v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT$CCU2_COMB0.FCO
-Info:  0.0  2.7    Net v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT$CCU2_FCI_INT (12,13) -> (12,13)
-Info:                Sink v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT$CCU2_COMB1.FCI
-Info:  0.0  2.7  Source v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT$CCU2_COMB1.FCO
-Info:  0.0  2.7    Net $nextpnr_CCU2C_154$CIN (12,13) -> (12,13)
-Info:                Sink $nextpnr_CCU2C_154$CCU2_COMB0.FCI
-Info:  0.4  3.2  Source $nextpnr_CCU2C_154$CCU2_COMB0.F
-Info:  3.2  6.4    Net v24f7b7_LUT4_Z_A_LUT4_Z_A[0] (12,13) -> (57,12)
-Info:                Sink v48748a_LUT4_Z_A_LUT4_Z.A
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  8.8  Source vacb7ea_LUT4_Z.F
+Info:  2.2 10.9    Net vacb7ea$TRELLIS_IO_OUT (21,8) -> (4,0)
+Info:                Sink vacb7ea$tr_io.I
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  6.6  Source v48748a_LUT4_Z_A_LUT4_Z.F
-Info:  0.7  7.3    Net v48748a_LUT4_Z_A[0] (57,12) -> (57,8)
-Info:                Sink v48748a_LUT4_Z.A
-Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  7.5  Source v48748a_LUT4_Z.F
-Info:  3.3 10.8    Net va43c74$TRELLIS_IO_OUT (57,8) -> (15,0)
-Info:                Sink va43c74$tr_io.I
-Info:                Defined in:
-Info:                  main.v:130.7-130.10
-Info: 2.0 ns logic, 8.9 ns routing
+Info:                  main.v:120.7-120.10
+Info: 1.0 ns logic, 9.9 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$v40f83b$TRELLIS_IO_IN' -> 'posedge $glbnet$w25':
 Info: curr total
-Info:  0.5  0.5  Source v32ef04.veb1519.v65c4d4.r_ptr_sync_TRELLIS_FF_Q_6.Q
-Info:  1.3  1.8    Net v32ef04.veb1519.v65c4d4.r_ptr_sync[5] (117,31) -> (116,35)
-Info:                Sink v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1_C_LUT4_Z.C
+Info:  0.5  0.5  Source v32ef04.veb1519.v65c4d4.w_ptr_q_TRELLIS_FF_Q_7.Q
+Info:  1.5  2.0    Net v32ef04.veb1519.w10[6] (115,30) -> (119,32)
+Info:                Sink v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_C_LUT4_Z.C
 Info:                Defined in:
 Info:                  main.v:271.10-286.3
-Info:                  main.v:3632.18-3645.3
-Info:                  main.v:3682.28-3682.38
+Info:                  main.v:3602.14-3602.17
 Info:                  main.v:3194.10-3203.3
-Info:  0.2  2.1  Source v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1_C_LUT4_Z.F
-Info:  0.7  2.8    Net v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1_C[3] (116,35) -> (116,33)
-Info:                Sink v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1.D
+Info:  0.2  2.2  Source v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_C_LUT4_Z.F
+Info:  0.5  2.7    Net v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z_C[3] (119,32) -> (119,32)
+Info:                Sink v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z.D
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  3.0  Source v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1.F
-Info:  0.7  3.7    Net v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z_C[2] (116,33) -> (116,35)
-Info:                Sink v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z.C
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  2.9  Source v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A_LUT4_Z.F
+Info:  1.1  4.1    Net v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_A[2] (119,32) -> (118,31)
+Info:                Sink v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.C
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  3.9  Source v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z.F
-Info:  0.7  4.6    Net v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_1_DI_PFUMX_Z_BLUT_LUT4_Z_A[2] (116,35) -> (116,35)
-Info:                Sink v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_3_DI_PFUMX_Z_BLUT_LUT4_Z.C
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  4.3  Source v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.F
+Info:  1.0  5.3    Net v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D[2] (118,31) -> (120,32)
+Info:                Sink v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_6_DI_LUT4_Z.D
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.4  5.0  Source v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_3_DI_PFUMX_Z_BLUT_LUT4_Z.OFX
-Info:  1.2  6.2    Net v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_3_DI (116,35) -> (120,36)
-Info:                Sink v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_3.M
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  5.5  Source v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_6_DI_LUT4_Z.F
+Info:  0.1  5.7    Net v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_6_DI (120,32) -> (120,32)
+Info:                Sink v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_6.DI
 Info:                Defined in:
 Info:                  main.v:271.10-286.3
 Info:                  main.v:3632.18-3645.3
 Info:                  main.v:3726.4-3739.7
 Info:                  main.v:3194.10-3203.3
-Info:  0.0  6.2  Setup v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_3.M
-Info: 1.6 ns logic, 4.6 ns routing
+Info:  0.0  5.7  Setup v32ef04.veb1519.v65c4d4.data_count_r_TRELLIS_FF_Q_6.DI
+Info: 1.5 ns logic, 4.2 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$v79e9a8$TRELLIS_IO_OUT' -> '<async>':
 Info: curr total
-Info:  5.8  5.8  Source v50aef8.vb01cee.vebffa0.v21516f.ram.0.0.DOB0
-Info:  5.4 11.3    Net w41[15] (87,22) -> (11,13)
-Info:                Sink v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.B
+Info:  5.8  5.8  Source v50aef8.vb01cee.vebffa0.v21516f.ram.0.0.DOB7
+Info:  5.3 11.1    Net w41[8] (93,22) -> (22,15)
+Info:                Sink v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT$CCU2_COMB1.B
 Info:                Defined in:
 Info:                  main.v:103.14-103.17
-Info:  0.4 11.7  Source v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB0.FCO
-Info:  0.0 11.7    Net v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_FCI_INT (11,13) -> (11,13)
-Info:                Sink v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCI
-Info:  0.0 11.7  Source v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_2$CCU2_COMB1.FCO
-Info:  0.0 11.7    Net v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_COUT[2] (11,13) -> (11,13)
-Info:                Sink v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  main.v:287.15-323.3
-Info:                  main.v:4065.20-4065.40
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 11.8  Source v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB0.FCO
-Info:  0.0 11.8    Net v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_FCI_INT (11,13) -> (11,13)
-Info:                Sink v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCI
-Info:  0.0 11.8  Source v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_1$CCU2_COMB1.FCO
-Info:  0.0 11.8    Net v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_COUT[4] (11,13) -> (11,13)
-Info:                Sink v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  main.v:287.15-323.3
-Info:                  main.v:4065.20-4065.40
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 11.9  Source v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB0.FCO
-Info:  0.0 11.9    Net v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_FCI_INT (11,13) -> (11,13)
-Info:                Sink v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCI
-Info:  0.0 11.9  Source v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0$CCU2_COMB1.FCO
-Info:  0.0 11.9    Net v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT_S0_CCU2C_S0_COUT[6] (11,13) -> (12,13)
-Info:                Sink v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT$CCU2_COMB0.FCI
-Info:                Defined in:
-Info:                  main.v:287.15-323.3
-Info:                  main.v:4065.20-4065.40
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/arith_map.v:63.22-63.23
-Info:  0.1 11.9  Source v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT$CCU2_COMB0.FCO
-Info:  0.0 11.9    Net v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT$CCU2_FCI_INT (12,13) -> (12,13)
-Info:                Sink v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT$CCU2_COMB1.FCI
-Info:  0.0 11.9  Source v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT$CCU2_COMB1.FCO
-Info:  0.0 11.9    Net $nextpnr_CCU2C_154$CIN (12,13) -> (12,13)
-Info:                Sink $nextpnr_CCU2C_154$CCU2_COMB0.FCI
-Info:  0.4 12.4  Source $nextpnr_CCU2C_154$CCU2_COMB0.F
-Info:  3.2 15.6    Net v24f7b7_LUT4_Z_A_LUT4_Z_A[0] (12,13) -> (57,12)
+Info:  0.4 11.6  Source v24f7b7_LUT4_Z_A_LUT4_Z_A_CCU2C_COUT$CCU2_COMB1.FCO
+Info:  0.0 11.6    Net $nextpnr_CCU2C_155$CIN (22,15) -> (22,15)
+Info:                Sink $nextpnr_CCU2C_155$CCU2_COMB0.FCI
+Info:  0.4 12.0  Source $nextpnr_CCU2C_155$CCU2_COMB0.F
+Info:  2.2 14.2    Net v24f7b7_LUT4_Z_A_LUT4_Z_A[7] (22,15) -> (58,13)
 Info:                Sink v48748a_LUT4_Z_A_LUT4_Z.A
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 15.8  Source v48748a_LUT4_Z_A_LUT4_Z.F
-Info:  0.7 16.5    Net v48748a_LUT4_Z_A[0] (57,12) -> (57,8)
+Info:                  main.v:287.15-323.3
+Info:                  main.v:4065.20-4065.40
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/arith_map.v:38.23-38.25
+Info:  0.2 14.4  Source v48748a_LUT4_Z_A_LUT4_Z.F
+Info:  0.8 15.2    Net v48748a_LUT4_Z_A[0] (58,13) -> (58,9)
 Info:                Sink v48748a_LUT4_Z.A
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2 16.7  Source v48748a_LUT4_Z.F
-Info:  3.3 20.0    Net va43c74$TRELLIS_IO_OUT (57,8) -> (15,0)
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2 15.5  Source v48748a_LUT4_Z.F
+Info:  3.2 18.7    Net va43c74$TRELLIS_IO_OUT (58,9) -> (15,0)
 Info:                Sink va43c74$tr_io.I
 Info:                Defined in:
 Info:                  main.v:130.7-130.10
-Info: 7.4 ns logic, 12.6 ns routing
+Info: 7.2 ns logic, 11.5 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$v79e9a8$TRELLIS_IO_OUT' -> 'posedge $glbnet$w25':
 Info: curr total
-Info:  0.5  0.5  Source v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_3.Q
-Info:  1.5  2.1    Net v50aef8.vb01cee.v65c4d4.r_ptr_q[8] (86,19) -> (91,16)
-Info:                Sink v50aef8.vb01cee.v65c4d4.r_grey_LUT4_Z_1.D
+Info:  0.5  0.5  Source v50aef8.vb01cee.v65c4d4.r_ptr_q_TRELLIS_FF_Q_7.Q
+Info:  1.6  2.1    Net v50aef8.vb01cee.v65c4d4.r_ptr_q[4] (93,21) -> (99,12)
+Info:                Sink v50aef8.vb01cee.v65c4d4.r_grey_LUT4_Z_2.D
 Info:                Defined in:
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2167.18-2180.3
 Info:                  main.v:2249.28-2249.35
 Info:                  main.v:1926.10-1936.3
-Info:  0.2  2.3  Source v50aef8.vb01cee.v65c4d4.r_grey_LUT4_Z_1.F
-Info:  0.1  2.4    Net v50aef8.vb01cee.v65c4d4.r_grey[7] (91,16) -> (91,16)
-Info:                Sink v50aef8.vb01cee.v65c4d4.r_grey_sync_temp_TRELLIS_FF_Q_4.DI
+Info:  0.2  2.3  Source v50aef8.vb01cee.v65c4d4.r_grey_LUT4_Z_2.F
+Info:  0.1  2.5    Net v50aef8.vb01cee.v65c4d4.r_grey[3] (99,12) -> (99,12)
+Info:                Sink v50aef8.vb01cee.v65c4d4.r_grey_sync_temp_TRELLIS_FF_Q_8.DI
 Info:                Defined in:
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2167.18-2180.3
 Info:                  main.v:2253.29-2253.35
 Info:                  main.v:1926.10-1936.3
-Info:  0.0  2.4  Setup v50aef8.vb01cee.v65c4d4.r_grey_sync_temp_TRELLIS_FF_Q_4.DI
+Info:  0.0  2.5  Setup v50aef8.vb01cee.v65c4d4.r_grey_sync_temp_TRELLIS_FF_Q_8.DI
 Info: 0.8 ns logic, 1.7 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$w25' -> '<async>':
 Info: curr total
-Info:  0.5  0.5  Source v50aef8.vbdbe11.vf775c2.f2s_data_q_TRELLIS_FF_Q_9.Q
-Info:  4.7  5.2    Net v50aef8.vbdbe11.vf775c2.f2s_data_q[6] (119,27) -> (126,92)
-Info:                Sink v50aef8.vbdbe11.vf775c2.genblk1[6].u0.I
+Info:  0.5  0.5  Source vc07f95.v93ba14.led_o_TRELLIS_FF_Q_1.Q
+Info:  7.4  7.9    Net v115c4a[5]$TRELLIS_IO_OUT (96,12) -> (0,44)
+Info:                Sink v115c4a[5]$tr_io.I
 Info:                Defined in:
-Info:                  main.v:246.10-270.3
-Info:                  main.v:2436.18-2457.3
-Info:                  main.v:2547.13-2547.23
-Info:                  main.v:1937.10-1958.3
-Info: 0.5 ns logic, 4.7 ns routing
+Info:                  main.v:70.13-70.15
+Info: 0.5 ns logic, 7.4 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$w25' -> 'posedge $glbnet$v40f83b$TRELLIS_IO_IN':
 Info: curr total
-Info:  0.5  0.5  Source vc07f95.vdb3cff.v65c4d4.r_ptr_sync_TRELLIS_FF_Q_4.Q
-Info:  1.1  1.7    Net vc07f95.vdb3cff.v65c4d4.r_ptr_sync[7] (111,26) -> (109,27)
-Info:                Sink vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1_C_LUT4_Z_1.C
+Info:  0.5  0.5  Source vc07f95.vdb3cff.v65c4d4.r_ptr_sync_TRELLIS_FF_Q_2.Q
+Info:  1.3  1.8    Net vc07f95.vdb3cff.v65c4d4.r_ptr_sync[9] (111,21) -> (112,23)
+Info:                Sink vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_B_LUT4_Z_1_A_PFUMX_Z_C0_LUT4_Z.B
 Info:                Defined in:
 Info:                  main.v:225.10-245.3
 Info:                  main.v:1626.18-1639.3
 Info:                  main.v:1676.28-1676.38
 Info:                  main.v:595.10-604.3
-Info:  0.2  1.9  Source vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1_C_LUT4_Z_1.F
-Info:  0.6  2.5    Net vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1_C[2] (109,27) -> (109,27)
-Info:                Sink vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1.C
+Info:  0.2  2.0  Source vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_B_LUT4_Z_1_A_PFUMX_Z_C0_LUT4_Z.F
+Info:  0.3  2.3    Net vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_B_LUT4_Z_1_A_PFUMX_Z_C0[4] (112,23) -> (112,23)
+Info:                Sink vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_B_LUT4_Z_1_A_PFUMX_Z_BLUT_LUT4_Z.M
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  2.8  Source vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z_C_LUT4_Z_1.F
-Info:  0.7  3.4    Net vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z_C[2] (109,27) -> (110,29)
-Info:                Sink vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z.C
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.3  2.6  Source vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_B_LUT4_Z_1_A_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:  0.7  3.2    Net vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_B_LUT4_Z_1_A[0] (112,23) -> (111,24)
+Info:                Sink vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_B_LUT4_Z_1.A
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.2  3.7  Source vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_PFUMX_Z_BLUT_LUT4_Z_A_CCU2C_S1_S0_LUT4_Z.F
-Info:  0.9  4.5    Net vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_1_DI_PFUMX_Z_BLUT_LUT4_Z_A[2] (110,29) -> (111,28)
-Info:                Sink vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_2_DI_PFUMX_Z_BLUT_LUT4_Z.C
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  3.5  Source vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_B_LUT4_Z_1.F
+Info:  0.4  3.9    Net vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z_B[0] (111,24) -> (111,24)
+Info:                Sink vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.B
 Info:                Defined in:
-Info:                  C:\Users\MyPC\ICESTU~1\apio\packages\TOOLS-~1\bin\../share/yosys/ecp5/cells_map.v:108.23-108.24
-Info:  0.4  4.9  Source vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_2_DI_PFUMX_Z_BLUT_LUT4_Z.OFX
-Info:  0.6  5.5    Net vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_2_DI (111,28) -> (111,29)
-Info:                Sink vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_2.M
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  4.1  Source vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D_LUT4_Z.F
+Info:  0.9  5.1    Net vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_DI_LUT4_Z_D[2] (111,24) -> (107,24)
+Info:                Sink vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_LUT4_Z.D
+Info:                Defined in:
+Info:                  /home/debian13/fpga-cases/oss-cad-suite/lib/../share/yosys/ecp5/cells_map.v:108.23-108.24
+Info:  0.2  5.3  Source vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI_LUT4_Z.F
+Info:  0.1  5.4    Net vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9_DI (107,24) -> (107,24)
+Info:                Sink vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9.DI
 Info:                Defined in:
 Info:                  main.v:225.10-245.3
 Info:                  main.v:1626.18-1639.3
 Info:                  main.v:1720.4-1733.7
 Info:                  main.v:595.10-604.3
-Info:  0.0  5.5  Setup vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_2.M
-Info: 1.6 ns logic, 3.9 ns routing
+Info:  0.0  5.4  Setup vc07f95.vdb3cff.v65c4d4.data_count_r_TRELLIS_FF_Q_9.DI
+Info: 1.7 ns logic, 3.7 ns routing
 
 Info: Critical path report for cross-domain path 'posedge $glbnet$w25' -> 'posedge $glbnet$v79e9a8$TRELLIS_IO_OUT':
 Info: curr total
-Info:  0.5  0.5  Source v50aef8.vb01cee.v65c4d4.w_ptr_q_TRELLIS_FF_Q_11.Q
-Info:  1.2  1.7    Net v50aef8.vb01cee.w8[10] (94,15) -> (95,14)
-Info:                Sink v50aef8.vb01cee.v65c4d4.w_grey_LUT4_Z_4.C
+Info:  0.5  0.5  Source v50aef8.vb01cee.v65c4d4.w_ptr_q_TRELLIS_FF_Q_7.Q
+Info:  1.3  1.8    Net v50aef8.vb01cee.w8[6] (109,12) -> (105,14)
+Info:                Sink v50aef8.vb01cee.v65c4d4.w_grey_LUT4_Z_9.D
 Info:                Defined in:
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2135.14-2135.16
 Info:                  main.v:1926.10-1936.3
-Info:  0.2  1.9  Source v50aef8.vb01cee.v65c4d4.w_grey_LUT4_Z_4.F
-Info:  0.1  2.1    Net v50aef8.vb01cee.v65c4d4.full_TRELLIS_FF_Q_DI_LUT4_Z_A_PFUMX_Z_C0_PFUMX_Z_BLUT_LUT4_Z_C[0] (95,14) -> (95,14)
-Info:                Sink v50aef8.vb01cee.v65c4d4.w_grey_sync_temp_TRELLIS_FF_Q_11.DI
+Info:  0.2  2.0  Source v50aef8.vb01cee.v65c4d4.w_grey_LUT4_Z_9.F
+Info:  0.1  2.2    Net v50aef8.vb01cee.v65c4d4.full_TRELLIS_FF_Q_DI_LUT4_Z_A_LUT4_Z_2_A_PFUMX_Z_BLUT_LUT4_Z_C[4] (105,14) -> (105,14)
+Info:                Sink v50aef8.vb01cee.v65c4d4.w_grey_sync_temp_TRELLIS_FF_Q_8.DI
 Info:                Defined in:
 Info:                  main.v:246.10-270.3
 Info:                  main.v:2167.18-2180.3
 Info:                  main.v:2218.29-2218.35
 Info:                  main.v:1926.10-1936.3
-Info:  0.0  2.1  Setup v50aef8.vb01cee.v65c4d4.w_grey_sync_temp_TRELLIS_FF_Q_11.DI
-Info: 0.8 ns logic, 1.3 ns routing
+Info:  0.0  2.2  Setup v50aef8.vb01cee.v65c4d4.w_grey_sync_temp_TRELLIS_FF_Q_8.DI
+Info: 0.8 ns logic, 1.4 ns routing
 
-Info: Max frequency for clock                    '$glbnet$w25': 101.41 MHz (PASS at 100.00 MHz)
-Info: Max frequency for clock  '$glbnet$v40f83b$TRELLIS_IO_IN': 58.22 MHz (PASS at 25.00 MHz)
-Info: Max frequency for clock '$glbnet$v79e9a8$TRELLIS_IO_OUT': 82.19 MHz (PASS at 17.86 MHz)
+Info: Max frequency for clock                    '$glbnet$w25': 115.87 MHz (PASS at 100.00 MHz)
+Info: Max frequency for clock  '$glbnet$v40f83b$TRELLIS_IO_IN': 56.52 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock '$glbnet$v79e9a8$TRELLIS_IO_OUT': 80.75 MHz (PASS at 17.86 MHz)
 
 Info: Max delay <async>                                -> <async>                               : 0.25 ns
-Info: Max delay <async>                                -> posedge $glbnet$v40f83b$TRELLIS_IO_IN : 9.96 ns
-Info: Max delay <async>                                -> posedge $glbnet$v79e9a8$TRELLIS_IO_OUT: 7.53 ns
-Info: Max delay <async>                                -> posedge $glbnet$w25                   : 10.37 ns
-Info: Max delay posedge $glbnet$v40f83b$TRELLIS_IO_IN  -> <async>                               : 10.82 ns
-Info: Max delay posedge $glbnet$v40f83b$TRELLIS_IO_IN  -> posedge $glbnet$w25                   : 6.20 ns
-Info: Max delay posedge $glbnet$v79e9a8$TRELLIS_IO_OUT -> <async>                               : 20.03 ns
-Info: Max delay posedge $glbnet$v79e9a8$TRELLIS_IO_OUT -> posedge $glbnet$w25                   : 2.42 ns
-Info: Max delay posedge $glbnet$w25                    -> <async>                               : 5.24 ns
-Info: Max delay posedge $glbnet$w25                    -> posedge $glbnet$v40f83b$TRELLIS_IO_IN : 5.55 ns
-Info: Max delay posedge $glbnet$w25                    -> posedge $glbnet$v79e9a8$TRELLIS_IO_OUT: 2.06 ns
+Info: Max delay <async>                                -> posedge $glbnet$v40f83b$TRELLIS_IO_IN : 9.44 ns
+Info: Max delay <async>                                -> posedge $glbnet$v79e9a8$TRELLIS_IO_OUT: 8.06 ns
+Info: Max delay <async>                                -> posedge $glbnet$w25                   : 10.16 ns
+Info: Max delay posedge $glbnet$v40f83b$TRELLIS_IO_IN  -> <async>                               : 10.93 ns
+Info: Max delay posedge $glbnet$v40f83b$TRELLIS_IO_IN  -> posedge $glbnet$w25                   : 5.65 ns
+Info: Max delay posedge $glbnet$v79e9a8$TRELLIS_IO_OUT -> <async>                               : 18.66 ns
+Info: Max delay posedge $glbnet$v79e9a8$TRELLIS_IO_OUT -> posedge $glbnet$w25                   : 2.48 ns
+Info: Max delay posedge $glbnet$w25                    -> <async>                               : 7.94 ns
+Info: Max delay posedge $glbnet$w25                    -> posedge $glbnet$v40f83b$TRELLIS_IO_IN : 5.45 ns
+Info: Max delay posedge $glbnet$w25                    -> posedge $glbnet$v79e9a8$TRELLIS_IO_OUT: 2.15 ns
 
 Info: Slack histogram:
-Info:  legend: * represents 6 endpoint(s)
-Info:          + represents [1,6) endpoint(s)
-Info: [   139,   2881) |**************+
-Info: [  2881,   5623) |************************************************************ 
-Info: [  5623,   8365) |****************************************************+
-Info: [  8365,  11107) |********+
-Info: [ 11107,  13849) | 
-Info: [ 13849,  16591) | 
-Info: [ 16591,  19333) | 
-Info: [ 19333,  22075) | 
-Info: [ 22075,  24817) |*+
-Info: [ 24817,  27559) |+
-Info: [ 27559,  30301) |+
-Info: [ 30301,  33043) |***************************+
-Info: [ 33043,  35785) |********************+
-Info: [ 35785,  38527) |****************************+
-Info: [ 38527,  41269) |***********+
-Info: [ 41269,  44011) |+
-Info: [ 44011,  46753) |******+
-Info: [ 46753,  49495) |*************+
-Info: [ 49495,  52237) |*********+
-Info: [ 52237,  54979) |*****+
+Info:  legend: * represents 7 endpoint(s)
+Info:          + represents [1,7) endpoint(s)
+Info: [  1370,   4055) |******************+
+Info: [  4055,   6740) |************************************************************ 
+Info: [  6740,   9425) |********************************+
+Info: [  9425,  12110) | 
+Info: [ 12110,  14795) | 
+Info: [ 14795,  17480) | 
+Info: [ 17480,  20165) | 
+Info: [ 20165,  22850) |+
+Info: [ 22850,  25535) |+
+Info: [ 25535,  28220) |+
+Info: [ 28220,  30905) |*+
+Info: [ 30905,  33590) |*************************+
+Info: [ 33590,  36275) |*************+
+Info: [ 36275,  38960) |****************************+
+Info: [ 38960,  41645) |**+
+Info: [ 41645,  44330) |**+
+Info: [ 44330,  47015) |**+
+Info: [ 47015,  49700) |************+
+Info: [ 49700,  52385) |********+
+Info: [ 52385,  55070) |***+
 
 Info: Program finished normally.

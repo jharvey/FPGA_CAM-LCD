@@ -1,8 +1,8 @@
 # Stored build outputs
 
-Written by `python fpga/make_prebuilt.py` on 2026-11-28. Check your own build against these with `python fpga/make_prebuilt.py --check`.
+Written by `python fpga/make_prebuilt.py` on 2026-11-29. Check your own build against these with `python fpga/make_prebuilt.py --check`.
 
-Built from commit `fab704090d7c9f658717e934212a4d01bae83772` plus uncommitted changes in fpga/ or firmware/.
+Built from commit `220e4f2100309e2cf9b17fa7b10bdc87f7532b9e`.
 
 | Design | Bitstream | What it is |
 |---|---|---|
@@ -19,31 +19,31 @@ From nextpnr, after routing. A FAIL is the tool's estimate for the slowest path,
 
 | Design | Clock | Result |
 |---|---|---|
-| full | `$glbnet$cam.m.w25` | 104.80 MHz possible, PASS at 100.00 MHz (SDRAM clock of the camera design) |
-| full | `$glbnet$cmos_xclk$TRELLIS_IO_OUT` | 57.87 MHz possible, PASS at 25.00 MHz (25 MHz board clock: bridge, overlay text memory, camera set-up) |
-| full | `$glbnet$pix_clk_out$TRELLIS_IO_OUT` | 32.23 MHz possible, PASS at 17.86 MHz (LCD pixel clock, 25 MHz x 5 / 7) |
-| full87 | `$glbnet$cam.m.w25` | 109.84 MHz possible, PASS at 87.50 MHz (SDRAM clock of the camera design) |
-| full87 | `$glbnet$cmos_xclk$TRELLIS_IO_OUT` | 57.09 MHz possible, PASS at 25.00 MHz (25 MHz board clock: bridge, overlay text memory, camera set-up) |
-| full87 | `$glbnet$pix_clk_out$TRELLIS_IO_OUT` | 31.56 MHz possible, PASS at 17.86 MHz (LCD pixel clock, 25 MHz x 5 / 7) |
-| camera | `$glbnet$v40f83b$TRELLIS_IO_IN` | 58.22 MHz possible, PASS at 25.00 MHz |
-| camera | `$glbnet$v79e9a8$TRELLIS_IO_OUT` | 82.19 MHz possible, PASS at 17.86 MHz |
-| camera | `$glbnet$w25` | 101.41 MHz possible, PASS at 100.00 MHz |
+| full | `$glbnet$cam.m.w25` | 107.78 MHz possible, PASS at 100.00 MHz (SDRAM clock of the camera design) |
+| full | `$glbnet$cmos_xclk$TRELLIS_IO_OUT` | 58.54 MHz possible, PASS at 25.00 MHz (25 MHz board clock: bridge, overlay text memory, camera set-up) |
+| full | `$glbnet$pix_clk_out$TRELLIS_IO_OUT` | 30.37 MHz possible, PASS at 17.86 MHz (LCD pixel clock, 25 MHz x 5 / 7) |
+| full87 | `$glbnet$cam.m.w25` | 106.51 MHz possible, PASS at 87.50 MHz (SDRAM clock of the camera design) |
+| full87 | `$glbnet$cmos_xclk$TRELLIS_IO_OUT` | 58.07 MHz possible, PASS at 25.00 MHz (25 MHz board clock: bridge, overlay text memory, camera set-up) |
+| full87 | `$glbnet$pix_clk_out$TRELLIS_IO_OUT` | 30.93 MHz possible, PASS at 17.86 MHz (LCD pixel clock, 25 MHz x 5 / 7) |
+| camera | `$glbnet$v40f83b$TRELLIS_IO_IN` | 56.52 MHz possible, PASS at 25.00 MHz |
+| camera | `$glbnet$v79e9a8$TRELLIS_IO_OUT` | 80.75 MHz possible, PASS at 17.86 MHz |
+| camera | `$glbnet$w25` | 115.87 MHz possible, PASS at 100.00 MHz |
 
 All clocks pass by this estimate; the memory clock (100 MHz) has the smallest margin. Builds before 2026-11-27 did not tell nextpnr the clock frequencies, so it checked every clock against 12 MHz; with the frequencies given, the camera design's memory clock failed at 142.9 MHz, and the project was changed (`fpga/IO_REMAP.md`, section Clocks).
 
 ## Whole-design simulation
 
-`python fpga/full/test_full.py` takes about an hour and is run by hand, not by this script. Its last stored output is `test_full.txt`: first line `python fpga/full/test_full.py, run 2026-11-29 on the FPGA sources of commit 7920e3e2 (the stored bitstreams were built from those sources)`, last line `ALL CHECKS PASSED`. Check that the commit named there is the one these bitstreams were built from, or that no FPGA source changed in between.
+`python fpga/full/test_full.py` takes about an hour and is run by hand, not by this script. Its last stored output is `test_full.txt`: first line `python fpga/full/test_full.py, run 2026-11-29 on VM 105 on the FPGA sources of commit 220e4f21 (the stored bitstreams were built from those sources)`, last line `ALL CHECKS PASSED`. Check that the commit named there is the one these bitstreams were built from, or that no FPGA source changed in between.
 
 ## Tools
 
 | Tool | Version |
 |---|---|
-| yosys | Yosys 0.33+6 (git sha1 31ee566ec, x86_64-w64-mingw32-g++ 9.2.1 -Os) |
-| nextpnr-ecp5 | nextpnr-ecp5" -- Next Generation Place and Route (Version nextpnr-0.6-118-g0eb9a9ad) |
+| yosys | Yosys 0.33+103 (git sha1 11ffd7df4, clang 10.0.0-4ubuntu1 -fPIC -Os) |
+| nextpnr-ecp5 | nextpnr-ecp5 -- Next Generation Place and Route (Version nextpnr-0.6-118-g0eb9a9ad) |
 | ecppack | Project Trellis ecppack Version 1.4-64-g36c615d |
-| iverilog | Icarus Verilog version 13.0 (devel) (s20221226-321-gd22bb3d25) |
-| python | 3.11.7 |
+| iverilog | Icarus Verilog version 12.0 (stable) () |
+| python | 3.13.5 |
 
 ## Files
 
@@ -51,34 +51,34 @@ All clocks pass by this estimate; the memory clock (100 MHz) has the smallest ma
 
 | File | Bytes | SHA-256 |
 |---|---|---|
-| `full87/fcl_full_87.bit` | 473506 | `9cba577d0ea389716c65925bc07350e452b149a061a4c02472a4dab1da12d86a` |
-| `full87/nextpnr.log` | 84405 | `4384af3a78653a3ff667a78ac9e638be9d510484547bfddd5e9a936380b424f5` |
-| `full87/build_summary.txt` | 600 | `9270c9c57171867efba5cf36f9c90659dd5ff70bdcb3ea6a01afc1e096c8ad34` |
-| `full87/fcl_full.json` | 15137434 | `51a58852019275069676ce4cb55e94acb80dbec61ae6c86eaa6fde8f67c9b674` |
-| `full87/fcl_full.config` | 4539604 | `092eb04ecf9974c2c486b96b0eb53afc47a37f68e2536b7f0047cce9942ed457` |
-| `full/fcl_full.bit` | 471821 | `6d303632791ec394d5e366d34293726eb091d77a21570415c934dc05863fada3` |
+| `full87/fcl_full_87.bit` | 491831 | `ccf819d4efe23bbb9248f22bb10404a365839c7d139137fa93c6ddbf85ce78a2` |
+| `full87/nextpnr.log` | 100571 | `81417a2013e6513f00945a809c584c871bff86775efd83024cb443de548b5b09` |
+| `full87/build_summary.txt` | 600 | `6712301274bd4000534f3351df738a8f2df43c3ec2238a2edf137e1a90e41761` |
+| `full87/fcl_full.json` | 16684546 | `00cef868b29195a71319d8d6aff67cfdc84bf58dcb493ff94a6397b6418f9a53` |
+| `full87/fcl_full.config` | 4919995 | `db9879fb37d4134ab3f16a3fa13d36a9c502f0a3e6260d87750384f6eea5914f` |
+| `full/fcl_full.bit` | 492788 | `a74a540f2eb0e8a3ba8f2047eec267b4cf73e10e3e859ce33eb2f071e8b501d4` |
 | `full/fcl_top.lpf` | 11802 | `10992c4cc77cf57c9c054e6190b81e532e92ba2bd0e683c41a5422dfc3602094` |
-| `full/main.v` | 125030 | `2463a1a933aa4f55d4225ba18411eb135e655ad6d678b360299a45f2ee98dfd3` |
+| `full/main.v` | 125286 | `c28e3b7a2b433f8e5f0770fc7b3abc28b4550ec6b8d85a5d0013e2988828b6dd` |
 | `full/fcl_cam.v` | 3080 | `4851a4d02128caad0086373edf6325697fc74d635439b5090018696dea04a8fe` |
-| `full/nextpnr.log` | 92710 | `db84765932ca195167702d8b161d4aa8202dc81be031ebf17526e02bf20bdbcd` |
-| `full/build_summary.txt` | 599 | `76bc873ec0aa0f40d3ede1154b4545a037af895929ca3f447c1c7d2cc583d32f` |
-| `full/fcl_full.json` | 15108662 | `214d3a54df2b4a626615cf2ed3eae0995208d4b4758cb3ce6c0f1d8488e09021` |
-| `full/fcl_full.config` | 4517665 | `92d5bd5325b6629ad595edba85302051ceb0783be9e182ec61c259fecc082b01` |
-| `full/yosys.log` | 1527322 | `06dc181ece367fcba4fda6f751c0d16fb622dc3252de7aa54afd2caf347fa6d0` |
-| `bridge/fcl_bridge.bit` | 324510 | `489945b1fe11aaeebf542e20a5f1d4051395693981aa1f4d2785828683fdf75f` |
-| `bridge/fcl_bridge_top.lpf` | 2745 | `583b6d25d4d0bb5cfabe8622aab4d0f0aaa113bb0e6557727431a5b55d83af64` |
-| `bridge/nextpnr.log` | 26918 | `4e46ca210524da1a5a187219af792096201c1049e3bab3f8cab0feea9a060808` |
-| `bridge/fcl_bridge.json` | 5176506 | `46fee2435cd610c092a02e329a6c0ad7a0d242e8a9bd544be4bf4c952fd8ffd4` |
-| `bridge/fcl_bridge.config` | 1241380 | `42842203ae53f41b353c3d26ffe916206c9b7fcd114102ba18b94eeee55768d2` |
-| `bridge/yosys.log` | 773615 | `f07b5cc61e1ae1ba881945e8e64249400dfe4494093936ac4abb2ef3d81a82e4` |
-| `camera/main.bit` | 367922 | `670c02538b94f276755e1250a462e43830f50f0109c07a5dfe5c123ec3d4a7f7` |
+| `full/nextpnr.log` | 96971 | `14157b8058dd13f8a090d55734b148a7d6b308b4f530f38d41a74903fb55cc41` |
+| `full/build_summary.txt` | 599 | `696dbaf4214202a35d9c1f86eb4d429101da23b59832bd4937cf19a97d0804b5` |
+| `full/fcl_full.json` | 16709733 | `e4910942719ad8399f1f44b97a9a13af1965c1e301230616fbee172d753a20cc` |
+| `full/fcl_full.config` | 4956094 | `d6de48f44a9992a819f73d62340e50d1379981d4a7b3b2fd838102aded0cbe92` |
+| `full/yosys.log` | 1641024 | `e3b8651840b6a419073885f2622b17bef88129625f6c4d751fe92793779cbdf2` |
+| `bridge/fcl_bridge.bit` | 328766 | `39e0c361481fb6b5e4d05b4be2717d16ef17ee3b722eb868b2c09b111fda1f35` |
+| `bridge/fcl_bridge_top.lpf` | 2687 | `08e6c0cb6a374575ff7e6e83db2e730c6c566edf8ca3e8ed5f82cc183a15501c` |
+| `bridge/nextpnr.log` | 23381 | `8f35243c66a6e603cbd6ba51a14362783cd7b27bfc848491f6241765f900a4a4` |
+| `bridge/fcl_bridge.json` | 5331602 | `ee536335be9e630b4985ed36bb4155324576e4c8ffda9d0894a58add5570aedc` |
+| `bridge/fcl_bridge.config` | 1281848 | `ffeb7ce311df7557a15f742098710de21cd98f933c085b8bf7315e80b595df1d` |
+| `bridge/yosys.log` | 819169 | `c1f1e750663b213bb7c2e6cc9013fcf7bab412454df504d1c2b5e7dedee455f4` |
+| `camera/main.bit` | 364061 | `af62ae2706e10665c80c473db782aacc8baf800a12137644d61e14889d2c0155` |
 | `camera/main.lpf` | 9806 | `5f13dfae7fc105284d2d3e25cb5d9586c5827c8dea76dd732956789483e166da` |
-| `camera/main.v` | 125030 | `2463a1a933aa4f55d4225ba18411eb135e655ad6d678b360299a45f2ee98dfd3` |
-| `camera/nextpnr.log` | 61839 | `3f26ba2f63630c971f58a0ed357c47d98be65e31307f9cf9972d7b1746fdcf01` |
-| `camera/build_summary.txt` | 406 | `41c7485f4b333acae072125e2cd7549d95d8f0b1ce663d21a1370ffcfebb9935` |
-| `camera/main.json` | 6235205 | `fde39e91d73e1752b79b34d00db89ca7a1146c849a8948616235596042ad3b40` |
-| `camera/main.config` | 1628540 | `00b615d3b64ae1e71f15e03f225d78997f8ad718df74482a6272c3de8452be80` |
-| `camera/yosys.log` | 530813 | `49030273f761c28e772a6d67b9f68343b8d6024806501c54febb1e4de4bbf522` |
+| `camera/main.v` | 125286 | `c28e3b7a2b433f8e5f0770fc7b3abc28b4550ec6b8d85a5d0013e2988828b6dd` |
+| `camera/nextpnr.log` | 49184 | `86bcb5e6d012fe7eb253f7d4c39cae907148b0f01ac1774871c70553b11e4da3` |
+| `camera/build_summary.txt` | 406 | `5e50a0a606766b38fb75814d5a2900c1e0841d583d838c6d21babc3666f160a6` |
+| `camera/main.json` | 5415459 | `bbf4d5e97225aa2954ea375ecf41bc5c85e3f21be51a6ed32f527d97aef460d7` |
+| `camera/main.config` | 1488431 | `93bb15eb3e55199ba6afcd2d2d22012a78f4bc6165e087661d365772f1cff17c` |
+| `camera/yosys.log` | 499430 | `07a8986dccc2676d4ba09ebcb3e1ae8bbb594c7330b1625e0d2cb0030db7f2b9` |
 
 ## Tests at build time
 
@@ -94,7 +94,7 @@ Full output in `test_results.txt`.
 | `firmware/sim/test_calibrate.py` | 0 | ALL CHECKS PASSED |
 | `firmware/sim/test_tools.py` | 0 | ALL CHECKS PASSED |
 | `firmware/sim/test_lessons.py` | 0 | ALL CHECKS PASSED |
-| `firmware/sim/test_mpy.py` | 0 | SKIPPED: no micropython program (set MICROPYTHON=/path/to/micropython); nothing was tested |
+| `firmware/sim/test_mpy.py` | 0 | ALL CHECKS PASSED |
 | `fpga/bridge/test_bridge.py` | 0 | ALL CHECKS PASSED |
 | `fpga/osd/test_osd.py` | 0 | ALL FRAMES IDENTICAL |
 | `fpga/check_pins.py` | 0 | ALL PINS ON THEIR NETS |

@@ -1,11 +1,11 @@
-python fpga/full/test_full.py, run 2026-11-29 on the FPGA sources of commit 7920e3e2 (the stored bitstreams were built from those sources)
-simulated 113 ms in 5074 s
+python fpga/full/test_full.py, run 2026-11-29 on VM 105 on the FPGA sources of commit 220e4f21 (the stored bitstreams were built from those sources)
+simulated 113 ms in 1989 s
 clocks: pixel 17.86 MHz, SDRAM 100.00 MHz, camera 25.00 MHz
 PASS  pixel clock 17.86 MHz, SDRAM clock 100 MHz, camera clock 25 MHz
 pictures: 6, one every 18.1 ms (55.1 per second)
 PASS  camera set-up: 78 register writes reach the camera model, equal to the project's list
 PASS  panel set-up: 247 bytes on the SPI pins, 48 commands, sleep-out (11) before display-on (29)
-PASS  SDRAM set to CAS latency 3, full-page bursts; 2470 read and 3027 write bursts, 19036 refreshes
+PASS  SDRAM set to CAS latency 3, full-page bursts; 2470 read and 3027 write bursts, 19034 refreshes
 PASS  every picture after the first is 480 lines of 480 pixels in 506 lines (6 pictures)
 PASS  picture 1, the design's own test pattern with text, graphics and dot on top: 0 of 230400 pixels differ
    picture 2 at  56 ms: mixed   (133604 pixels differ from the camera picture at shift +0, 133604 undefined, 190121 not black or white)
